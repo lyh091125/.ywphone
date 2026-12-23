@@ -1,0 +1,139 @@
+/* ==================================================================
+   v2.65 · AI API 轻动效
+   原则（用户要求「简单又好看」+「不能卡」）：
+   1. 只用 transform / opacity 做动画，不碰 width / height / top / left / box-shadow / filter，
+      避免触发布局与重绘；颜色类过渡只作用于单个元素。
+   2. 不新增任何 setInterval / requestAnimationFrame，不新增常驻巡逻。
+   3. 无限动画只有「测试中」的旋转图标，且按钮 loading 结束后立即停止；
+      overlay 不可见时全部动画直接停掉。
+   4. 尊重 prefers-reduced-motion。
+   5. 不改既有配色与布局，只统一被历史 CSS 写歪的按压态。
+   ================================================================== */
+
+@keyframes ywApiRise {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes ywApiSpin { to { transform: rotate(360deg); } }
+@keyframes ywApiPop {
+  0%   { transform: scale(.94); opacity: .55; }
+  60%  { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 面板不可见时一律不跑动画（display:none 之外的双保险） */
+#apiOverlay:not(.active) * { animation: none !important; }
+
+/* ---------- ① 入场：卡片依次轻轻上浮，总时长 < 600ms ---------- */
+#apiOverlay.active .ai-tabs {
+  animation: ywApiRise .32s cubic-bezier(.22,.8,.3,1) both;
+  animation-delay: .01s;
+}
+#apiOverlay.active .ai-panel > * {
+  animation: ywApiRise .32s cubic-bezier(.22,.8,.3,1) both;
+}
+#apiOverlay.active .ai-panel > *:nth-child(1)  { animation-delay: .03s; }
+#apiOverlay.active .ai-panel > *:nth-child(2)  { animation-delay: .05s; }
+#apiOverlay.active .ai-panel > *:nth-child(3)  { animation-delay: .07s; }
+#apiOverlay.active .ai-panel > *:nth-child(4)  { animation-delay: .09s; }
+#apiOverlay.active .ai-panel > *:nth-child(5)  { animation-delay: .11s; }
+#apiOverlay.active .ai-panel > *:nth-child(6)  { animation-delay: .13s; }
+#apiOverlay.active .ai-panel > *:nth-child(7)  { animation-delay: .15s; }
+#apiOverlay.active .ai-panel > *:nth-child(8)  { animation-delay: .17s; }
+#apiOverlay.active .ai-panel > *:nth-child(9)  { animation-delay: .19s; }
+#apiOverlay.active .ai-panel > *:nth-child(10) { animation-delay: .21s; }
+#apiOverlay.active .ai-panel > *:nth-child(11) { animation-delay: .23s; }
+#apiOverlay.active .ai-panel > *:nth-child(n+12) { animation-delay: .25s; }
+
+/* ---------- ② Tab 切换：背景色过渡 + 按下微缩放 ---------- */
+#apiOverlay .ai-tab {
+  transition: background-color .22s ease, color .22s ease,
+              transform .16s cubic-bezier(.2,.8,.3,1);
+}
+#apiOverlay .ai-tab:active { transform: scale(.96); }
+/* 历史 CSS 里 .ai-tabs 留了一层淡阴影，按「全站删光效」的既定标准清掉 */
+#apiOverlay .ai-tabs { box-shadow: none; }
+
+/* ---------- ③ 输入框聚焦：只过渡颜色，不动 transform（避免 iOS 光标/输入法抖动） ---------- */
+#apiOverlay .ai-field label { transition: color .2s ease; }
+#apiOverlay .ai-field:focus-within > label { color: #1c1c1e; }
+#apiOverlay .ai-field input:not([type="range"]),
+#apiOverlay .ai-field textarea,
+#apiOverlay .ai-field select {
+  transition: border-color .2s ease, background-color .2s ease;
+}
+#apiOverlay .ai-field input:not([type="range"]):focus,
+#apiOverlay .ai-field textarea:focus,
+#apiOverlay .ai-field select:focus { border-color: #8e8e93; }
+[data-theme="dark"] #apiOverlay .ai-field:focus-within > label,
+html[data-theme="dark"] #apiOverlay .ai-field:focus-within > label { color: #f2f2f7; }
+[data-theme="dark"] #apiOverlay .ai-field input:not([type="range"]):focus,
+[data-theme="dark"] #apiOverlay .ai-field textarea:focus,
+[data-theme="dark"] #apiOverlay .ai-field select:focus { border-color: #636366; }
+html[data-theme="dark"] #apiOverlay .ai-field input:not([type="range"]):focus,
+html[data-theme="dark"] #apiOverlay .ai-field textarea:focus,
+html[data-theme="dark"] #apiOverlay .ai-field select:focus { border-color: #636366; }
+
+/* ---------- ④ 按钮：统一按压缩放，修掉历史 CSS 里按下变绿的突兀态 ---------- */
+#apiOverlay .ai-test-btn,
+#apiOverlay .ai-send-btn,
+#apiOverlay .model-fetch-btn,
+#apiOverlay .ai-provider-row button,
+#apiOverlay .key-eye,
+#apiOverlay .yw-mon-actions button {
+  transition: transform .16s cubic-bezier(.2,.8,.3,1),
+              background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+#apiOverlay .ai-test-btn:active,
+#apiOverlay .ai-send-btn:active,
+#apiOverlay .model-fetch-btn:active { transform: scale(.975); }
+#apiOverlay .ai-provider-row button:active { transform: scale(.95); }
+#apiOverlay .key-eye:active,
+#apiOverlay .yw-mon-actions button:active { transform: scale(.95); }
+/* var.css 里 :active{background:#2AA94B} 会盖过 reset.css 的 opacity，
+   用 ID 选择器统一回深色，保持黑白灰 */
+#apiOverlay .ai-test-btn:active { background: #1c1c1e; color: #fff; }
+[data-theme="dark"] #apiOverlay .ai-test-btn:active,
+html[data-theme="dark"] #apiOverlay .ai-test-btn:active { background: #2c2c2e; }
+
+/* ---------- ⑤ 加载态：旋转只在 loading 期间存在 ---------- */
+#apiOverlay .ai-test-btn.loading svg,
+#apiOverlay .model-fetch-btn.loading svg {
+  animation: ywApiSpin .85s linear infinite;
+  transform-origin: 50% 50%;
+}
+/* 结果行出现时淡入，一次性、不循环 */
+#apiOverlay #apiConnStatus,
+#apiOverlay .ai-test-result,
+#apiOverlay #ywApiCheckResult {
+  animation: ywApiRise .26s cubic-bezier(.22,.8,.3,1) both;
+}
+/* 状态胶囊：每次进面板轻轻弹一下，不是常驻呼吸 */
+#apiOverlay.active .yw-mon-pill {
+  animation: ywApiPop .34s cubic-bezier(.22,.8,.3,1) both;
+  animation-delay: .26s;
+}
+
+/* ---------- ⑥ 开关：弹性推钮 ---------- */
+#apiOverlay .ai-follow-row .sw,
+#apiOverlay .ai-wb-toggle .sw {
+  transition: background-color .22s ease, transform .16s cubic-bezier(.2,.8,.3,1);
+}
+#apiOverlay .ai-follow-row .sw::after,
+#apiOverlay .ai-wb-toggle .sw::after {
+  transition: transform .28s cubic-bezier(.34,1.4,.64,1);
+}
+#apiOverlay .ai-follow-row:active .sw,
+#apiOverlay .ai-wb-toggle:active .sw { transform: scale(.96); }
+
+/* ---------- ⑦ 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #apiOverlay *,
+  #apiOverlay *::before,
+  #apiOverlay *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

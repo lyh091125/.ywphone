@@ -1,0 +1,3153 @@
+/* modal.css · 模态 / 通知面板结构（全局样式基座 6/9） */
+.app-grid [data-id="sw:worldbook"] .widget-inner {
+  background: var(--g-800) !important;
+}
+
+/* ========== 15. 服务页 / 现金卡里的绿 ========== */
+.service-green-card,.rc-balance-card,.wallet-balance-card {
+  background: var(--g-900) !important;
+  color: var(--g-0) !important;
+}
+[data-theme="dark"] .service-green-card,
+[data-theme="dark"] .rc-balance-card,
+[data-theme="dark"] .wallet-balance-card {
+  background: var(--g-50) !important;
+  color: var(--g-950) !important;
+}
+.sg-balance { color: var(--g-300) !important; }
+[data-theme="dark"] .sg-balance { color: var(--g-600) !important; }
+
+/* ========== 16. AI API 面板 / MCP / 内置词 / 世界书：残留蓝绿红 ========== */
+.ai-provider-row button.active,
+.ai-tab.active,
+.mcp-preset-card .ic,
+.mcp-card-icon,
+.model-fetch-btn:active,
+.ai-field .key-eye,
+.btn-confirm.blue,
+.btn-confirm.green,
+.mcp-add-btn {
+  background: var(--g-900) !important;
+  color: var(--g-0) !important;
+  border-color: var(--g-900) !important;
+}
+[data-theme="dark"] .ai-provider-row button.active,
+[data-theme="dark"] .ai-tab.active,
+[data-theme="dark"] .mcp-preset-card .ic,
+[data-theme="dark"] .mcp-card-icon,
+[data-theme="dark"] .btn-confirm.blue,
+[data-theme="dark"] .btn-confirm.green,
+[data-theme="dark"] .mcp-add-btn {
+  background: var(--g-50) !important;
+  color: var(--g-950) !important;
+  border-color: var(--g-50) !important;
+}
+.ai-test-result .ok,
+.ai-response,
+.api-result {
+  color: var(--g-900) !important;
+  background: var(--g-100) !important;
+}
+[data-theme="dark"] .ai-test-result .ok,
+[data-theme="dark"] .ai-response,
+[data-theme="dark"] .api-result {
+  color: var(--g-50) !important;
+  background: var(--g-900) !important;
+}
+.ai-test-result .err,
+.msg-system.danger {
+  background: var(--g-900) !important;
+  color: var(--g-0) !important;
+}
+
+/* ========== 补遗：规格②穷举之外的明确残留 ========== */
+/* 自发气泡绿（--sk-bubble-self 系列已在 ① 压灰，这里再兜一次硬写色） */
+.msg-row.self .msg-bubble,
+#wechatOverlay .msg-row.self .msg-bubble {
+  background: var(--g-200) !important;
+  color: var(--g-900) !important;
+}
+[data-theme="dark"] .msg-row.self .msg-bubble,
+[data-theme="dark"] #wechatOverlay .msg-row.self .msg-bubble {
+  background: var(--g-700) !important;
+  color: var(--g-50) !important;
+}
+/* 朋友圈发布键：规格②只改了字色，底色仍是绿 */
+.moments-publish-btn {
+  background: var(--g-900) !important;
+  color: var(--g-0) !important;
+}
+[data-theme="dark"] .moments-publish-btn {
+  background: var(--g-50) !important;
+  color: var(--g-950) !important;
+}
+/* 危险操作：① 已把 --ios-red 压灰，这里补深色下的字色对比 */
+.btn-confirm.red,.td-refund-btn,
+button[onclick*="clearAllCache"],button[onclick*="delete"] {
+  background: var(--g-900) !important;
+  color: var(--g-0) !important;
+  border-color: var(--g-900) !important;
+}
+[data-theme="dark"] .btn-confirm.red,[data-theme="dark"] .td-refund-btn,
+[data-theme="dark"] button[onclick*="clearAllCache"],
+[data-theme="dark"] button[onclick*="delete"] {
+  background: var(--g-50) !important;
+  color: var(--g-950) !important;
+  border-color: var(--g-50) !important;
+}
+/* 服务绿卡 / 余额卡：暗色下规格写成 --g-50 纯白大面，压回中性深灰避免翻白 */
+[data-theme="dark"] .service-green-card,
+[data-theme="dark"] .rc-balance-card,
+[data-theme="dark"] .wallet-balance-card {
+  background: var(--g-800) !important;
+  color: var(--g-50) !important;
+}
+
+
+
+/* ---- #monoInlineSvgFix ---- */
+
+/* ========== ③ 内联 SVG 硬写色 → 灰 ==========
+   拆写 stroke / fill：只改该属性，不互相污染 */
+[stroke="#007AFF"]{stroke:var(--g-900) !important;}
+[fill="#007AFF"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#007AFF"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#007AFF"]{fill:var(--g-50) !important;}
+[stroke="#3B9EFF"]{stroke:var(--g-900) !important;}
+[fill="#3B9EFF"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#3B9EFF"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#3B9EFF"]{fill:var(--g-50) !important;}
+[stroke="#0A6CFF"]{stroke:var(--g-900) !important;}
+[fill="#0A6CFF"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#0A6CFF"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#0A6CFF"]{fill:var(--g-50) !important;}
+[stroke="#5AC8FA"]{stroke:var(--g-900) !important;}
+[fill="#5AC8FA"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#5AC8FA"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#5AC8FA"]{fill:var(--g-50) !important;}
+[stroke="#07C160"]{stroke:var(--g-800) !important;}
+[fill="#07C160"]{fill:var(--g-800) !important;}
+[data-theme="dark"] [stroke="#07C160"]{stroke:var(--g-200) !important;}
+[data-theme="dark"] [fill="#07C160"]{fill:var(--g-200) !important;}
+[stroke="#34C759"]{stroke:var(--g-800) !important;}
+[fill="#34C759"]{fill:var(--g-800) !important;}
+[data-theme="dark"] [stroke="#34C759"]{stroke:var(--g-200) !important;}
+[data-theme="dark"] [fill="#34C759"]{fill:var(--g-200) !important;}
+[stroke="#2DC100"]{stroke:var(--g-800) !important;}
+[fill="#2DC100"]{fill:var(--g-800) !important;}
+[data-theme="dark"] [stroke="#2DC100"]{stroke:var(--g-200) !important;}
+[data-theme="dark"] [fill="#2DC100"]{fill:var(--g-200) !important;}
+[stroke="#FA9D3B"]{stroke:var(--g-700) !important;}
+[fill="#FA9D3B"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#FA9D3B"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#FA9D3B"]{fill:var(--g-300) !important;}
+[stroke="#FFB340"]{stroke:var(--g-700) !important;}
+[fill="#FFB340"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#FFB340"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#FFB340"]{fill:var(--g-300) !important;}
+[stroke="#FF9500"]{stroke:var(--g-700) !important;}
+[fill="#FF9500"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#FF9500"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#FF9500"]{fill:var(--g-300) !important;}
+[stroke="#FF8C00"]{stroke:var(--g-700) !important;}
+[fill="#FF8C00"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#FF8C00"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#FF8C00"]{fill:var(--g-300) !important;}
+[stroke="#FF6B4A"]{stroke:var(--g-700) !important;}
+[fill="#FF6B4A"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#FF6B4A"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#FF6B4A"]{fill:var(--g-300) !important;}
+[stroke="#FF3B30"]{stroke:var(--g-900) !important;}
+[fill="#FF3B30"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#FF3B30"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#FF3B30"]{fill:var(--g-50) !important;}
+[stroke="#FA5151"]{stroke:var(--g-900) !important;}
+[fill="#FA5151"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#FA5151"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#FA5151"]{fill:var(--g-50) !important;}
+[stroke="#FC3C44"]{stroke:var(--g-900) !important;}
+[fill="#FC3C44"]{fill:var(--g-900) !important;}
+[data-theme="dark"] [stroke="#FC3C44"]{stroke:var(--g-50) !important;}
+[data-theme="dark"] [fill="#FC3C44"]{fill:var(--g-50) !important;}
+[stroke="#5E5CE6"]{stroke:var(--g-700) !important;}
+[fill="#5E5CE6"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#5E5CE6"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#5E5CE6"]{fill:var(--g-300) !important;}
+[stroke="#8E5CE6"]{stroke:var(--g-700) !important;}
+[fill="#8E5CE6"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#8E5CE6"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#8E5CE6"]{fill:var(--g-300) !important;}
+[stroke="#AF52DE"]{stroke:var(--g-700) !important;}
+[fill="#AF52DE"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#AF52DE"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#AF52DE"]{fill:var(--g-300) !important;}
+[stroke="#5856D6"]{stroke:var(--g-700) !important;}
+[fill="#5856D6"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#5856D6"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#5856D6"]{fill:var(--g-300) !important;}
+[stroke="#7B4DFF"]{stroke:var(--g-700) !important;}
+[fill="#7B4DFF"]{fill:var(--g-700) !important;}
+[data-theme="dark"] [stroke="#7B4DFF"]{stroke:var(--g-300) !important;}
+[data-theme="dark"] [fill="#7B4DFF"]{fill:var(--g-300) !important;}
+[stroke="#FF7EB3"]{stroke:var(--g-600) !important;}
+[fill="#FF7EB3"]{fill:var(--g-600) !important;}
+[data-theme="dark"] [stroke="#FF7EB3"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FF7EB3"]{fill:var(--g-400) !important;}
+[stroke="#FF4D94"]{stroke:var(--g-600) !important;}
+[fill="#FF4D94"]{fill:var(--g-600) !important;}
+[data-theme="dark"] [stroke="#FF4D94"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FF4D94"]{fill:var(--g-400) !important;}
+[stroke="#E6005C"]{stroke:var(--g-600) !important;}
+[fill="#E6005C"]{fill:var(--g-600) !important;}
+[data-theme="dark"] [stroke="#E6005C"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#E6005C"]{fill:var(--g-400) !important;}
+[stroke="#FF9A9E"]{stroke:var(--g-600) !important;}
+[fill="#FF9A9E"]{fill:var(--g-600) !important;}
+[data-theme="dark"] [stroke="#FF9A9E"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FF9A9E"]{fill:var(--g-400) !important;}
+[stroke="#FF2D6F"]{stroke:var(--g-600) !important;}
+[fill="#FF2D6F"]{fill:var(--g-600) !important;}
+[data-theme="dark"] [stroke="#FF2D6F"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FF2D6F"]{fill:var(--g-400) !important;}
+[stroke="#FFD60A"]{stroke:var(--g-500) !important;}
+[fill="#FFD60A"]{fill:var(--g-500) !important;}
+[data-theme="dark"] [stroke="#FFD60A"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FFD60A"]{fill:var(--g-400) !important;}
+[stroke="#FFC107"]{stroke:var(--g-500) !important;}
+[fill="#FFC107"]{fill:var(--g-500) !important;}
+[data-theme="dark"] [stroke="#FFC107"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FFC107"]{fill:var(--g-400) !important;}
+[stroke="#FFE066"]{stroke:var(--g-500) !important;}
+[fill="#FFE066"]{fill:var(--g-500) !important;}
+[data-theme="dark"] [stroke="#FFE066"]{stroke:var(--g-400) !important;}
+[data-theme="dark"] [fill="#FFE066"]{fill:var(--g-400) !important;}
+[stroke="#049C4E"]{stroke:#71717a !important;}
+[fill="#049C4E"]{fill:#71717a !important;}
+[stroke="#0A84FF"]{stroke:#71717a !important;}
+[fill="#0A84FF"]{fill:#71717a !important;}
+[stroke="#7B2CBF"]{stroke:#52525b !important;}
+[fill="#7B2CBF"]{fill:#52525b !important;}
+[stroke="#F94A29"]{stroke:#71717a !important;}
+[fill="#F94A29"]{fill:#71717a !important;}
+[stroke="#FF6B6B"]{stroke:#a1a1a6 !important;}
+[fill="#FF6B6B"]{fill:#a1a1a6 !important;}
+[stroke="#FFF6E5"]{stroke:#f4f4f5 !important;}
+[fill="#FFF6E5"]{fill:#f4f4f5 !important;}
+/* 以上 6 个为扫描补漏 */
+/* 深底上的白色圆点保留（已是中性色） */
+
+
+/* ---- #monoEmojiFix ---- */
+
+/* ========== ⑤ Emoji 灰度 ========== */
+/* 只对"纯 emoji / 纯色默认头像"生效：JS 判定后再打 data-mono-emoji，
+   避免把 ⑥ 里用户上传的照片也灰掉 */
+.custom-emoji,.emoji-preview-box,
+#chEditAvatarPreview,#peAvatarPreview,
+#pickNewContactAvatarPreview,#xhsAvatar,
+.bg-cover .custom-emoji,
+[data-mono-emoji="1"] { filter: grayscale(1) !important; }
+/* 文字消息里的 emoji 按 ⑧ 保留原色，不做 wrapEmoji 包装 */
+
+
+/* ---- #monoAutoSweepFix ---- */
+
+/* ========== 自动兜底：规格②未穷举到的静态彩色声明 ==========
+   逐条独立规则输出，避免单个无效选择器拖垮整条规则；
+   含 url() 的声明跳过（保护用户图片）；纯变量定义由 ① 统一接管；
+   已被前面补丁显式处理过的类名跳过，不抹平灰阶层次 */
+.widget-del { background-color:var(--mono-surface) !important; }
+.w-cal-dot { background-color:var(--mono-surface) !important; }
+.w-cal-month { color:var(--mono-ink) !important; }
+.delete-badge { background-color:var(--mono-surface) !important; }
+.chat-sheet-btn.danger { color:#FF3B30 !important; font-weight:600; }
+.msg-menu button.danger { color:var(--mono-ink) !important; }
+.msg-menu button.danger svg { color:var(--mono-ink) !important; }
+.rc-card.selected { background-color:var(--mono-surface) !important; }
+.rc-card-del:active { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.rc-quick-btn.active { background-color:var(--mono-surface) !important; }
+.wb-del-btn { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.wb-tester-result { color:var(--mono-ink) !important; }
+.custom-widget .cw-del { background-color:var(--mono-surface) !important; }
+.cs-reset { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.cs-reset:active { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .mem-card-actions .edit { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .mem-card-actions .del { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .pa-edit { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .pe-tag { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+[data-theme="dark"] .wallet-card-add { border-color:var(--mono-line) !important; }
+[data-theme="dark"] .model-dropdown-item.active { background-color:var(--mono-surface) !important; }
+.home-page .app-grid > .grid-overlay .grid-cell { border:var(--mono-line) !important; background-color:var(--mono-tint) !important; }
+[data-theme="dark"] .home-page .app-grid > .grid-overlay .grid-cell { border-color:var(--mono-line) !important; background-color:var(--mono-tint) !important; }
+[data-theme="dark"] .letter-paper::after { background-color:var(--mono-surface) !important; }
+#bootSplash .splash-img { background-image:none !important; background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.just-moved { outline:var(--mono-line) !important; }
+.comp-img-btns .clear { color:var(--mono-ink) !important; }
+.grid-drop-hint { background-color:var(--mono-tint) !important; }
+.grid-drop-hint.swap { background-color:var(--mono-tint) !important; }
+.gt-collapse-btn.primary { background-image:none !important; background-color:var(--mono-surface) !important; }
+.gt-collapse-btn.primary:active { background-image:none !important; background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .gt-collapse-btn.primary { background-image:none !important; background-color:var(--mono-surface) !important; }
+.mcp-del-btn { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.mcp-params-row .del { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.mcp-add-param { background-color:var(--mono-surface) !important; border:var(--mono-line) !important; }
+.mcp-tester-result .err { color:var(--mono-ink) !important; }
+.mem-card-actions .pin { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.mem-card-actions .del { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.mem-retention-opt.selected { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .mem-card-actions .edit { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .mem-card-actions .del { background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .mem-retention-opt.selected { background-color:var(--mono-surface) !important; }
+.pa-use.using { background-color:var(--mono-surface) !important; }
+.pa-del { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.pe-tag { background-color:var(--mono-surface) !important; }
+.pe-btn-ai { background-color:var(--mono-surface) !important; }
+.pe-tpl-card:active { background-color:var(--mono-surface) !important; }
+.call-text-panel button { box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.call-btn[data-checked="muted"] { background-color:var(--mono-tint) !important; color:var(--mono-ink) !important; }
+#chatgptOverlay .gpt-acct-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+#chatgptOverlay .gpt-av.user { background-image:none !important; background-color:var(--mono-surface) !important; }
+.dl-item-img { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.dl-item-subtotal { color:var(--mono-ink) !important; }
+.dl-spicy-btn.active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+.dl-spicy-btn[data-spicy="0"].active { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.dl-spicy-btn[data-spicy="1"].active { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.dl-spicy-btn[data-spicy="2"].active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+.dl-spicy-btn[data-spicy="3"].active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+.dl-utensil-btn.active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+.dl-fee-row.total .val { color:var(--mono-ink) !important; }
+.dl-submit-bar .left b { color:var(--mono-ink) !important; }
+.shopping-tab.active { color:var(--mono-ink) !important; }
+.shopping-tab[data-tab="delivery"].active { color:var(--mono-ink) !important; }
+.wp-custom-btn:active { background-color:var(--mono-surface) !important; }
+.wp-custom-clear { color:var(--mono-ink) !important; }
+.wp-custom-clear:active { background-color:var(--mono-surface) !important; }
+.gift-cat-pick.active { background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.gift-item-menu-btn.danger { color:var(--mono-ink) !important; }
+[data-theme="dark"] .gift-cat-pick.active { background-color:var(--mono-surface) !important; }
+.gift-confirm-del { background-color:var(--mono-surface) !important; }
+.gift-open-overlay { background-color:var(--mono-surface) !important; }
+.letter-top-bar .lt-send { background-image:none !important; background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.letter-paper::after { background-color:var(--mono-surface) !important; }
+.env-picker-album:active { background-color:var(--mono-surface) !important; }
+.letter-card { background-color:var(--mono-surface) !important; }
+.letter-card-sub .unread-dot { background-color:var(--mono-surface) !important; }
+.feed-act.liked { color:var(--mono-ink) !important; }
+.feed-act.faved { color:var(--mono-ink) !important; }
+.rp-vicon { background-image:none !important; background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.rp-vicon::before { background-color:var(--mono-surface) !important; }
+.redpacket-icon { background-image:none !important; background-color:var(--mono-surface) !important; color:var(--mono-ink) !important; }
+.redpacket-icon::before { background-color:var(--mono-surface) !important; }
+.redpacket-from b { color:var(--mono-ink) !important; }
+.redpacket-detail-overlay { background-color:var(--mono-surface) !important; }
+#safariOverlay .safari-engine-chip.active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+[data-theme="dark"] #safariOverlay .safari-engine-chip.active { background-color:var(--mono-surface) !important; border-color:var(--mono-line) !important; }
+.sticker-edit-btn { background-color:var(--mono-tint) !important; }
+.sticker-panel.ai-mode .sticker-add-btn { background-color:var(--mono-tint) !important; }
+.sticker-add-btn:active { background-color:var(--mono-surface) !important; }
+.toolbar-btn.sticker-active { background-color:var(--mono-surface) !important; }
+.wallet-card-add { border:var(--mono-line) !important; }
+.wallet-card-add:active { background-color:var(--mono-tint) !important; }
+.wallet-action-btn.red { background-color:var(--mono-surface) !important; }
+.wallet-tx-icon.in { background-color:var(--mono-surface) !important; }
+.wallet-tx-icon.out { background-color:var(--mono-surface) !important; }
+.wallet-tx-amount.out { color:var(--mono-ink) !important; }
+.wallet-transfer-card-item.selected { background-color:var(--mono-surface) !important; }
+.wallet-transfer-error { color:var(--mono-ink) !important; }
+.wallet-add-preview[data-style="red"] { background-image:none !important; background-color:var(--mono-surface) !important; }
+.wallet-add-preview[data-style="blue"] { background-image:none !important; background-color:var(--mono-surface) !important; }
+.wallet-add-field input:focus, .wallet-add-field select:focus { box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.wallet-bank-chip.active { background-color:var(--mono-surface) !important; }
+.wallet-add-tail-row input:focus { box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.wallet-add-tail-row input.filled { background-color:var(--mono-surface) !important; }
+.wallet-style-card.selected { box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.wallet-style-card[data-style="red"] { background-image:none !important; background-color:var(--mono-surface) !important; }
+.wallet-style-card[data-style="blue"] { background-image:none !important; background-color:var(--mono-surface) !important; }
+.wallet-add-error { color:var(--mono-ink) !important; }
+.wallet-add-submit { background-image:none !important; background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+[data-theme="dark"] .wallet-bank-chip.active { background-color:var(--mono-surface) !important; }
+.fh-avatar { background-image:none !important; background-color:var(--mono-surface) !important; }
+.fh-moments .badge { background-color:var(--mono-surface) !important; }
+.fh-fab { background-image:none !important; background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.fh-notice { background-color:var(--mono-surface) !important; }
+.cs-section[data-group="danger"] .cs-header-icon, .cs-section[data-group="danger"] .cs-header-name { color:var(--mono-ink) !important; }
+.xhs-ai-card { background-image:none !important; background-color:var(--mono-surface) !important; }
+[data-theme="dark"] .xhs-ai-card { background-image:none !important; background-color:var(--mono-surface) !important; }
+.ai-picker-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+.xhs-more-item.danger { color:var(--mono-ink) !important; }
+.xhs-more-item.danger svg { stroke:var(--mono-ink) !important; }
+.ap-reset-btn { color:var(--mono-ink) !important; }
+.ws-gallery-section span { color:var(--mono-ink) !important; }
+.ws-status-dot.on { background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.w-c4x2-wea { background-image:none !important; background-color:var(--mono-surface) !important; }
+.folder-remove-badge { background-color:var(--mono-surface) !important; }
+#pickCharacterModal input:focus, #pickCharacterModal textarea:focus { box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.god-row input[type="text"] { color:var(--mono-ink) !important; }
+.god-btn-danger { color:var(--mono-ink) !important; }
+.god-btn-save { background-color:var(--mono-surface) !important; }
+.spy-keypad-error { color:var(--mono-ink) !important; }
+#offlineOverlay .offline-char-card-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+#offlineOverlay .offline-hero-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+#offlineOverlay .offline-block.ai .offline-block-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+#offlineOverlay .offline-block.user .offline-block-av { background-image:none !important; background-color:var(--mono-surface) !important; }
+#offlineOverlay .offline-quick-btn.danger { border-color:var(--mono-line) !important; color:var(--mono-ink) !important; }
+#wechatThemeDiyCard .diy-dot { background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.move-badge, .cw-move { background-color:var(--mono-surface) !important; box-shadow:0 1px 3px rgba(0,0,0,.08) !important; }
+.grid-drop-hint, .grid-drop-hint.swap { border-color:var(--mono-line) !important; }
+.grid-drop-hint.swap { background-color:var(--mono-tint) !important; }
+/* 含彩色关键帧的空覆盖 */
+@keyframes justMovedRing { from {} to {} }
+
+
+/* ---- #monoColorRestoreFix ---- */
+
+/* ==================== 头像 / 特殊卡片 · 彩色恢复 v1 ====================
+   在前面全部灰阶与去光补丁之后追加：同特异性靠后 + !important 生效。
+   只恢复底色与文字色；彩色 box-shadow / 光斑 / 呼吸动画仍保持删除。 */
+/* ---- A. 头像：不灰度、白字（具体渐变由运行时脚本按 emoji 染色）---- */
+.chat-avatar,.msg-avatar,.contact-avatar,.me-avatar,.xhs-avatar,.xhs-ai-card-av,.persona-card-avatar,.edit-avatar,.ch-card-avatar,.offline-char-av,.group-avatar-icon .cell,.group-select-item .avatar,.group-setting-member .avatar,.forward-target-item .avatar,.dl-receiver .avatar,.call-avatar-fallback,.call-self-pip-fallback,#listenMeAvatar,#listenOtherAvatar,.music-invite-ico { filter: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+[data-theme="dark"] .chat-avatar,.msg-avatar,.contact-avatar,.me-avatar,.xhs-avatar,.xhs-ai-card-av,.persona-card-avatar,.edit-avatar,.ch-card-avatar,.offline-char-av,.group-avatar-icon .cell,.group-select-item .avatar,.group-setting-member .avatar,.forward-target-item .avatar,.dl-receiver .avatar,.call-avatar-fallback,.call-self-pip-fallback,#listenMeAvatar,#listenOtherAvatar,.music-invite-ico { filter: none !important; color: #fff !important; }
+.chat-avatar .custom-emoji,.msg-avatar .custom-emoji,.contact-avatar .custom-emoji,.me-avatar .custom-emoji,.xhs-avatar .custom-emoji,.xhs-ai-card-av .custom-emoji,.persona-card-avatar .custom-emoji,.edit-avatar .custom-emoji,.ch-card-avatar .custom-emoji,.offline-char-av .custom-emoji,.group-avatar-icon .cell .custom-emoji,.group-select-item .avatar .custom-emoji,.group-setting-member .avatar .custom-emoji,.forward-target-item .avatar .custom-emoji,.dl-receiver .avatar .custom-emoji,.call-avatar-fallback .custom-emoji,.call-self-pip-fallback .custom-emoji,#listenMeAvatar .custom-emoji,#listenOtherAvatar .custom-emoji,.music-invite-ico .custom-emoji { filter: none !important; }
+.chat-avatar[data-mono-emoji],.msg-avatar[data-mono-emoji],.contact-avatar[data-mono-emoji],.me-avatar[data-mono-emoji],.xhs-avatar[data-mono-emoji],.xhs-ai-card-av[data-mono-emoji],.persona-card-avatar[data-mono-emoji],.edit-avatar[data-mono-emoji],.ch-card-avatar[data-mono-emoji],.offline-char-av[data-mono-emoji],.group-avatar-icon .cell[data-mono-emoji],.group-select-item .avatar[data-mono-emoji],.group-setting-member .avatar[data-mono-emoji],.forward-target-item .avatar[data-mono-emoji],.dl-receiver .avatar[data-mono-emoji],.call-avatar-fallback[data-mono-emoji],.call-self-pip-fallback[data-mono-emoji],#listenMeAvatar[data-mono-emoji],#listenOtherAvatar[data-mono-emoji],.music-invite-ico[data-mono-emoji] { filter: none !important; }
+/* ---- B. 卡片内文字：压回白字 / 原色（覆盖 monoAllFix 第 5 节）---- */
+.transfer-card *, .redpacket-card *, .redpacket-vcard *,.msg-bubble.music-invite-bubble *, .redpacket-overlay .redpacket-flap *,.redpacket-overlay .redpacket-body *, .rp-detail-card .rp-detail-footer * { color: #fff !important; }
+[data-theme="dark"] .transfer-card *, .redpacket-card *, .redpacket-vcard *,.msg-bubble.music-invite-bubble *, .redpacket-overlay .redpacket-flap *,.redpacket-overlay .redpacket-body *, .rp-detail-card .rp-detail-footer * { color: #fff !important; }
+.transfer-card,.redpacket-card,.redpacket-vcard,.redpacket-overlay,.redpacket-flap,.redpacket-body,.rp-detail-card,.rp-detail-footer,.gift-open-box,.redpacket-result-amount,.redpacket-result-label,.rp-detail-sender-name,.rp-detail-blessing,.rp-detail-summary { color: #fff !important; }
+[data-theme="dark"] .transfer-card,.redpacket-card,.redpacket-vcard,.redpacket-overlay,.redpacket-flap,.redpacket-body,.rp-detail-card,.rp-detail-footer,.gift-open-box,.redpacket-result-amount,.redpacket-result-label,.rp-detail-sender-name,.rp-detail-blessing,.rp-detail-summary { color: #fff !important; }
+.msg-bubble.gift-bubble .gift-card { background: #fff !important; }
+[data-theme="dark"] .msg-bubble.gift-bubble .gift-card { background: #1c1c1e !important; }
+.msg-bubble.gift-bubble .gift-card * { color: #1c1c1e !important; }
+[data-theme="dark"] .msg-bubble.gift-bubble .gift-card * { color: #f2f2f7 !important; }
+/* ---- C. 特殊卡片原色（从原始文件自动提取，逐条 !important）---- */
+.transfer-card { background: linear-gradient(135deg,#FA9D3B,#E88A1F) !important; color: #fff !important; }
+#phoneContainer .transfer-card,#wechatOverlay .transfer-card,#giftOverlay .transfer-card,#giftOpenOverlay .transfer-card,#deliveryOverlay .transfer-card,#musicOverlay .transfer-card,#shoppingOverlay .transfer-card,#walletOverlay .transfer-card { background: linear-gradient(135deg,#FA9D3B,#E88A1F) !important; color: #fff !important; }
+[data-theme="dark"] .transfer-card { background: linear-gradient(135deg,#FA9D3B,#E88A1F) !important; color: #fff !important; }
+.transfer-card.received { background: linear-gradient(135deg,#F5B268,#EC9B42) !important; }
+#phoneContainer .transfer-card.received,#wechatOverlay .transfer-card.received,#giftOverlay .transfer-card.received,#giftOpenOverlay .transfer-card.received,#deliveryOverlay .transfer-card.received,#musicOverlay .transfer-card.received,#shoppingOverlay .transfer-card.received,#walletOverlay .transfer-card.received { background: linear-gradient(135deg,#F5B268,#EC9B42) !important; }
+[data-theme="dark"] .transfer-card.received { background: linear-gradient(135deg,#F5B268,#EC9B42) !important; }
+.dl-shop-logo { background: #FFF3EC !important; color: #FF6B35 !important; }
+#phoneContainer .dl-shop-logo,#wechatOverlay .dl-shop-logo,#giftOverlay .dl-shop-logo,#giftOpenOverlay .dl-shop-logo,#deliveryOverlay .dl-shop-logo,#musicOverlay .dl-shop-logo,#shoppingOverlay .dl-shop-logo,#walletOverlay .dl-shop-logo { background: #FFF3EC !important; color: #FF6B35 !important; }
+[data-theme="dark"] .dl-shop-logo { background: #FFF3EC !important; color: #FF6B35 !important; }
+.dl-shop-tag { color: #E8532E !important; background: #FFF3EC !important; }
+#phoneContainer .dl-shop-tag,#wechatOverlay .dl-shop-tag,#giftOverlay .dl-shop-tag,#giftOpenOverlay .dl-shop-tag,#deliveryOverlay .dl-shop-tag,#musicOverlay .dl-shop-tag,#shoppingOverlay .dl-shop-tag,#walletOverlay .dl-shop-tag { color: #E8532E !important; background: #FFF3EC !important; }
+[data-theme="dark"] .dl-shop-tag { color: #E8532E !important; background: #FFF3EC !important; }
+.dl-shop-head .logo-big svg { color: #FF6B35 !important; }
+#phoneContainer .dl-shop-head .logo-big svg,#wechatOverlay .dl-shop-head .logo-big svg,#giftOverlay .dl-shop-head .logo-big svg,#giftOpenOverlay .dl-shop-head .logo-big svg,#deliveryOverlay .dl-shop-head .logo-big svg,#musicOverlay .dl-shop-head .logo-big svg,#shoppingOverlay .dl-shop-head .logo-big svg,#walletOverlay .dl-shop-head .logo-big svg { color: #FF6B35 !important; }
+[data-theme="dark"] .dl-shop-head .logo-big svg { color: #FF6B35 !important; }
+.dl-dish-img { background: #FFF3EC !important; color: #FF6B35 !important; }
+#phoneContainer .dl-dish-img,#wechatOverlay .dl-dish-img,#giftOverlay .dl-dish-img,#giftOpenOverlay .dl-dish-img,#deliveryOverlay .dl-dish-img,#musicOverlay .dl-dish-img,#shoppingOverlay .dl-dish-img,#walletOverlay .dl-dish-img { background: #FFF3EC !important; color: #FF6B35 !important; }
+[data-theme="dark"] .dl-dish-img { background: #FFF3EC !important; color: #FF6B35 !important; }
+.dl-dish-price { color: #E8532E !important; }
+#phoneContainer .dl-dish-price,#wechatOverlay .dl-dish-price,#giftOverlay .dl-dish-price,#giftOpenOverlay .dl-dish-price,#deliveryOverlay .dl-dish-price,#musicOverlay .dl-dish-price,#shoppingOverlay .dl-dish-price,#walletOverlay .dl-dish-price { color: #E8532E !important; }
+[data-theme="dark"] .dl-dish-price { color: #E8532E !important; }
+.dl-dish-badge { background: #E8532E !important; color: #fff !important; }
+#phoneContainer .dl-dish-badge,#wechatOverlay .dl-dish-badge,#giftOverlay .dl-dish-badge,#giftOpenOverlay .dl-dish-badge,#deliveryOverlay .dl-dish-badge,#musicOverlay .dl-dish-badge,#shoppingOverlay .dl-dish-badge,#walletOverlay .dl-dish-badge { background: #E8532E !important; color: #fff !important; }
+[data-theme="dark"] .dl-dish-badge { background: #E8532E !important; color: #fff !important; }
+[data-theme="dark"] .dl-shop-logo { background: #2a1a13 !important; }
+#phoneContainer [data-theme="dark"] .dl-shop-logo,#wechatOverlay [data-theme="dark"] .dl-shop-logo,#giftOverlay [data-theme="dark"] .dl-shop-logo,#giftOpenOverlay [data-theme="dark"] .dl-shop-logo,#deliveryOverlay [data-theme="dark"] .dl-shop-logo,#musicOverlay [data-theme="dark"] .dl-shop-logo,#shoppingOverlay [data-theme="dark"] .dl-shop-logo,#walletOverlay [data-theme="dark"] .dl-shop-logo { background: #2a1a13 !important; }
+[data-theme="dark"] .dl-dish-img { background: #2a1a13 !important; }
+#phoneContainer [data-theme="dark"] .dl-dish-img,#wechatOverlay [data-theme="dark"] .dl-dish-img,#giftOverlay [data-theme="dark"] .dl-dish-img,#giftOpenOverlay [data-theme="dark"] .dl-dish-img,#deliveryOverlay [data-theme="dark"] .dl-dish-img,#musicOverlay [data-theme="dark"] .dl-dish-img,#shoppingOverlay [data-theme="dark"] .dl-dish-img,#walletOverlay [data-theme="dark"] .dl-dish-img { background: #2a1a13 !important; }
+.gift-card-price { color: #E6005C !important; }
+#phoneContainer .gift-card-price,#wechatOverlay .gift-card-price,#giftOverlay .gift-card-price,#giftOpenOverlay .gift-card-price,#deliveryOverlay .gift-card-price,#musicOverlay .gift-card-price,#shoppingOverlay .gift-card-price,#walletOverlay .gift-card-price { color: #E6005C !important; }
+[data-theme="dark"] .gift-card-price { color: #E6005C !important; }
+.gift-card-from { color: #E6005C !important; }
+#phoneContainer .gift-card-from,#wechatOverlay .gift-card-from,#giftOverlay .gift-card-from,#giftOpenOverlay .gift-card-from,#deliveryOverlay .gift-card-from,#musicOverlay .gift-card-from,#shoppingOverlay .gift-card-from,#walletOverlay .gift-card-from { color: #E6005C !important; }
+[data-theme="dark"] .gift-card-from { color: #E6005C !important; }
+.gift-send-item.selected { border-color: #E6005C !important; background: #FFF0F6 !important; }
+#phoneContainer .gift-send-item.selected,#wechatOverlay .gift-send-item.selected,#giftOverlay .gift-send-item.selected,#giftOpenOverlay .gift-send-item.selected,#deliveryOverlay .gift-send-item.selected,#musicOverlay .gift-send-item.selected,#shoppingOverlay .gift-send-item.selected,#walletOverlay .gift-send-item.selected { border-color: #E6005C !important; background: #FFF0F6 !important; }
+[data-theme="dark"] .gift-send-item.selected { border-color: #E6005C !important; background: #FFF0F6 !important; }
+.gift-send-item .pr { color: #E6005C !important; }
+#phoneContainer .gift-send-item .pr,#wechatOverlay .gift-send-item .pr,#giftOverlay .gift-send-item .pr,#giftOpenOverlay .gift-send-item .pr,#deliveryOverlay .gift-send-item .pr,#musicOverlay .gift-send-item .pr,#shoppingOverlay .gift-send-item .pr,#walletOverlay .gift-send-item .pr { color: #E6005C !important; }
+[data-theme="dark"] .gift-send-item .pr { color: #E6005C !important; }
+.gift-open-box { background: linear-gradient(135deg,#8e8e93,#E6005C) !important; }
+#phoneContainer .gift-open-box,#wechatOverlay .gift-open-box,#giftOverlay .gift-open-box,#giftOpenOverlay .gift-open-box,#deliveryOverlay .gift-open-box,#musicOverlay .gift-open-box,#shoppingOverlay .gift-open-box,#walletOverlay .gift-open-box { background: linear-gradient(135deg,#8e8e93,#E6005C) !important; }
+[data-theme="dark"] .gift-open-box { background: linear-gradient(135deg,#8e8e93,#E6005C) !important; }
+[data-theme="dark"] .gift-send-item.selected { background: #3a1a2a !important; border-color: #8e8e93 !important; }
+#phoneContainer [data-theme="dark"] .gift-send-item.selected,#wechatOverlay [data-theme="dark"] .gift-send-item.selected,#giftOverlay [data-theme="dark"] .gift-send-item.selected,#giftOpenOverlay [data-theme="dark"] .gift-send-item.selected,#deliveryOverlay [data-theme="dark"] .gift-send-item.selected,#musicOverlay [data-theme="dark"] .gift-send-item.selected,#shoppingOverlay [data-theme="dark"] .gift-send-item.selected,#walletOverlay [data-theme="dark"] .gift-send-item.selected { background: #3a1a2a !important; border-color: #8e8e93 !important; }
+.redpacket-vcard { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; }
+#phoneContainer .redpacket-vcard,#wechatOverlay .redpacket-vcard,#giftOverlay .redpacket-vcard,#giftOpenOverlay .redpacket-vcard,#deliveryOverlay .redpacket-vcard,#musicOverlay .redpacket-vcard,#shoppingOverlay .redpacket-vcard,#walletOverlay .redpacket-vcard { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; }
+[data-theme="dark"] .redpacket-vcard { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; }
+.redpacket-vcard.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+#phoneContainer .redpacket-vcard.done,#wechatOverlay .redpacket-vcard.done,#giftOverlay .redpacket-vcard.done,#giftOpenOverlay .redpacket-vcard.done,#deliveryOverlay .redpacket-vcard.done,#musicOverlay .redpacket-vcard.done,#shoppingOverlay .redpacket-vcard.done,#walletOverlay .redpacket-vcard.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+[data-theme="dark"] .redpacket-vcard.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+.redpacket-card { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; color: #fff !important; }
+#phoneContainer .redpacket-card,#wechatOverlay .redpacket-card,#giftOverlay .redpacket-card,#giftOpenOverlay .redpacket-card,#deliveryOverlay .redpacket-card,#musicOverlay .redpacket-card,#shoppingOverlay .redpacket-card,#walletOverlay .redpacket-card { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; color: #fff !important; }
+[data-theme="dark"] .redpacket-card { background: linear-gradient(135deg, #FF8A3D, #F94A29) !important; color: #fff !important; }
+.redpacket-card.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+#phoneContainer .redpacket-card.done,#wechatOverlay .redpacket-card.done,#giftOverlay .redpacket-card.done,#giftOpenOverlay .redpacket-card.done,#deliveryOverlay .redpacket-card.done,#musicOverlay .redpacket-card.done,#shoppingOverlay .redpacket-card.done,#walletOverlay .redpacket-card.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+[data-theme="dark"] .redpacket-card.done { background: linear-gradient(135deg, #D9B68C, #C09A6B) !important; }
+.redpacket-icon { background: linear-gradient(180deg, #FFD700 0%, #FFC107 100%) !important; color: #B7271F !important; }
+#phoneContainer .redpacket-icon,#wechatOverlay .redpacket-icon,#giftOverlay .redpacket-icon,#giftOpenOverlay .redpacket-icon,#deliveryOverlay .redpacket-icon,#musicOverlay .redpacket-icon,#shoppingOverlay .redpacket-icon,#walletOverlay .redpacket-icon { background: linear-gradient(180deg, #FFD700 0%, #FFC107 100%) !important; color: #B7271F !important; }
+[data-theme="dark"] .redpacket-icon { background: linear-gradient(180deg, #FFD700 0%, #FFC107 100%) !important; color: #B7271F !important; }
+.redpacket-overlay { background: rgba(20, 5, 0, .88) !important; }
+#phoneContainer .redpacket-overlay,#wechatOverlay .redpacket-overlay,#giftOverlay .redpacket-overlay,#giftOpenOverlay .redpacket-overlay,#deliveryOverlay .redpacket-overlay,#musicOverlay .redpacket-overlay,#shoppingOverlay .redpacket-overlay,#walletOverlay .redpacket-overlay { background: rgba(20, 5, 0, .88) !important; }
+[data-theme="dark"] .redpacket-overlay { background: rgba(20, 5, 0, .88) !important; }
+.redpacket-flap { background: linear-gradient(180deg, #A61F17 0%, #8C150E 100%) !important; }
+#phoneContainer .redpacket-flap,#wechatOverlay .redpacket-flap,#giftOverlay .redpacket-flap,#giftOpenOverlay .redpacket-flap,#deliveryOverlay .redpacket-flap,#musicOverlay .redpacket-flap,#shoppingOverlay .redpacket-flap,#walletOverlay .redpacket-flap { background: linear-gradient(180deg, #A61F17 0%, #8C150E 100%) !important; }
+[data-theme="dark"] .redpacket-flap { background: linear-gradient(180deg, #A61F17 0%, #8C150E 100%) !important; }
+.redpacket-body { background: linear-gradient(180deg, #E63946 0%, #C7302A 60%, #A61F17 100%) !important; }
+#phoneContainer .redpacket-body,#wechatOverlay .redpacket-body,#giftOverlay .redpacket-body,#giftOpenOverlay .redpacket-body,#deliveryOverlay .redpacket-body,#musicOverlay .redpacket-body,#shoppingOverlay .redpacket-body,#walletOverlay .redpacket-body { background: linear-gradient(180deg, #E63946 0%, #C7302A 60%, #A61F17 100%) !important; }
+[data-theme="dark"] .redpacket-body { background: linear-gradient(180deg, #E63946 0%, #C7302A 60%, #A61F17 100%) !important; }
+.redpacket-from b { color: #FFD700 !important; }
+#phoneContainer .redpacket-from b,#wechatOverlay .redpacket-from b,#giftOverlay .redpacket-from b,#giftOpenOverlay .redpacket-from b,#deliveryOverlay .redpacket-from b,#musicOverlay .redpacket-from b,#shoppingOverlay .redpacket-from b,#walletOverlay .redpacket-from b { color: #FFD700 !important; }
+[data-theme="dark"] .redpacket-from b { color: #FFD700 !important; }
+.redpacket-open-btn { background: radial-gradient(circle at 30% 30%, #FFF2A8, #FFD700 40%, #E8A317 100%) !important; border: none !important; color: #B7271F !important; }
+#phoneContainer .redpacket-open-btn,#wechatOverlay .redpacket-open-btn,#giftOverlay .redpacket-open-btn,#giftOpenOverlay .redpacket-open-btn,#deliveryOverlay .redpacket-open-btn,#musicOverlay .redpacket-open-btn,#shoppingOverlay .redpacket-open-btn,#walletOverlay .redpacket-open-btn { background: radial-gradient(circle at 30% 30%, #FFF2A8, #FFD700 40%, #E8A317 100%) !important; border: none !important; color: #B7271F !important; }
+[data-theme="dark"] .redpacket-open-btn { background: radial-gradient(circle at 30% 30%, #FFF2A8, #FFD700 40%, #E8A317 100%) !important; border: none !important; color: #B7271F !important; }
+.redpacket-result-amount { color: #FFD700 !important; }
+#phoneContainer .redpacket-result-amount,#wechatOverlay .redpacket-result-amount,#giftOverlay .redpacket-result-amount,#giftOpenOverlay .redpacket-result-amount,#deliveryOverlay .redpacket-result-amount,#musicOverlay .redpacket-result-amount,#shoppingOverlay .redpacket-result-amount,#walletOverlay .redpacket-result-amount { color: #FFD700 !important; }
+[data-theme="dark"] .redpacket-result-amount { color: #FFD700 !important; }
+.redpacket-detail-overlay { background: rgba(20,5,0,.82) !important; }
+#phoneContainer .redpacket-detail-overlay,#wechatOverlay .redpacket-detail-overlay,#giftOverlay .redpacket-detail-overlay,#giftOpenOverlay .redpacket-detail-overlay,#deliveryOverlay .redpacket-detail-overlay,#musicOverlay .redpacket-detail-overlay,#shoppingOverlay .redpacket-detail-overlay,#walletOverlay .redpacket-detail-overlay { background: rgba(20,5,0,.82) !important; }
+[data-theme="dark"] .redpacket-detail-overlay { background: rgba(20,5,0,.82) !important; }
+.rp-detail-card { background: linear-gradient(180deg,#C7302A 0%,#A61F17 100%) !important; }
+#phoneContainer .rp-detail-card,#wechatOverlay .rp-detail-card,#giftOverlay .rp-detail-card,#giftOpenOverlay .rp-detail-card,#deliveryOverlay .rp-detail-card,#musicOverlay .rp-detail-card,#shoppingOverlay .rp-detail-card,#walletOverlay .rp-detail-card { background: linear-gradient(180deg,#C7302A 0%,#A61F17 100%) !important; }
+[data-theme="dark"] .rp-detail-card { background: linear-gradient(180deg,#C7302A 0%,#A61F17 100%) !important; }
+.rp-detail-item-name .rp-lucky { color: #B7271F !important; background: linear-gradient(180deg,#FFE066,#FFC107) !important; }
+#phoneContainer .rp-detail-item-name .rp-lucky,#wechatOverlay .rp-detail-item-name .rp-lucky,#giftOverlay .rp-detail-item-name .rp-lucky,#giftOpenOverlay .rp-detail-item-name .rp-lucky,#deliveryOverlay .rp-detail-item-name .rp-lucky,#musicOverlay .rp-detail-item-name .rp-lucky,#shoppingOverlay .rp-detail-item-name .rp-lucky,#walletOverlay .rp-detail-item-name .rp-lucky { color: #B7271F !important; background: linear-gradient(180deg,#FFE066,#FFC107) !important; }
+[data-theme="dark"] .rp-detail-item-name .rp-lucky { color: #B7271F !important; background: linear-gradient(180deg,#FFE066,#FFC107) !important; }
+.rp-detail-item-amount.lucky { color: #B7271F !important; }
+#phoneContainer .rp-detail-item-amount.lucky,#wechatOverlay .rp-detail-item-amount.lucky,#giftOverlay .rp-detail-item-amount.lucky,#giftOpenOverlay .rp-detail-item-amount.lucky,#deliveryOverlay .rp-detail-item-amount.lucky,#musicOverlay .rp-detail-item-amount.lucky,#shoppingOverlay .rp-detail-item-amount.lucky,#walletOverlay .rp-detail-item-amount.lucky { color: #B7271F !important; }
+[data-theme="dark"] .rp-detail-item-amount.lucky { color: #B7271F !important; }
+.rp-detail-footer { background: #A61F17 !important; }
+#phoneContainer .rp-detail-footer,#wechatOverlay .rp-detail-footer,#giftOverlay .rp-detail-footer,#giftOpenOverlay .rp-detail-footer,#deliveryOverlay .rp-detail-footer,#musicOverlay .rp-detail-footer,#shoppingOverlay .rp-detail-footer,#walletOverlay .rp-detail-footer { background: #A61F17 !important; }
+[data-theme="dark"] .rp-detail-footer { background: #A61F17 !important; }
+[data-theme="dark"] .rp-detail-item-amount.lucky { color: #FFD700 !important; }
+#phoneContainer [data-theme="dark"] .rp-detail-item-amount.lucky,#wechatOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#giftOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#giftOpenOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#deliveryOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#musicOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#shoppingOverlay [data-theme="dark"] .rp-detail-item-amount.lucky,#walletOverlay [data-theme="dark"] .rp-detail-item-amount.lucky { color: #FFD700 !important; }
+.music-invite-ico { background: linear-gradient(135deg,#ff7eb3,#ff758c) !important; }
+#phoneContainer .music-invite-ico,#wechatOverlay .music-invite-ico,#giftOverlay .music-invite-ico,#giftOpenOverlay .music-invite-ico,#deliveryOverlay .music-invite-ico,#musicOverlay .music-invite-ico,#shoppingOverlay .music-invite-ico,#walletOverlay .music-invite-ico { background: linear-gradient(135deg,#ff7eb3,#ff758c) !important; }
+[data-theme="dark"] .music-invite-ico { background: linear-gradient(135deg,#ff7eb3,#ff758c) !important; }
+/* ---- D. 手写补齐：原始规则里没写死、但被灰阶补丁改掉的几处 ---- */
+
+.gift-open-box, #giftOpenOverlay .gift-open-box {
+  background-image: linear-gradient(135deg,#8e8e93,#E6005C) !important;
+  background-color: transparent !important; }
+/* 特殊卡片：连中性大投影一起清掉，只留纯色（延续上一轮「删光效」） */
+.transfer-card,.redpacket-card,.redpacket-vcard,.redpacket-flap,.redpacket-body,
+.redpacket-open-btn,.rp-detail-card,.rp-detail-footer,.gift-open-box,
+.msg-bubble.music-invite-bubble,.msg-bubble.gift-bubble .gift-card,
+#giftOpenOverlay .gift-open-box,#wechatOverlay .transfer-card,
+#wechatOverlay .redpacket-card,#wechatOverlay .redpacket-vcard {
+  box-shadow: none !important; }
+.msg-bubble.music-invite-bubble {
+  background: linear-gradient(135deg,#ff7eb3,#ff758c) !important;
+  color: #fff !important; }
+[data-theme="dark"] .msg-bubble.music-invite-bubble {
+  background: linear-gradient(135deg,#ff7eb3,#ff758c) !important; }
+.rp-detail-list { background: #fff !important; }
+[data-theme="dark"] .rp-detail-list { background: #1c1c1e !important; }
+.rp-detail-item-name, .rp-detail-item-amount { color: #1c1c1e !important; }
+[data-theme="dark"] .rp-detail-item-name,
+[data-theme="dark"] .rp-detail-item-amount { color: #f2f2f7 !important; }
+.redpacket-result-amount, .redpacket-result-label,
+.rp-detail-sender-name, .rp-detail-blessing, .rp-detail-summary { color: #fff !important; }
+
+
+
+/* ---- #monoMonoAlbumFix ---- */
+
+/* ============ 默认头像：纯黑白灰纯色，无 emoji、无渐变 ============ */
+[data-mono-gray="1"] {
+  background-image: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+[data-mono-gray="1"][data-tone="light"] { color: #18181b !important; }
+[data-mono-gray="1"][data-tone="dark"]  { color: #fafafa !important; }
+[data-mono-user="1"] { filter: none !important; }
+/* App 里被清掉的 emoji 图标：用中性灰圆占位，不留空白 */
+.custom-emoji[data-mono-empty="1"],
+.app-icon .custom-emoji[data-mono-empty="1"] { display:inline-block !important; }
+.custom-emoji[data-mono-empty="1"]::after {
+  content:''; display:block; width:60%; height:60%; margin:20% auto;
+  border-radius:50%; background:#a1a1a6 !important;
+}
+.album-empty .ic svg { display:block; margin:0 auto 14px; }
+
+/* ============ 相册：新增「拍照」tab / 拍照按钮 / 发送给 AI ============ */
+#albumTakePhotoBtn {
+  margin-left:auto; margin-right:8px; padding:7px 14px; border:none;
+  border-radius:15px; background:#18181b; color:#fff; font-size:12.5px;
+  font-weight:600; cursor:pointer; font-family:inherit;
+}
+[data-theme="dark"] #albumTakePhotoBtn { background:#fafafa; color:#09090b; }
+#albumSendAiBtn {
+  position:absolute; right:16px; z-index:3;
+  bottom:calc(58px + var(--safe-bottom, 8px));
+  padding:10px 16px; border:none; border-radius:18px;
+  background:#fafafa; color:#18181b; font-size:13px; font-weight:700;
+  cursor:pointer; font-family:inherit; box-shadow:none;
+}
+#albumViewerCaption { padding-right:130px !important; }
+
+/* ============ 相机浮层（挂在 .phone-container 内） ============ */
+.mono-cam-sheet {
+  position:absolute; inset:0; z-index:9998; background:#09090b;
+  display:flex; flex-direction:column; color:#fafafa;
+}
+.mono-cam-head {
+  flex-shrink:0; display:flex; align-items:center; justify-content:space-between;
+  padding:calc(14px + var(--safe-top, 0px)) 16px 12px; font-size:15px; font-weight:600;
+}
+.mono-cam-head button {
+  min-width:56px; padding:8px 10px; border:none; border-radius:12px;
+  background:#27272a; color:#fafafa; font-size:13px; font-family:inherit; cursor:pointer;
+}
+.mono-cam-stage {
+  flex:1; min-height:0; position:relative; background:#000; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.mono-cam-stage video { width:100%; height:100%; object-fit:cover; display:block; }
+.mono-cam-stage canvas { display:none; }
+.mono-cam-hint {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  padding:30px; text-align:center; color:#a1a1a6; font-size:13px; line-height:1.7;
+}
+.mono-cam-foot {
+  flex-shrink:0; display:flex; align-items:center; justify-content:space-around;
+  padding:18px 20px calc(22px + var(--safe-bottom, 8px)); gap:12px;
+}
+.mono-cam-foot button {
+  border:none; background:#27272a; color:#fafafa; border-radius:14px;
+  padding:11px 14px; font-size:13px; font-family:inherit; cursor:pointer;
+}
+.mono-cam-foot .mono-shutter {
+  width:68px; height:68px; border-radius:50%; background:#fafafa;
+  border:5px solid #71717a; padding:0; flex-shrink:0;
+}
+.mono-cam-foot .mono-shutter:active { background:#d4d4d8; }
+
+/* ============ 选择联系人（发送给 AI） ============ */
+.mono-pick-sheet {
+  position:absolute; inset:0; z-index:9999; background:rgba(9,9,11,.55);
+  display:flex; align-items:flex-end;
+}
+.mono-pick-card {
+  width:100%; max-height:72%; overflow-y:auto; background:#f4f4f5;
+  border-radius:24px 24px 0 0; padding:18px 16px calc(24px + var(--safe-bottom, 8px));
+  box-sizing:border-box;
+}
+[data-theme="dark"] .mono-pick-card { background:#27272a; }
+.mono-pick-title { font-size:15px; font-weight:700; color:#18181b; margin-bottom:14px; }
+[data-theme="dark"] .mono-pick-title { color:#fafafa; }
+.mono-pick-row {
+  display:flex; align-items:center; gap:12px; padding:12px 10px;
+  border-radius:14px; cursor:pointer; color:#18181b; font-size:14px;
+}
+[data-theme="dark"] .mono-pick-row { color:#fafafa; }
+.mono-pick-row:active { background:#e4e4e7; }
+[data-theme="dark"] .mono-pick-row:active { background:#3f3f46; }
+.mono-pick-dot {
+  width:34px; height:34px; border-radius:50%; background:#a1a1a6; flex-shrink:0;
+}
+.mono-pick-row small { color:#71717a; font-size:11px; margin-left:auto; }
+
+
+/* ---- #monoCamSplashFix ---- */
+
+/* ==================== 相机 App / 开屏 · 补全与修复 v1 ==================== */
+
+/* ---------- A. 默认开屏：灰阶压平 + SVG 装饰层 ---------- */
+#bootSplash .mono-splash-frame{
+  position:absolute; top:50%; left:50%;
+  width:180px; height:180px; margin:-150px 0 0 -90px;
+  display:flex; align-items:center; justify-content:center;
+  opacity:.9; pointer-events:none; z-index:0;
+}
+#bootSplash .mono-splash-rule{
+  width:34px; height:1px; background:#d4d4d8; margin:14px 0 0;
+  opacity:0; animation:splashTextIn .8s 1.05s cubic-bezier(.22,1,.36,1) forwards;
+}
+#bootSplash .splash-img{
+  position:relative; z-index:1;
+  background:#f4f4f5 !important;
+  background-image:none !important;
+  box-shadow:0 0 0 1px #d4d4d8 !important;
+  border-radius:32px !important;
+  color:#18181b !important;
+  opacity:1 !important; transform:none !important;
+  animation:none !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+[data-theme="dark"] #bootSplash .splash-img{
+  background:#27272a !important; box-shadow:0 0 0 1px #3f3f46 !important;
+  color:#fafafa !important;
+}
+#bootSplash .splash-title,#bootSplash .splash-dev{
+  position:relative; z-index:1;
+  opacity:1 !important; transform:none !important; animation:none !important;
+  color:#18181b !important;
+}
+#bootSplash .splash-dev{ color:#71717a !important; font-size:12.5px !important; }
+[data-theme="dark"] #bootSplash .splash-title{ color:#fafafa !important; }
+[data-theme="dark"] #bootSplash .splash-dev{ color:#a1a1a6 !important; }
+/* 自定义开屏（图片 / 视频 / 代码）必须盖住装饰层 */
+#bootSplash[data-mono-custom="1"] .mono-splash-frame,
+#bootSplash[data-mono-custom="1"] .mono-splash-rule{ display:none !important; }
+#bootSplash[data-mono-custom="1"] .splash-img,
+#bootSplash[data-mono-custom="1"] .splash-title,
+#bootSplash[data-mono-custom="1"] .splash-dev{ display:none !important; }
+#bootSplash img.mono-splash-media,
+#bootSplash video.mono-splash-media{
+  width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:2;
+}
+#bootSplash .mono-splash-html{
+  position:absolute; inset:0; z-index:2; overflow:hidden;
+}
+#bootSplash .mono-splash-fallback{
+  position:absolute; inset:0; z-index:3; display:flex; align-items:center;
+  justify-content:center; flex-direction:column; gap:12px; color:#a1a1a6;
+  font-size:13px; text-align:center; padding:30px; line-height:1.7;
+}
+
+/* ---------- B. 相机 App 控制台 ---------- */
+.mono-cam-app{
+  background:#f4f4f5 !important; color:#18181b;
+  overflow-y:auto !important; -webkit-overflow-scrolling:touch;
+  padding:18px 16px calc(30px + var(--safe-bottom, 8px)) !important;
+  display:block !important;
+}
+[data-theme="dark"] .mono-cam-app{ background:#18181b !important; color:#fafafa; }
+.mono-cam-hero{
+  display:flex; flex-direction:column; align-items:center;
+  padding:14px 0 20px;
+}
+.mono-cam-hero-ring{
+  width:104px; height:104px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid #d4d4d8; background:#fafafa; color:#52525b;
+  position:relative;
+}
+.mono-cam-hero-ring::after{
+  content:''; position:absolute; inset:9px; border-radius:50%;
+  border:1px dashed #e4e4e7;
+}
+[data-theme="dark"] .mono-cam-hero-ring{
+  background:#27272a; border-color:#3f3f46; color:#a1a1a6;
+}
+[data-theme="dark"] .mono-cam-hero-ring::after{ border-color:#3f3f46; }
+.mono-cam-hero-title{ margin-top:16px; font-size:19px; font-weight:700; letter-spacing:2px; }
+.mono-cam-hero-sub{ margin-top:6px; font-size:12px; color:#71717a; }
+[data-theme="dark"] .mono-cam-hero-sub{ color:#a1a1a6; }
+
+.mono-cam-recent{
+  width:100%; display:flex; align-items:center; gap:12px;
+  padding:12px; border:1px solid #e4e4e7; border-radius:16px;
+  background:#fff; cursor:pointer; font-family:inherit; text-align:left;
+  color:inherit; margin-bottom:20px;
+}
+[data-theme="dark"] .mono-cam-recent{ background:#27272a; border-color:#3f3f46; }
+.mono-cam-recent-thumb{
+  width:48px; height:48px; border-radius:12px; flex-shrink:0;
+  background:#f4f4f5; color:#a1a1a6; display:flex; align-items:center;
+  justify-content:center; overflow:hidden;
+}
+.mono-cam-recent-thumb img{ width:100%; height:100%; object-fit:cover; }
+[data-theme="dark"] .mono-cam-recent-thumb{ background:#3f3f46; }
+.mono-cam-recent-txt{ display:flex; flex-direction:column; gap:3px; flex:1; min-width:0; }
+.mono-cam-recent-txt b{ font-size:14px; font-weight:600; }
+.mono-cam-recent-txt small{ font-size:11.5px; color:#8e8e93; }
+.mono-cam-recent-arrow{ color:#a1a1a6; display:flex; }
+
+.mono-cam-label{
+  font-size:11px; font-weight:700; letter-spacing:1.5px;
+  color:#8e8e93; margin:0 2px 10px; text-transform:uppercase;
+}
+.mono-cam-opts{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:22px;
+}
+.mono-cam-opt{
+  display:flex; align-items:center; gap:10px; padding:12px 11px;
+  border:1px solid #e4e4e7; border-radius:14px; background:#fff;
+  cursor:pointer; font-family:inherit; color:inherit; text-align:left;
+  min-width:0;
+}
+[data-theme="dark"] .mono-cam-opt{ background:#27272a; border-color:#3f3f46; }
+.mono-cam-opt .ic{
+  width:32px; height:32px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background:#f4f4f5; color:#52525b;
+}
+[data-theme="dark"] .mono-cam-opt .ic{ background:#3f3f46; color:#d4d4d8; }
+.mono-cam-opt .tx{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.mono-cam-opt .tx b{ font-size:12.5px; font-weight:600; white-space:nowrap; }
+.mono-cam-opt .tx small{ font-size:10.5px; color:#8e8e93; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; }
+.mono-cam-opt[data-on="1"]{ border-color:#18181b; }
+[data-theme="dark"] .mono-cam-opt[data-on="1"]{ border-color:#fafafa; }
+
+.mono-cam-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.mono-cam-actions button{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 8px; border:1px solid #e4e4e7; border-radius:14px;
+  background:#fff; color:inherit; font-size:13px; font-weight:600;
+  font-family:inherit; cursor:pointer;
+}
+[data-theme="dark"] .mono-cam-actions button{ background:#27272a; border-color:#3f3f46; }
+.mono-cam-primary{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:16px; border:none; border-radius:16px;
+  background:#18181b; color:#fff; font-size:15px; font-weight:700;
+  font-family:inherit; cursor:pointer;
+}
+[data-theme="dark"] .mono-cam-primary{ background:#fafafa; color:#09090b; }
+.mono-cam-note{ text-align:center; font-size:11px; color:#8e8e93; margin-top:12px; line-height:1.6; }
+
+/* ---------- C. 实时取景浮层：网格 / 倒计时 / 状态条 ---------- */
+.mono-cam-grid{
+  position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:
+    linear-gradient(to right, transparent 33.2%, rgba(255,255,255,.32) 33.2%, rgba(255,255,255,.32) 33.5%, transparent 33.5%,
+                    transparent 66.4%, rgba(255,255,255,.32) 66.4%, rgba(255,255,255,.32) 66.7%, transparent 66.7%),
+    linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,.32) 33.2%, rgba(255,255,255,.32) 33.5%, transparent 33.5%,
+                    transparent 66.4%, rgba(255,255,255,.32) 66.4%, rgba(255,255,255,.32) 66.7%, transparent 66.7%);
+}
+.mono-cam-countdown{
+  position:absolute; inset:0; z-index:4; display:none;
+  align-items:center; justify-content:center;
+  font-size:76px; font-weight:300; color:#fafafa;
+  font-variant-numeric:tabular-nums; letter-spacing:-2px;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+  background:rgba(9,9,11,.25);
+}
+.mono-cam-mode{
+  position:absolute; top:12px; left:50%; transform:translateX(-50%);
+  z-index:3; padding:5px 12px; border-radius:12px;
+  background:rgba(9,9,11,.5); color:#fafafa; font-size:11px;
+  font-weight:600; letter-spacing:.5px; white-space:nowrap;
+}
+
+
+/* ---- #monoCamSimpleFix ---- */
+
+/* ============ 相机 App · 只保留拍照（全 SVG） ============ */
+.mono-cam-simple{
+  background:#f4f4f5 !important; color:#18181b;
+  display:flex !important; flex-direction:column;
+  align-items:center; justify-content:center;
+  padding:24px 20px calc(30px + var(--safe-bottom, 8px)) !important;
+  overflow:hidden !important;
+}
+[data-theme="dark"] .mono-cam-simple{ background:#18181b !important; color:#fafafa; }
+.mono-cam-simple-art{
+  color:#a1a1a6; display:flex; align-items:center; justify-content:center;
+  animation:monoCamArtIn .8s cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"] .mono-cam-simple-art{ color:#71717a; }
+.mono-cam-simple-art svg circle:nth-child(1){ animation:monoCamRing 18s linear infinite; transform-origin:100px 100px; }
+.mono-cam-simple-title{
+  margin-top:26px; font-size:21px; font-weight:700; letter-spacing:5px; padding-left:5px;
+  animation:monoCamTextIn .7s .1s cubic-bezier(.22,1,.36,1);
+}
+.mono-cam-simple-sub{
+  margin-top:9px; font-size:12px; color:#8e8e93; letter-spacing:1px;
+  animation:monoCamTextIn .7s .18s cubic-bezier(.22,1,.36,1);
+}
+.mono-cam-simple-btn{
+  margin-top:38px; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:14px 38px; border:none; border-radius:18px;
+  background:#18181b; color:#fafafa; font-size:15px; font-weight:700;
+  letter-spacing:2px; font-family:inherit; cursor:pointer;
+  animation:monoCamTextIn .7s .26s cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"] .mono-cam-simple-btn{ background:#fafafa; color:#09090b; }
+.mono-cam-simple-btn:active{ transform:scale(.97); }
+.mono-cam-simple-note{
+  margin-top:16px; font-size:11px; color:#a1a1a6; letter-spacing:.5px;
+}
+@keyframes monoCamArtIn{ from{opacity:0;transform:scale(.88)} to{opacity:1;transform:none} }
+@keyframes monoCamTextIn{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+@keyframes monoCamRing{ to{transform:rotate(360deg)} }
+
+/* ---------- 取景浮层：SVG 控件 ---------- */
+.mono-cam-head{ background:#09090b !important; border-bottom:1px solid #27272a !important; }
+.mono-cam-head .mono-cam-head-title{ font-size:14px; font-weight:600; letter-spacing:2px; }
+.mono-cam-icon-btn{
+  min-width:0 !important; width:40px !important; height:40px !important;
+  padding:0 !important; border-radius:50% !important;
+  background:#27272a !important; color:#fafafa !important;
+  display:flex !important; align-items:center; justify-content:center;
+}
+.mono-cam-icon-btn svg{ width:20px; height:20px; }
+.mono-cam-foot{ background:#09090b !important; border-top:1px solid #27272a !important; }
+.mono-cam-svg-shutter{
+  width:72px !important; height:72px !important; padding:0 !important;
+  border:none !important; background:transparent !important; color:#fafafa !important;
+  display:flex !important; align-items:center; justify-content:center; flex-shrink:0;
+}
+.mono-cam-svg-shutter:active{ color:#a1a1a6 !important; }
+.mono-cam-frame{
+  position:absolute; inset:0; width:100%; height:100%; z-index:2;
+  pointer-events:none; stroke:#fafafa; fill:none;
+}
+.mono-cam-hint{
+  flex-direction:column; gap:12px; color:#a1a1a6 !important;
+}
+.mono-cam-hint span{ font-size:12px; letter-spacing:1px; }
+.mono-cam-spinner{ animation:monoSpinner 1s linear infinite; transform-origin:20px 20px; }
+@keyframes monoSpinner{ to{transform:rotate(360deg)} }
+/* 旧的 CSS 网格 / 倒计时不再使用 */
+.mono-cam-grid,.mono-cam-countdown,.mono-cam-mode{ display:none !important; }
+
+/* ============ 开屏动画 · 再次优化 ============ */
+/* 1. 装饰环缓慢旋转 + 淡入（纯灰阶，无光晕） */
+#bootSplash .mono-splash-frame svg{ animation:monoSplashRing 16s linear infinite; transform-origin:90px 90px; }
+@keyframes monoSplashRing{ to{transform:rotate(360deg)} }
+#bootSplash .mono-splash-frame{ animation:monoSplashFade .8s ease; }
+
+/* 2. 🍥 稳定淡入：基础 opacity 由补丁强制为 1，动画被取消也不会消失 */
+#bootSplash .splash-img{
+  animation:monoSplashImgIn .75s cubic-bezier(.22,1,.36,1) !important;
+}
+@keyframes monoSplashImgIn{ from{opacity:0;transform:scale(.86)} to{opacity:1;transform:none} }
+
+/* 3. 标题字距展开 / 副标题淡入 */
+#bootSplash .splash-title{ animation:monoSplashTitle .8s .12s cubic-bezier(.22,1,.36,1) !important; }
+@keyframes monoSplashTitle{ from{opacity:0;letter-spacing:15px;transform:translateY(6px)} to{opacity:1;letter-spacing:6px;transform:none} }
+#bootSplash .splash-dev{ animation:monoSplashTextIn .75s .3s ease !important; }
+#bootSplash .mono-splash-rule{ animation:monoSplashRule .7s .35s ease !important; }
+@keyframes monoSplashTextIn{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes monoSplashRule{ from{opacity:0;width:0} to{opacity:1;width:34px} }
+
+/* 4. 底部细进度线（2s 默认 / 4.5s 自定义） */
+.mono-splash-progress{
+  position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:#a1a1a6; z-index:5; opacity:.75;
+  animation:monoSplashProgress var(--mono-splash-dur, 2s) linear forwards;
+}
+[data-theme="dark"] .mono-splash-progress{ background:#52525b; }
+@keyframes monoSplashProgress{ to{width:100%} }
+
+/* 5. 自定义内容淡入 */
+@keyframes monoSplashFade{ from{opacity:0} to{opacity:1} }
+#bootSplash .mono-splash-html{ animation:monoSplashFade .55s ease; }
+#bootSplash img.mono-splash-media,
+#bootSplash video.mono-splash-media{ animation:monoSplashFade .6s ease; }
+
+/* 6. 加载态：SVG 转圈，媒体就绪后移除 */
+.mono-splash-loading{
+  position:absolute; inset:0; z-index:4; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:14px;
+  color:#a1a1a6; font-size:12px; letter-spacing:1px; background:#000;
+}
+.mono-splash-loading svg{ animation:monoSpinner 1s linear infinite; transform-origin:20px 20px; }
+
+/* 7. 失败兜底更精致 */
+#bootSplash .mono-splash-fallback{ gap:14px !important; }
+#bootSplash .mono-splash-fallback .mono-fb-title{ font-size:15px; font-weight:600; color:#52525b; }
+#bootSplash .mono-splash-fallback .mono-fb-sub{ font-size:12px; color:#a1a1a6; }
+#bootSplash .mono-splash-fallback .mono-fb-btn{
+  margin-top:8px; padding:9px 20px; border:1px solid #d4d4d8; border-radius:14px;
+  background:#fafafa; color:#18181b; font-size:12.5px; font-weight:600;
+  font-family:inherit; cursor:pointer;
+}
+/* 8. 退场更顺滑 */
+#bootSplash{ transition:opacity .7s ease, visibility .7s ease !important; }
+#bootSplash.hide{ opacity:0 !important; visibility:hidden !important; }
+
+
+/* ---- #monoIosCamFix ---- */
+
+/* ==================== 仿 iOS 原生相机 · 灰阶版 ==================== */
+
+/* 相机 App 插画落地页已删除：不再显示任何中间页 */
+#cameraOverlay{ display:none !important; }
+.mono-cam-simple,.mono-cam-simple-art,.mono-cam-simple-title,
+.mono-cam-simple-sub,.mono-cam-simple-btn,.mono-cam-simple-note{ display:none !important; }
+
+/* ---------- 全屏黑底容器 ---------- */
+.mono-cam-sheet{
+  position:absolute !important; inset:0 !important; z-index:10000 !important;
+  background:#000 !important; color:#fafafa !important;
+  display:block !important; overflow:hidden !important;
+}
+
+/* ---------- 4:3 取景区（iOS 标志性构图，上下留黑） ---------- */
+.mono-ios-stage{
+  position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+  width:100%; aspect-ratio:4/3; max-height:100%; background:#000;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.mono-ios-stage video{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.mono-ios-stage canvas{ display:none; }
+.mono-ios-hint{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px;
+  color:#71717a; font-size:12px; letter-spacing:1px; background:#000;
+}
+.mono-ios-hint svg{ opacity:.55; }
+/* 不转圈：静态相机图标 */
+.mono-cam-spinner,.mono-splash-loading svg{ animation:none !important; }
+
+/* ---------- 顶部工具条 ---------- */
+.mono-ios-top{
+  position:absolute; top:0; left:0; right:0; z-index:5;
+  display:flex; align-items:center; gap:10px;
+  padding:calc(14px + var(--safe-top, 0px)) 20px 12px;
+  background:rgba(0,0,0,.34);
+}
+.mono-ios-top-btn{
+  width:38px; height:38px; border-radius:50%; padding:0;
+  border:none; background:transparent; color:#fafafa;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.mono-ios-top-btn:active{ background:rgba(250,250,250,.16); }
+.mono-ios-top-btn.on{ background:rgba(250,250,250,.22); }
+.mono-ios-top-spacer{ flex:1; }
+
+/* ---------- 底部控制区 ---------- */
+.mono-ios-bottom{
+  position:absolute; left:0; right:0; bottom:0; z-index:5;
+  padding:0 30px calc(26px + var(--safe-bottom, 8px));
+  background:rgba(0,0,0,.34);
+}
+.mono-ios-modes{
+  display:flex; align-items:center; justify-content:center; gap:28px;
+  padding:16px 0 20px; font-size:12px; letter-spacing:1.5px;
+  color:rgba(250,250,250,.5); user-select:none;
+}
+.mono-ios-modes .on{ color:#fafafa; font-weight:700; letter-spacing:2px; }
+.mono-ios-controls{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mono-ios-thumb{
+  width:52px; height:52px; border-radius:12px; padding:0;
+  border:1px solid #3f3f46; background:#27272a; color:#a1a1a6;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; cursor:pointer; flex-shrink:0;
+}
+.mono-ios-thumb img{ width:100%; height:100%; object-fit:cover; }
+.mono-ios-shutter{
+  width:76px; height:76px; padding:0; border:none; background:transparent;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0;
+}
+.mono-ios-shutter .mono-ios-core{ transition:transform .12s ease; transform-origin:40px 40px; }
+.mono-ios-shutter:active .mono-ios-core{ transform:scale(.86); }
+.mono-ios-flip{
+  width:52px; height:52px; border-radius:50%; padding:0;
+  border:none; background:rgba(250,250,250,.16); color:#fafafa;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0;
+}
+.mono-ios-flip:active{ background:rgba(250,250,250,.3); }
+
+/* 旧浮层结构全部退役 */
+.mono-cam-head,.mono-cam-stage,.mono-cam-foot,.mono-cam-frame,
+.mono-cam-grid,.mono-cam-countdown,.mono-cam-mode{ display:none !important; }
+
+/* ==================== 清除开屏「轮盘」 ==================== */
+/* 旋转虚线圆环、相机插画圆环、加载转圈，全部去掉 */
+#bootSplash .mono-splash-frame,
+#bootSplash .mono-splash-frame svg{
+  display:none !important; animation:none !important;
+}
+#bootSplash .mono-splash-progress{ animation:monoSplashProgress var(--mono-splash-dur,2s) linear forwards; }
+/* 开屏重新居中：没有圆环后由 🍥 单独领衔 */
+#bootSplash{ gap:0 !important; }
+#bootSplash .splash-img{ margin-top:0 !important; }
+#bootSplash .splash-title{ margin-top:30px !important; }
+
+
+/* ---- #monoFix3Css ---- */
+
+/* ==================== 头像几何修复（防拉伸 / 压扁 / 平铺） ==================== */
+.chat-avatar,.msg-avatar,.contact-avatar,.me-avatar,.xhs-avatar,
+.xhs-ai-card-av,.persona-card-avatar,.edit-avatar,.ch-card-avatar,
+.offline-char-av,.group-avatar-icon .cell,.group-select-item .avatar,
+.group-setting-member .avatar,.forward-target-item .avatar,
+.dl-receiver .avatar,.call-avatar-fallback,.call-self-pip-fallback,
+#listenMeAvatar,#listenOtherAvatar,#chEditAvatarPreview,#peAvatarPreview,
+#pickNewContactAvatarPreview,.music-invite-ico,.pcard-avatar{
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  flex-shrink:0 !important;
+  overflow:hidden !important;
+}
+.chat-avatar img,.msg-avatar img,.contact-avatar img,.me-avatar img,
+.xhs-avatar img,.persona-card-avatar img,.edit-avatar img,
+.ch-card-avatar img,.offline-char-av img,
+.forward-target-item .avatar img,.dl-receiver .avatar img,
+.group-select-item .avatar img,.group-setting-member .avatar img,
+.call-avatar-img,.pcard-avatar img{
+  width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center !important;
+  display:block !important; border-radius:inherit !important;
+}
+
+/* ==================== 相机：入口兜底 ==================== */
+/* 中间页保持隐藏，但任何路径把 overlay 点亮都不该显示空白 */
+#cameraOverlay{ display:none !important; }
+/* 开屏圆盘：末段再兜一层，防止后续动态注入 */
+#bootSplash .mono-splash-frame{ display:none !important; animation:none !important; }
+
+
+/* ---- #monoCardsFullColorFix ---- */
+
+/* ============================================================
+   特殊卡片 · 全彩恢复 v2   —— 清除所有「黑色污染」
+   只还原底色 / 文字色 / 边框色；光效与动画保持已删除状态。
+   ============================================================ */
+
+/* ---------- 1. 服务页 / 余额 / 商城：黑绿紫渐变 ---------- */
+#phoneContainer .service-green-card,
+#phoneContainer .rc-balance-card,
+#phoneContainer .wallet-balance-card{
+  background-image:linear-gradient(135deg,#07C160,#049C4E) !important;
+  background-color:#049C4E !important;
+  color:#fff !important;
+}
+#phoneContainer .service-green-card *,
+#phoneContainer .rc-balance-card *,
+#phoneContainer .wallet-balance-card *{
+  color:#fff !important;
+}
+#phoneContainer .sg-balance,
+#phoneContainer .rc-balance-label,
+#phoneContainer .wallet-balance-label{
+  color:rgba(255,255,255,.85) !important;
+}
+#phoneContainer .store-banner{
+  background-image:linear-gradient(135deg,#7B6FF0,#5E5CE6) !important;
+  background-color:#5E5CE6 !important;
+  color:#fff !important;
+}
+#phoneContainer .store-banner *{ color:#fff !important; }
+
+/* ---------- 2. 钱包银行卡：5 种原色 ---------- */
+#phoneContainer .wallet-card[data-style="red"]{
+  background-image:linear-gradient(145deg,#e63946,#a01a24) !important;
+  background-color:#c12733 !important; color:#fff !important;
+}
+#phoneContainer .wallet-card[data-style="blue"]{
+  background-image:linear-gradient(145deg,#1d3557,#0b2545) !important;
+  background-color:#14283f !important; color:#fff !important;
+}
+#phoneContainer .wallet-card[data-style="silver"]{
+  background-image:linear-gradient(145deg,#8e8e93,#636366) !important;
+  background-color:#8e8e93 !important; color:#fff !important;
+}
+#phoneContainer .wallet-card[data-style="graphite"]{
+  background-image:linear-gradient(145deg,#5a5a5e,#3a3a3c) !important;
+  background-color:#4a4a4e !important; color:#fff !important;
+}
+#phoneContainer .wallet-card[data-style="obsidian"]{
+  background-image:linear-gradient(145deg,#2c2c2e,#1c1c1e) !important;
+  background-color:#242426 !important; color:#fff !important;
+}
+#phoneContainer .wallet-card,
+#phoneContainer .wallet-card *{ color:#fff !important; }
+#phoneContainer .rc-card-logo{ color:#fff !important; }
+
+/* ---------- 3. 礼物域：粉紫全链路 ---------- */
+#phoneContainer .gift-fab,
+#phoneContainer .gift-save,
+#phoneContainer .gift-send-ok{
+  background-image:linear-gradient(135deg,#FF4D94,#E6005C) !important;
+  background-color:#E6005C !important;
+  color:#fff !important;
+}
+#phoneContainer .gift-save:disabled,
+#phoneContainer .gift-send-ok:disabled{
+  background-image:none !important; background-color:#d0d0d6 !important;
+  color:#8e8e93 !important;
+}
+#phoneContainer .gift-cat.active{
+  background-image:none !important; background-color:#8e8e93 !important;
+  color:#fff !important;
+}
+#phoneContainer .gift-cat.active *{ color:#fff !important; }
+#phoneContainer .gift-send-item.selected{
+  background-image:none !important; background-color:#FFF0F6 !important;
+  border-color:#E6005C !important; color:#1c1c1e !important;
+}
+#phoneContainer .gift-send-item.selected *{ color:#1c1c1e !important; }
+#phoneContainer .gift-open-box,
+#phoneContainer #giftOpenOverlay .gift-open-box{
+  background-image:linear-gradient(135deg,#FF4D94,#E6005C) !important;
+  background-color:#E6005C !important; color:#fff !important;
+}
+/* 开箱遮罩：原设计是深紫黑，之前被压成浅灰白（白底白字看不见） */
+#phoneContainer .gift-open-overlay,
+#phoneContainer #giftOpenOverlay{
+  background-image:none !important;
+  background-color:rgba(48,10,32,.92) !important;
+}
+#phoneContainer .gift-open-overlay,
+#phoneContainer #giftOpenOverlay{ color:#fff !important; }
+#phoneContainer .gift-open-overlay *,
+#phoneContainer #giftOpenOverlay *{ color:#fff !important; }
+#phoneContainer .gift-open-name{ color:#fff !important; }
+#phoneContainer .gift-open-desc{ color:rgba(255,255,255,.7) !important; }
+#phoneContainer .gift-open-from{ color:rgba(255,255,255,.5) !important; }
+#phoneContainer .gift-open-close{
+  background-image:none !important;
+  background-color:rgba(255,255,255,.18) !important;
+  color:#fff !important;
+}
+#phoneContainer .gift-card-price,
+#phoneContainer .gift-card-from{ color:#E6005C !important; }
+/* 聊天里的礼物卡：白底深字，价格/来源保持粉 */
+#phoneContainer .msg-bubble.gift-bubble .gift-card{
+  background-image:none !important; background-color:#fff !important;
+  color:#1c1c1e !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-price,
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-from{
+  color:#E6005C !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-name{ color:#1c1c1e !important; }
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-desc{ color:#8e8e93 !important; }
+
+/* ---------- 4. 红包 / 转账：确保文字层次与金色 ---------- */
+#phoneContainer .transfer-card,
+#phoneContainer .redpacket-card,
+#phoneContainer .redpacket-vcard,
+#phoneContainer .redpacket-body,
+#phoneContainer .redpacket-flap,
+#phoneContainer .rp-detail-card,
+#phoneContainer .rp-detail-footer{ color:#fff !important; }
+#phoneContainer .transfer-card *,
+#phoneContainer .redpacket-card *,
+#phoneContainer .redpacket-vcard *,
+#phoneContainer .redpacket-overlay .redpacket-flap *,
+#phoneContainer .rp-detail-card *{ color:#fff !important; }
+#phoneContainer .redpacket-result-amount{ color:#FFD700 !important; }
+#phoneContainer .redpacket-result-label{ color:rgba(255,255,255,.85) !important; }
+#phoneContainer .rp-detail-item-name,
+#phoneContainer .rp-detail-item-amount{ color:#1c1c1e !important; }
+#phoneContainer .rp-detail-item-name .rp-lucky{
+  color:#B7271F !important;
+  background-image:linear-gradient(180deg,#FFE066,#FFC107) !important;
+  background-color:#FFD54F !important;
+}
+#phoneContainer .rp-lucky{
+  color:#B7271F !important;
+  background-image:linear-gradient(180deg,#FFE066,#FFC107) !important;
+  background-color:#FFD54F !important;
+}
+#phoneContainer .rp-detail-item-amount.lucky{ color:#B7271F !important; }
+#phoneContainer .rp-detail-list{
+  background-image:none !important; background-color:#fff !important;
+}
+#phoneContainer .redpacket-open-btn{
+  color:#B7271F !important;
+  background-image:radial-gradient(circle at 30% 30%,#FFF2A8,#FFD700 40%,#E8A317 100%) !important;
+  background-color:#FFD700 !important;
+}
+#phoneContainer .redpacket-overlay{
+  background-image:none !important; background-color:rgba(20,5,0,.88) !important;
+}
+
+/* ---------- 5. 外卖域：橙 ---------- */
+#phoneContainer .dl-tabbar-item.active{
+  background-image:none !important; background-color:rgba(255,107,53,.10) !important;
+  color:#FF6B35 !important;
+}
+#phoneContainer .dl-tabbar-item.active *{ color:#FF6B35 !important; }
+#phoneContainer #shoppingPaneDelivery .dl-tabbar-item.active{
+  background-color:rgba(255,107,53,.10) !important;
+}
+#phoneContainer .dl-menu-cat.active{
+  background-image:none !important; background-color:#fff !important;
+  color:#E8532E !important;
+}
+#phoneContainer .dl-menu-cat.active::before{
+  background-image:none !important; background-color:#FF6B35 !important;
+}
+#phoneContainer .dl-cat.active{ color:#E8532E !important; }
+#phoneContainer .dl-cat.active .bubble{
+  background-image:none !important; background-color:#FFF3EC !important;
+  color:#E8532E !important;
+}
+#phoneContainer .dl-cat.active .bubble svg{ color:#E8532E !important; stroke:#E8532E !important; }
+#phoneContainer .dl-cat.active span{ color:#E8532E !important; }
+#phoneContainer .dl-dish-price,
+#phoneContainer .dl-shop-tag{ color:#E8532E !important; }
+#phoneContainer .dl-dish-badge{
+  background-image:none !important; background-color:#E8532E !important;
+  color:#fff !important;
+}
+#phoneContainer .dl-shop-logo,
+#phoneContainer .dl-dish-img{
+  background-image:none !important; background-color:#FFF3EC !important;
+  color:#FF6B35 !important;
+}
+#phoneContainer .dl-submit-btn{
+  background-image:linear-gradient(135deg,#FF8C42,#E8532E) !important;
+  background-color:#E8532E !important; color:#fff !important;
+}
+#phoneContainer .dl-shop-head .logo-big svg{ color:#FF6B35 !important; stroke:#FF6B35 !important; }
+
+/* ---------- 6. 一起听 / 纪念日 / 音乐 ---------- */
+#phoneContainer .msg-bubble.music-invite-bubble{
+  background-image:linear-gradient(135deg,#ff7eb3,#ff758c) !important;
+  background-color:#ff7eb3 !important; color:#fff !important;
+}
+#phoneContainer .msg-bubble.music-invite-bubble *{ color:#fff !important; }
+#phoneContainer .music-invite-ico{
+  background-image:linear-gradient(135deg,#ff7eb3,#ff758c) !important;
+  background-color:#ff7eb3 !important; color:#fff !important;
+}
+#phoneContainer .anniv-hero-card{
+  background-image:linear-gradient(135deg,#FF7EB3,#FF4D94) !important;
+  background-color:#FF4D94 !important; color:#fff !important;
+}
+#phoneContainer .anniv-hero-card *{ color:#fff !important; }
+
+/* ---------- 7. 渐变按钮 / 图标（原本就是彩色，被去光补丁压成纯黑） ---------- */
+#phoneContainer .appeal-btn{
+  background-image:linear-gradient(160deg,#07C160,#049C4E) !important;
+  background-color:#049C4E !important; color:#fff !important;
+}
+#phoneContainer .pe-btn-save{
+  background-image:linear-gradient(135deg,#7B6FF0,#5E5CE6) !important;
+  background-color:#5E5CE6 !important; color:#fff !important;
+}
+#phoneContainer .ai-send-btn{
+  background-image:linear-gradient(135deg,#0A84FF,#0055D6) !important;
+  background-color:#0055D6 !important; color:#fff !important;
+}
+#phoneContainer .gt-floating-ball{
+  background-image:linear-gradient(135deg,#7B6FF0,#5E5CE6) !important;
+  background-color:#5E5CE6 !important; color:#fff !important;
+}
+#phoneContainer .mcp-card-icon,
+#phoneContainer .mcp-preset-card .ic{
+  background-image:linear-gradient(135deg,#0A84FF,#0060C8) !important;
+  background-color:#0070E0 !important; color:#fff !important;
+}
+#phoneContainer .mcp-card-icon.builtin{
+  background-image:linear-gradient(135deg,#34C759,#16A34A) !important;
+  background-color:#16A34A !important;
+}
+#phoneContainer .mcp-card-icon.http{
+  background-image:linear-gradient(135deg,#BF5AF2,#7C3AED) !important;
+  background-color:#7C3AED !important;
+}
+
+/* ---------- 8. 暗色模式同样保持彩色（覆盖前面所有 dark 灰阶规则） ---------- */
+[data-theme="dark"] #phoneContainer .service-green-card,
+[data-theme="dark"] #phoneContainer .rc-balance-card,
+[data-theme="dark"] #phoneContainer .wallet-balance-card{
+  background-image:linear-gradient(135deg,#07C160,#049C4E) !important;
+  background-color:#049C4E !important; color:#fff !important;
+}
+[data-theme="dark"] #phoneContainer .store-banner{
+  background-image:linear-gradient(135deg,#7B6FF0,#5E5CE6) !important;
+  background-color:#5E5CE6 !important; color:#fff !important;
+}
+[data-theme="dark"] #phoneContainer .gift-cat.active,
+[data-theme="dark"] #phoneContainer .gift-send-item.selected,
+[data-theme="dark"] #phoneContainer .gift-open-overlay,
+[data-theme="dark"] #phoneContainer #giftOpenOverlay{
+  color:#fff !important;
+}
+[data-theme="dark"] #phoneContainer .gift-send-item.selected *{ color:#1c1c1e !important; }
+[data-theme="dark"] #phoneContainer .gift-open-overlay,
+[data-theme="dark"] #phoneContainer #giftOpenOverlay{
+  background-image:none !important; background-color:rgba(48,10,32,.92) !important;
+}
+[data-theme="dark"] #phoneContainer .anniv-hero-card{
+  background-image:linear-gradient(135deg,#FF7EB3,#FF4D94) !important;
+  background-color:#FF4D94 !important; color:#fff !important;
+}
+[data-theme="dark"] #phoneContainer .dl-shop-logo,
+[data-theme="dark"] #phoneContainer .dl-dish-img{
+  background-image:none !important; background-color:#2a1a13 !important;
+  color:#FF6B35 !important;
+}
+[data-theme="dark"] #phoneContainer .rp-detail-list{
+  background-image:none !important; background-color:#1c1c1e !important;
+}
+[data-theme="dark"] #phoneContainer .rp-detail-item-name,
+[data-theme="dark"] #phoneContainer .rp-detail-item-amount{ color:#f2f2f7 !important; }
+
+
+/* ---- #monoCardsFinalFix ---- */
+
+
+
+
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.letter-bubble 
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.letter-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.transfer-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.redpacket-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.gift-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.delivery-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.letter-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.transfer-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.redpacket-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.gift-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.delivery-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.letter-bubble {
+  background: none !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ---------- 2. 一起听卡：粉渐变本体 + 强制去滤镜 ---------- */
+#phoneContainer #wechatOverlay .chat-messages .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer #wechatOverlay .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer #wechatOverlay .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-theme="dark"][data-bubble-color="mono"] .chat-messages .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer #wechatOverlay[data-wechat-theme^="pop"] .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer.phone-container[data-tw-theme="on"] #wechatOverlay .msg-row.other .msg-bubble.music-invite-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.self .msg-bubble.music-invite-bubble,
+#phoneContainer[data-theme="dark"] #wechatOverlay .chat-messages .msg-row.other .msg-bubble.music-invite-bubble {
+  background-image: linear-gradient(135deg,#ff7eb3,#ff758c) !important;
+  background-color: #ff7eb3 !important;
+  color: #fff !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ---------- 3. 卡片内文字：白（覆盖 monoAllFix 的灰黑） ---------- */
+#phoneContainer .transfer-card *,
+#phoneContainer .transfer-card svg,
+#phoneContainer .transfer-card svg *,
+#phoneContainer .redpacket-card *,
+#phoneContainer .redpacket-card svg *,
+#phoneContainer .redpacket-vcard *,
+#phoneContainer .redpacket-vcard svg *,
+#phoneContainer .redpacket-overlay .redpacket-body *,
+#phoneContainer .rp-detail-card *,
+#phoneContainer .msg-bubble.music-invite-bubble *,
+#phoneContainer .music-invite-ico *,
+#phoneContainer .gift-open-box *,
+#phoneContainer .anniv-hero-card *,
+#phoneContainer .service-green-card *,
+#phoneContainer .rc-balance-card *,
+#phoneContainer .wallet-balance-card *,
+#phoneContainer .store-banner * {
+  color: #fff !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* ---------- 4. 卡片内 SVG 线条：白（修复黑色箭头） ---------- */
+#phoneContainer .transfer-card svg,
+#phoneContainer .transfer-card svg *,
+#phoneContainer .redpacket-card svg,
+#phoneContainer .redpacket-card svg *,
+#phoneContainer .redpacket-vcard svg,
+#phoneContainer .redpacket-vcard svg *,
+#phoneContainer .redpacket-overlay svg,
+#phoneContainer .redpacket-overlay svg *,
+#phoneContainer .msg-bubble.music-invite-bubble svg,
+#phoneContainer .msg-bubble.music-invite-bubble svg * {
+  stroke: #fff !important;
+  fill: none !important;
+}
+
+/* 白底礼物卡：文字深、价格粉，线条恢复中性 */
+#phoneContainer .msg-bubble.gift-bubble .gift-card,
+#phoneContainer .msg-bubble.gift-bubble .gift-card * {
+  color: #1c1c1e !important;
+  filter: none !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-price,
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-from {
+  color: #E6005C !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-desc {
+  color: #8e8e93 !important;
+}
+
+/* ---------- 6. 红包开屏 / 详情：金色与白字不被反相 ---------- */
+#phoneContainer .redpacket-open-btn { color: #B7271F !important; }
+#phoneContainer .redpacket-result-amount { color: #FFD700 !important; }
+#phoneContainer .rp-detail-item-name,
+#phoneContainer .rp-detail-item-amount { color: #1c1c1e !important; }
+[data-theme="dark"] #phoneContainer .rp-detail-item-name,
+[data-theme="dark"] #phoneContainer .rp-detail-item-amount { color: #f2f2f7 !important; }
+
+/* ---------- 6b. 礼物卡：外层 font-size/line-height:0 会把文字压成 0 高 ---------- */
+#phoneContainer .msg-bubble.gift-bubble .gift-card,
+#phoneContainer .msg-bubble.gift-bubble .gift-card * {
+  line-height: 1.4 !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card {
+  font-size: 14px !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-img {
+  font-size: 48px !important;
+}
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-price { font-size: 15px !important; }
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-desc,
+#phoneContainer .msg-bubble.gift-bubble .gift-card .gift-card-from { font-size: 11.5px !important; }
+
+/* ---------- 7. 低电量模式的整屏降饱和，不波及特殊卡片 ---------- */
+#phoneContainer.low-power .transfer-card,
+#phoneContainer.low-power .redpacket-card,
+#phoneContainer.low-power .redpacket-vcard,
+#phoneContainer.low-power .msg-bubble.music-invite-bubble,
+#phoneContainer.low-power .gift-open-box {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+
+/* ---- #uiRefineFix ---- */
+
+/* ============================================================
+   微信主框架 · UI 重构 v1
+   设计语言：iOS grouped list / 统一 40px 图标底盘 / 0.5px 缩进分割线
+   / 毛玻璃导航 / 克制的字重层级。黑白灰，特殊卡片彩色保持不变。
+   ============================================================ */
+
+/* ---------- 0. 设计令牌 ---------- */
+#phoneContainer {
+  --ui-bg:       #f2f2f7;
+  --ui-card:     #ffffff;
+  --ui-tint:     #f1f1f4;
+  --ui-tint-2:   #e9e9ed;
+  --ui-sep:      rgba(60,60,67,.11);
+  --ui-line:     rgba(0,0,0,.045);
+  --ui-ink:      #18181b;
+  --ui-ink-2:    #6e6e73;
+  --ui-ink-3:    #a1a1a6;
+  --ui-r:        18px;
+  --ui-hair:     0.5px;
+}
+#phoneContainer[data-theme="dark"],
+[data-theme="dark"] #phoneContainer {
+  --ui-bg:       #0d0d0f;
+  --ui-card:     #1c1c1e;
+  --ui-tint:     #27272a;
+  --ui-tint-2:   #2f2f33;
+  --ui-sep:      rgba(255,255,255,.10);
+  --ui-line:     rgba(255,255,255,.07);
+  --ui-ink:      #fafafa;
+  --ui-ink-2:    #a1a1a6;
+  --ui-ink-3:    #71717a;
+}
+
+/* ---------- 1. 页面底色 ---------- */
+#phoneContainer .discover-view,
+#phoneContainer .contacts-view,
+#phoneContainer #meView,
+#phoneContainer #meView .me-scroll,
+#phoneContainer #serviceView,
+#phoneContainer #serviceView .app-content {
+  background: var(--ui-bg) !important;
+}
+
+/* ---------- 2. 分组卡片 ---------- */
+#phoneContainer .discover-group,
+#phoneContainer .me-menu-group,
+#phoneContainer .contacts-tools {
+  background: var(--ui-card) !important;
+  margin: 12px 16px 0 !important;
+  border-radius: var(--ui-r) !important;
+  border: 1px solid var(--ui-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+  overflow: hidden !important;
+}
+#phoneContainer .discover-group:first-of-type { margin-top: 12px !important; }
+[data-theme="dark"] #phoneContainer .discover-group,
+[data-theme="dark"] #phoneContainer .me-menu-group,
+[data-theme="dark"] #phoneContainer .contacts-tools,
+#phoneContainer[data-theme="dark"] .discover-group,
+#phoneContainer[data-theme="dark"] .me-menu-group,
+#phoneContainer[data-theme="dark"] .contacts-tools {
+  box-shadow: none !important;
+}
+
+/* ---------- 3. 列表行 ---------- */
+#phoneContainer .discover-item,
+#phoneContainer .contacts-tool-item,
+#phoneContainer .me-menu-item,
+#phoneContainer .contacts-item {
+  min-height: 56px !important;
+  padding: 0 16px !important;
+  gap: 12px !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  transition: background .16s ease !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+#phoneContainer .discover-item:active,
+#phoneContainer .contacts-tool-item:active,
+#phoneContainer .me-menu-item:active,
+#phoneContainer .contacts-item:active {
+  background: var(--ui-tint) !important;
+}
+/* 缩进到文字起点的 0.5px 分割线；组内最后一行不画 */
+#phoneContainer .discover-item::after,
+#phoneContainer .contacts-tool-item::after,
+#phoneContainer .me-menu-item::after,
+#phoneContainer .contacts-item::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 68px !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 1px !important;
+  background: var(--ui-sep) !important;
+  transform: scaleY(.5) !important;
+  transform-origin: bottom !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+#phoneContainer .discover-group .discover-item:last-child::after,
+#phoneContainer .me-menu-group .me-menu-item:last-child::after,
+#phoneContainer .contacts-tools .contacts-tool-item:last-child::after,
+#phoneContainer .contacts-item:last-child::after { display: none !important; }
+
+/* ---------- 4. 文字层级 ---------- */
+#phoneContainer .discover-title,
+#phoneContainer .contacts-tool-title,
+#phoneContainer .mi-label,
+#phoneContainer .contacts-item .contact-name {
+  font-size: 15.5px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink) !important;
+  letter-spacing: -.1px !important;
+  line-height: 1.3 !important;
+}
+#phoneContainer .mi-preview {
+  font-size: 13px !important;
+  color: var(--ui-ink-3) !important;
+  font-weight: 400 !important;
+}
+
+/* ---------- 5. 统一图标底盘 ---------- */
+#phoneContainer .discover-icon,
+#phoneContainer .contacts-tool-icon,
+#phoneContainer .mi-icon {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: var(--ui-tint) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+#phoneContainer .discover-icon svg,
+#phoneContainer .contacts-tool-icon svg,
+#phoneContainer .mi-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .discover-icon svg *,
+#phoneContainer .contacts-tool-icon svg *,
+#phoneContainer .mi-icon svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .contacts-item .contact-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 13px !important;
+  flex: 0 0 44px !important;
+  margin-right: 0 !important;
+}
+
+/* ---------- 6. 右侧箭头 ---------- */
+#phoneContainer .discover-right .arrow,
+#phoneContainer .contacts-tool-arrow,
+#phoneContainer .mi-arrow svg,
+#phoneContainer .ui-chevron {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--ui-ink-3) !important;
+  stroke: var(--ui-ink-3) !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0 !important;
+}
+#phoneContainer .mi-arrow {
+  font-size: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+#phoneContainer .discover-right { gap: 8px !important; }
+
+/* ---------- 7. 顶部导航 ---------- */
+#phoneContainer .discover-header,
+#phoneContainer .contacts-header,
+#phoneContainer #serviceView .app-header {
+  background: rgba(250,250,252,.9) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--ui-sep) !important;
+  padding: 0 16px !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  box-sizing: border-box !important;
+}
+[data-theme="dark"] #phoneContainer .discover-header,
+[data-theme="dark"] #phoneContainer .contacts-header,
+[data-theme="dark"] #phoneContainer #serviceView .app-header,
+#phoneContainer[data-theme="dark"] .discover-header,
+#phoneContainer[data-theme="dark"] .contacts-header,
+#phoneContainer[data-theme="dark"] #serviceView .app-header {
+  background: rgba(28,28,30,.88) !important;
+}
+#phoneContainer .discover-header > span,
+#phoneContainer .contacts-header .header-title,
+#phoneContainer #serviceView .app-header .title,
+#phoneContainer #wechatMainHeader .title {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--ui-ink) !important;
+  letter-spacing: -.3px !important;
+}
+/* 微信主顶栏（「我」页 / 聊天列表页共用） */
+#phoneContainer #wechatMainHeader {
+  background: rgba(250,250,252,.9) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--ui-sep) !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+}
+[data-theme="dark"] #phoneContainer #wechatMainHeader,
+#phoneContainer[data-theme="dark"] #wechatMainHeader {
+  background: rgba(28,28,30,.88) !important;
+}
+#phoneContainer #wechatMainHeader .back-btn {
+  font-size: 0 !important;
+  color: var(--ui-ink) !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: var(--ui-tint) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #wechatMainHeader .back-btn::after {
+  content: '' !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-left: 1.8px solid var(--ui-ink) !important;
+  border-bottom: 1.8px solid var(--ui-ink) !important;
+  transform: rotate(45deg) translate(1px,-1px) !important;
+}
+#phoneContainer #wechatHeaderActions { gap: 8px !important; }
+#phoneContainer #wechatHeaderActions button {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: var(--ui-tint) !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--ui-ink) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #wechatHeaderActions button svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  color: var(--ui-ink) !important;
+}
+#phoneContainer #wechatHeaderActions button svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+}
+#phoneContainer .header-actions { gap: 8px !important; }
+#phoneContainer .header-actions svg,
+#phoneContainer #serviceView .app-header .back-btn svg,
+#phoneContainer #serviceView .app-header .close-btn svg {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 7px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: var(--ui-tint) !important;
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .header-actions svg *,
+#phoneContainer #serviceView .app-header .back-btn svg *,
+#phoneContainer #serviceView .app-header .close-btn svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+}
+#phoneContainer #serviceView .app-header .back-btn,
+#phoneContainer #serviceView .app-header .close-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ---------- 8. 底部 Tab Bar ---------- */
+#phoneContainer .wechat-tab-bar {
+  background: rgba(250,250,252,.94) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-top: 1px solid var(--ui-sep) !important;
+  padding: 7px 0 calc(6px + var(--safe-bottom)) !important;
+}
+[data-theme="dark"] #phoneContainer .wechat-tab-bar,
+#phoneContainer[data-theme="dark"] .wechat-tab-bar {
+  background: rgba(28,28,30,.9) !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item {
+  gap: 3px !important;
+  padding: 2px 0 !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item svg {
+  width: 25px !important;
+  height: 25px !important;
+  display: block !important;
+  color: var(--ui-ink-3) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item.active svg { color: var(--ui-ink) !important; stroke-width: 1.9 !important; }
+#phoneContainer .wechat-tab-bar .tab-item span {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink-3) !important;
+  letter-spacing: .1px !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item.active span {
+  color: var(--ui-ink) !important;
+  font-weight: 600 !important;
+}
+#phoneContainer .tab-badge { border-color: transparent !important; }
+
+/* ---------- 9. 我页头部 ---------- */
+#phoneContainer #meView .me-profile {
+  background: var(--ui-card) !important;
+  padding: 22px 18px 20px !important;
+  gap: 16px !important;
+  border-bottom: 1px solid var(--ui-sep) !important;
+}
+#phoneContainer #meView .me-avatar {
+  width: 68px !important;
+  height: 68px !important;
+  flex: 0 0 68px !important;
+  border-radius: 18px !important;
+}
+#phoneContainer #meView .me-avatar svg { width: 34px !important; height: 34px !important; }
+#phoneContainer #meView #meName {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--ui-ink) !important;
+  letter-spacing: -.4px !important;
+  line-height: 1.25 !important;
+}
+#phoneContainer #meView .me-info,
+#phoneContainer #meView .me-info * {
+  color: var(--ui-ink-2) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+#phoneContainer #meView .me-info #meName {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--ui-ink) !important;
+}
+#phoneContainer #meView .me-qr {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  background: var(--ui-tint) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* 状态胶囊 */
+#phoneContainer #meView .me-status-row,
+#phoneContainer #meView .me-quick-row { gap: 10px !important; padding: 14px 18px 18px !important; }
+#phoneContainer #meView .me-status-btn,
+#phoneContainer #meView .me-friends-btn {
+  border: 1px solid var(--ui-sep) !important;
+  background: var(--ui-card) !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink) !important;
+  box-shadow: none !important;
+  transition: background .16s ease !important;
+}
+#phoneContainer #meView .me-status-btn:active,
+#phoneContainer #meView .me-friends-btn:active { background: var(--ui-tint) !important; }
+
+/* ---------- 10. 通讯录索引 ---------- */
+#phoneContainer .contacts-index {
+  background: rgba(255,255,255,.62) !important;
+  border-radius: 12px !important;
+  padding: 6px 3px !important;
+  box-shadow: none !important;
+}
+#phoneContainer .contacts-index span { font-size: 10px !important; color: var(--ui-ink-3) !important; }
+#phoneContainer .contacts-letter { background: var(--ui-bg) !important; color: var(--ui-ink-3) !important; }
+
+/* ---------- 11. 服务页：绿卡（保留彩色）+ 分组 ---------- */
+#phoneContainer .service-green-card {
+  margin: 14px 16px 0 !important;
+  border-radius: 20px !important;
+  padding: 22px 0 !important;
+  box-shadow: none !important;
+  gap: 0 !important;
+}
+#phoneContainer .sg-item { gap: 10px !important; }
+#phoneContainer .sg-item svg {
+  width: 30px !important;
+  height: 30px !important;
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  color: #fff !important;
+}
+/* 注意：绝不给 svg * 设 width/height，否则内部 rect/circle 会被拉伸成畸形 */
+#phoneContainer .sg-item svg * {
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .sg-item span {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  letter-spacing: -.2px !important;
+}
+#phoneContainer .sg-balance {
+  font-size: 12.5px !important;
+  color: rgba(255,255,255,.78) !important;
+  opacity: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: .2px !important;
+}
+#phoneContainer .sg-divider { width: 1px !important; background: rgba(255,255,255,.22) !important; margin: 0 8px !important; }
+#phoneContainer .service-section {
+  background: var(--ui-card) !important;
+  margin: 12px 16px 0 !important;
+  border-radius: var(--ui-r) !important;
+  padding: 18px 12px 16px !important;
+  border: 1px solid var(--ui-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+}
+#phoneContainer .service-section-title {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ui-ink-3) !important;
+  letter-spacing: .5px !important;
+  padding: 0 6px 14px !important;
+}
+#phoneContainer .service-grid { gap: 20px 4px !important; }
+#phoneContainer .service-grid-item { gap: 0 !important; padding: 2px 0 !important; }
+#phoneContainer .service-grid-item:active { opacity: .55 !important; }
+#phoneContainer .sgi-icon {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 auto 8px !important;
+  border-radius: 14px !important;
+  background: var(--ui-tint) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+#phoneContainer .sgi-icon svg {
+  width: 23px !important;
+  height: 23px !important;
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .sgi-icon svg * {
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .service-grid-item > span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink-2) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.1px !important;
+}
+
+/* ---------- 12. 完全静态：不加任何入场 / 呼吸 / 脉动动画 ---------- */
+#phoneContainer .discover-group,
+#phoneContainer .me-menu-group,
+#phoneContainer .contacts-tools,
+#phoneContainer .service-section { animation: none !important; }
+
+
+/* ---- #uiMinimalFix ---- */
+
+/* ============================================================
+   iOS 极简图标 v2
+   · 去掉所有 40px 灰色底盘，图标贴着文字，靠留白建立秩序
+   · 统一 20px / 1.5px 细线 / 柔和中性灰，不再抢文字
+   · 底部 Tab Bar 改为浅灰胶囊指示器
+   ============================================================ */
+
+/* ---------- 1. 列表图标底盘 → 完全透明、收窄 ---------- */
+#phoneContainer .discover-icon,
+#phoneContainer .contacts-tool-icon,
+#phoneContainer .mi-icon {
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  min-width: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+#phoneContainer .discover-icon svg,
+#phoneContainer .contacts-tool-icon svg,
+#phoneContainer .mi-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+  color: var(--ui-ink-2) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .discover-icon svg *,
+#phoneContainer .contacts-tool-icon svg *,
+#phoneContainer .mi-icon svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* 分割线随文字起点左移：padding16 + 图标22 + gap12 = 50 */
+#phoneContainer .discover-item::after,
+#phoneContainer .contacts-tool-item::after,
+#phoneContainer .me-menu-item::after,
+#phoneContainer .contacts-item::after {
+  left: 50px !important;
+}
+
+/* ---------- 2. 顶部导航按钮：去掉圆形灰底 ---------- */
+#phoneContainer .header-actions svg,
+#phoneContainer #serviceView .app-header .back-btn svg,
+#phoneContainer #serviceView .app-header .close-btn svg,
+#phoneContainer #wechatHeaderActions button svg {
+  width: 21px !important;
+  height: 21px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--ui-ink-2) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .header-actions svg *,
+#phoneContainer #serviceView .app-header .back-btn svg *,
+#phoneContainer #serviceView .app-header .close-btn svg *,
+#phoneContainer #wechatHeaderActions button svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+}
+#phoneContainer .header-actions { gap: 16px !important; }
+#phoneContainer #wechatHeaderActions { gap: 14px !important; }
+#phoneContainer #wechatHeaderActions button {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#phoneContainer #serviceView .app-header .back-btn,
+#phoneContainer #serviceView .app-header .close-btn {
+  width: 24px !important;
+  height: 24px !important;
+  background: transparent !important;
+}
+#phoneContainer #wechatMainHeader .back-btn {
+  width: 24px !important;
+  height: 24px !important;
+  background: transparent !important;
+  color: var(--ui-ink-2) !important;
+}
+#phoneContainer #wechatMainHeader .back-btn::after {
+  border-color: var(--ui-ink-2) !important;
+}
+
+/* ---------- 3. 箭头：更细、更淡 ---------- */
+#phoneContainer .discover-right .arrow,
+#phoneContainer .contacts-tool-arrow,
+#phoneContainer .mi-arrow svg,
+#phoneContainer .ui-chevron {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--ui-ink-3) !important;
+  stroke: var(--ui-ink-3) !important;
+  stroke-width: 1.5 !important;
+  fill: none !important;
+}
+#phoneContainer .mi-arrow { width: 15px !important; height: 15px !important; }
+
+/* ---------- 4. 我页头像：线更细 ---------- */
+#phoneContainer #meView .me-avatar svg,
+#phoneContainer #meView .me-avatar svg * {
+  stroke: rgba(255,255,255,.9) !important;
+  stroke-width: 1.5 !important;
+  fill: none !important;
+}
+
+/* ---------- 5. 服务页九宫格：去底盘，只留细线图标 ---------- */
+#phoneContainer .sgi-icon {
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 auto 7px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer .sgi-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: var(--ui-ink-2) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .sgi-icon svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .service-grid-item > span {
+  color: var(--ui-ink-2) !important;
+  font-weight: 450 !important;
+  font-size: 12px !important;
+}
+/* 绿卡里的两个图标保持白色，线宽统一 */
+#phoneContainer .sg-item svg,
+#phoneContainer .sg-item svg * { stroke-width: 1.5 !important; }
+
+/* ---------- 6. 底部 Tab Bar · 胶囊指示器 ---------- */
+#phoneContainer .wechat-tab-bar {
+  padding: 7px 6px calc(7px + var(--safe-bottom)) !important;
+  gap: 0 !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item {
+  gap: 2px !important;
+  padding: 0 !important;
+  min-height: 42px !important;
+  justify-content: center !important;
+}
+/* 胶囊底：选中项才出现 */
+#phoneContainer .wechat-tab-bar .tab-item::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 66px !important;
+  height: 43px !important;
+  border-radius: 22px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  transition: background .18s ease, border-color .18s ease !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item.active::before {
+  background: #e3e3e8 !important;
+  border-color: rgba(0,0,0,.045) !important;
+}
+[data-theme="dark"] #phoneContainer .wechat-tab-bar .tab-item.active::before,
+#phoneContainer[data-theme="dark"] .wechat-tab-bar .tab-item.active::before {
+  background: #323236 !important;
+  border-color: rgba(255,255,255,.06) !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item > svg,
+#phoneContainer .wechat-tab-bar .tab-item > span,
+#phoneContainer .wechat-tab-bar .tab-item > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  color: var(--ui-ink-3) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item.active svg,
+#phoneContainer .wechat-tab-bar .tab-item.active svg * {
+  color: var(--ui-ink) !important;
+  stroke: var(--ui-ink) !important;
+  stroke-width: 1.8 !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item span {
+  font-size: 10px !important;
+  font-weight: 450 !important;
+  color: var(--ui-ink-3) !important;
+  letter-spacing: 0 !important;
+}
+#phoneContainer .wechat-tab-bar .tab-item.active span {
+  color: var(--ui-ink) !important;
+  font-weight: 600 !important;
+}
+/* 未读红点避开胶囊 */
+#phoneContainer .tab-badge { z-index: 2 !important; }
+
+/* ---------- 7. 深色：图标更柔，胶囊更沉 ---------- */
+[data-theme="dark"] #phoneContainer .discover-icon svg,
+[data-theme="dark"] #phoneContainer .contacts-tool-icon svg,
+[data-theme="dark"] #phoneContainer .mi-icon svg,
+[data-theme="dark"] #phoneContainer .sgi-icon svg,
+[data-theme="dark"] #phoneContainer .wechat-tab-bar .tab-item svg,
+#phoneContainer[data-theme="dark"] .discover-icon svg,
+#phoneContainer[data-theme="dark"] .contacts-tool-icon svg,
+#phoneContainer[data-theme="dark"] .mi-icon svg,
+#phoneContainer[data-theme="dark"] .sgi-icon svg,
+#phoneContainer[data-theme="dark"] .wechat-tab-bar .tab-item svg {
+  color: var(--ui-ink-2) !important;
+}
+
+
+/* ---- #uiLayoutFix ---- */
+
+/* ============================================================
+   分组列表错位 / 第二行被横线穿过 + 下半截裁切 · 修复 v1
+   根因：分割线用 ::after 绝对定位伪元素 + transform:scaleY(.5) 绘制，
+   部分移动端 WebView 会把它当成流内盒子参与 flex 布局，把每组第二行
+   整体挤下去；再叠加 .discover-group 的 overflow:hidden，第二行文字
+   下半截就被卡片底边裁掉，看起来像「一条线穿过文字」。
+   解法：不再生成伪元素盒子 —— 分割线改用 inset 阴影；
+        行高完全自适应 + 分组不再裁剪；并锁死 Android 字体自动缩放。
+   ============================================================ */
+
+/* ---------- 1. 锁字体缩放（防止 WebView 把 15.5px 放大撑破行） ---------- */
+#phoneContainer,
+#phoneContainer * {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+/* ---------- 2. 彻底停用 ::after 分割线伪元素 ---------- */
+#phoneContainer .discover-item::after,
+#phoneContainer .contacts-tool-item::after,
+#phoneContainer .me-menu-item::after,
+#phoneContainer .contacts-item::after {
+  content: none !important;
+  display: none !important;
+  position: static !important;
+  transform: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  background: none !important;
+  z-index: auto !important;
+}
+
+/* ---------- 3. 行：高度自适应，永不裁切 ---------- */
+#phoneContainer .discover-item,
+#phoneContainer .contacts-tool-item,
+#phoneContainer .me-menu-item,
+#phoneContainer .contacts-item {
+  height: auto !important;
+  min-height: 56px !important;
+  padding: 9px 16px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  align-items: center !important;
+  align-content: center !important;
+  overflow: visible !important;
+}
+
+/* ---------- 4. 分割线改用 inset 阴影（零盒子、不参与布局） ---------- */
+#phoneContainer .discover-group > .discover-item:not(:last-child),
+#phoneContainer .me-menu-group > .me-menu-item:not(:last-child),
+#phoneContainer .contacts-tools > .contacts-tool-item:not(:last-child),
+#phoneContainer #contactsList .contacts-item:not(:last-child) {
+  box-shadow: inset 0 -0.5px 0 var(--ui-sep) !important;
+}
+
+/* ---------- 5. 分组不再裁剪；圆角交给首末行 ---------- */
+#phoneContainer .discover-group,
+#phoneContainer .me-menu-group,
+#phoneContainer .contacts-tools,
+#phoneContainer .service-section {
+  overflow: visible !important;
+}
+#phoneContainer .discover-group > :first-child,
+#phoneContainer .me-menu-group > :first-child,
+#phoneContainer .contacts-tools > :first-child {
+  border-radius: 18px 18px 0 0 !important;
+}
+#phoneContainer .discover-group > :last-child,
+#phoneContainer .me-menu-group > :last-child,
+#phoneContainer .contacts-tools > :last-child {
+  border-radius: 0 0 18px 18px !important;
+}
+#phoneContainer .discover-group > :first-child:last-child,
+#phoneContainer .me-menu-group > :first-child:last-child,
+#phoneContainer .contacts-tools > :first-child:last-child {
+  border-radius: 18px !important;
+}
+
+/* ---------- 6. 文字与图标严格对齐、单行省略 ---------- */
+#phoneContainer .discover-title,
+#phoneContainer .contacts-tool-title,
+#phoneContainer .mi-label,
+#phoneContainer .contacts-item .contact-name {
+  line-height: 1.35 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  align-self: center !important;
+}
+#phoneContainer .discover-icon,
+#phoneContainer .contacts-tool-icon,
+#phoneContainer .mi-icon,
+#phoneContainer .discover-right,
+#phoneContainer .mi-arrow,
+#phoneContainer .contacts-tool-arrow {
+  align-self: center !important;
+  flex-shrink: 0 !important;
+}
+/* 箭头与文字之间留出稳定间距，避免挤压换行 */
+#phoneContainer .discover-right { margin-left: auto !important; }
+
+/* ---------- 7. 服务页九宫格同样防裁切 ---------- */
+#phoneContainer .service-grid-item {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#phoneContainer .service-section-title,
+#phoneContainer .service-grid-item > span {
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+
+/* ---- #uiWalletProFix ---- */
+
+/* ============================================================
+   钱包 · iOS 高级化 v1
+   · 钱包页导航：毛玻璃 / 细线 / 圆形关闭
+   · 添加银行卡：原生 Sheet 导航 + 卡片展示台 + inset grouped 表单
+   · 去掉白色光斑、绿光晕、黑绿渐变按钮、彩色 inset
+   ============================================================ */
+#walletView,
+#walletTransferSheet {
+  --w-bg:      #f2f2f7;
+  --w-card:    #ffffff;
+  --w-tint:    #f1f1f4;
+  --w-tint2:   #e7e7ec;
+  --w-sep:     rgba(60,60,67,.11);
+  --w-line:    rgba(0,0,0,.045);
+  --w-ink:     #18181b;
+  --w-ink2:    #6e6e73;
+  --w-ink3:    #a1a1a6;
+  --w-r:       18px;
+}
+#walletView.wap-dark,
+#walletTransferSheet.wap-dark {
+  --w-bg:      #0d0d0f;
+  --w-card:    #1c1c1e;
+  --w-tint:    #27272a;
+  --w-tint2:   #323236;
+  --w-sep:     rgba(255,255,255,.10);
+  --w-line:    rgba(255,255,255,.07);
+  --w-ink:     #fafafa;
+  --w-ink2:    #a1a1a6;
+  --w-ink3:    #71717a;
+}
+
+/* ---------- 1. 钱包主视图导航 ---------- */
+#walletView.wallet-view-overlay { background: var(--w-bg) !important; }
+#walletView .wallet-header {
+  background: rgba(250,250,252,.92) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--w-sep) !important;
+  padding: 0 16px !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+#walletView.wap-dark .wallet-header { background: rgba(28,28,30,.9) !important; }
+#walletView .wallet-header h2 {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--w-ink) !important;
+  letter-spacing: -.3px !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+#walletView .wallet-header > button {
+  position: absolute !important;
+  right: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: var(--w-tint) !important;
+  color: var(--w-ink2) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+#walletView .wallet-header > button svg {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  display: block !important;
+}
+
+/* ---------- 2. Sheet 外壳 ---------- */
+#walletTransferSheet.has-add-sheet,
+#walletTransferSheet:has(> .wallet-add-sheet) {
+  padding: 0 !important;
+  max-height: 92vh !important;
+  overflow: hidden !important;
+  border-radius: 28px 28px 0 0 !important;
+  background: var(--w-bg) !important;
+  box-shadow: 0 -12px 40px rgba(0,0,0,.14) !important;
+  border-top: 1px solid var(--w-line) !important;
+}
+#walletTransferSheet.wap-dark.has-add-sheet {
+  box-shadow: 0 -12px 40px rgba(0,0,0,.5) !important;
+}
+#walletTransferSheet .wallet-add-sheet {
+  max-height: 92vh !important;
+  background: var(--w-bg) !important;
+  color: var(--w-ink) !important;
+  border-radius: 28px 28px 0 0 !important;
+  overflow: hidden !important;
+}
+
+/* ---------- 3. iOS 原生导航（由运行时插入） ---------- */
+#walletTransferSheet .wap-nav {
+  flex: 0 0 auto !important;
+  background: rgba(250,250,252,.94) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--w-sep) !important;
+  padding: 0 16px 10px !important;
+}
+#walletTransferSheet.wap-dark .wap-nav { background: rgba(28,28,30,.92) !important; }
+#walletTransferSheet .wap-grabber {
+  width: 36px !important;
+  height: 5px !important;
+  border-radius: 3px !important;
+  background: var(--w-tint2) !important;
+  margin: 8px auto 10px !important;
+}
+#walletTransferSheet .wap-nav-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 30px !important;
+}
+#walletTransferSheet .wap-nav-row button {
+  border: none !important;
+  background: transparent !important;
+  padding: 4px 0 !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--w-ink2) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  min-width: 56px !important;
+}
+#walletTransferSheet .wap-nav-cancel { text-align: left !important; }
+#walletTransferSheet .wap-nav-add {
+  text-align: right !important;
+  font-weight: 600 !important;
+  color: var(--w-ink) !important;
+}
+#walletTransferSheet .wap-nav-add[disabled],
+#walletTransferSheet .wap-nav-add.is-disabled {
+  color: var(--w-ink3) !important;
+  opacity: .65 !important;
+  cursor: default !important;
+}
+#walletTransferSheet .wap-nav-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--w-ink) !important;
+  letter-spacing: -.25px !important;
+}
+
+/* ---------- 4. 卡片展示台 ---------- */
+#walletTransferSheet .wallet-add-head {
+  background: transparent !important;
+  background-image: none !important;
+  padding: 18px 20px 20px !important;
+  color: var(--w-ink) !important;
+  flex: 0 0 auto !important;
+}
+#walletTransferSheet .wallet-add-head h3 { display: none !important; }
+#walletTransferSheet .wallet-add-preview {
+  width: 274px !important;
+  height: auto !important;
+  aspect-ratio: 1.7 / 1 !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  border-radius: 20px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 0 1px rgba(255,255,255,.10) inset !important;
+  border: 0.5px solid rgba(0,0,0,.10) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  justify-content: flex-start !important;
+  transition: background .35s cubic-bezier(.22,1,.36,1) !important;
+}
+/* 卡片内所有文字必须是白色（前面灰阶补丁会把继承色压成黑） */
+#walletTransferSheet .wallet-add-preview,
+#walletTransferSheet .wallet-add-preview * { color: #fff !important; }
+/* 用户明确讨厌的白色 radial 光斑：物理关掉 */
+#walletTransferSheet .wallet-add-preview::after { display: none !important; content: none !important; }
+#walletTransferSheet .wallet-add-preview[data-style="obsidian"]{ background: linear-gradient(145deg,#2c2c2e,#141416) !important; }
+#walletTransferSheet .wallet-add-preview[data-style="graphite"]{ background: linear-gradient(145deg,#57575c,#343437) !important; }
+#walletTransferSheet .wallet-add-preview[data-style="silver"]{ background: linear-gradient(145deg,#9a9aa0,#6b6b70) !important; }
+#walletTransferSheet .wallet-add-preview[data-style="red"]{ background: linear-gradient(145deg,#c8434e,#8c1f2b) !important; }
+#walletTransferSheet .wallet-add-preview[data-style="blue"]{ background: linear-gradient(145deg,#264a72,#102b4a) !important; }
+/* 芯片 + 非接触波纹（运行时插入） */
+#walletTransferSheet .wap-chip {
+  position: absolute !important;
+  left: 20px !important;
+  top: 46px !important;
+  transform: none !important;
+  width: 30px !important;
+  height: 23px !important;
+  opacity: .62 !important;
+  pointer-events: none !important;
+}
+#walletTransferSheet .wap-contactless {
+  position: absolute !important;
+  left: 56px !important;
+  top: 46px !important;
+  transform: none !important;
+  width: 17px !important;
+  height: 22px !important;
+  opacity: .5 !important;
+  pointer-events: none !important;
+}
+#walletTransferSheet .wap-top { position: relative !important; z-index: 1 !important; }
+#walletTransferSheet .wap-bank {
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  opacity: 1 !important;
+  letter-spacing: -.15px !important;
+}
+#walletTransferSheet .wap-type {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.20) !important;
+  backdrop-filter: blur(4px) !important;
+  letter-spacing: .2px !important;
+}
+#walletTransferSheet .wap-num {
+  font-size: 13px !important;
+  letter-spacing: 1.9px !important;
+  font-weight: 500 !important;
+  opacity: .9 !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-top: 52px !important;
+}
+#walletTransferSheet .wap-bot { margin-top: auto !important; }
+#walletTransferSheet .wap-balance-label {
+  font-size: 9px !important;
+  letter-spacing: 1.4px !important;
+  opacity: .62 !important;
+  font-weight: 600 !important;
+}
+#walletTransferSheet .wap-balance {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.3px !important;
+  font-variant-numeric: tabular-nums !important;
+  margin-top: 2px !important;
+}
+#walletTransferSheet .wap-brand {
+  font-size: 9.5px !important;
+  opacity: .7 !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+}
+
+/* ---------- 5. 表单区：inset grouped ---------- */
+#walletTransferSheet .wallet-add-body {
+  background: transparent !important;
+  padding: 2px 16px 8px !important;
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+#walletTransferSheet .wap-group {
+  background: var(--w-card) !important;
+  border-radius: var(--w-r) !important;
+  border: 1px solid var(--w-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+  margin: 0 0 16px !important;
+  overflow: hidden !important;
+}
+#walletTransferSheet.wap-dark .wap-group { box-shadow: none !important; }
+#walletTransferSheet .wallet-add-field {
+  margin: 0 !important;
+  padding: 12px 16px 14px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+#walletTransferSheet .wap-group > .wallet-add-field:not(:last-child) {
+  box-shadow: inset 0 -0.5px 0 var(--w-sep) !important;
+}
+#walletTransferSheet .wallet-add-field label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--w-ink3) !important;
+  letter-spacing: .45px !important;
+  text-transform: none !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+}
+/* 输入框：无边框、无底色、无绿色光晕 */
+#walletTransferSheet .wallet-add-field input,
+#walletTransferSheet .wallet-add-field select {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  font-size: 15.5px !important;
+  font-weight: 400 !important;
+  color: var(--w-ink) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+#walletTransferSheet .wallet-add-field input::placeholder { color: var(--w-ink3) !important; opacity: 1 !important; }
+#walletTransferSheet .wallet-add-field input:focus,
+#walletTransferSheet .wallet-add-field select:focus {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-field select { display: none !important; }
+
+/* 银行快捷 chips */
+#walletTransferSheet .wallet-bank-quick {
+  gap: 7px !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 10px !important;
+}
+#walletTransferSheet .wallet-bank-chip {
+  padding: 7px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--w-sep) !important;
+  background: var(--w-card) !important;
+  color: var(--w-ink2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background .16s, color .16s, border-color .16s !important;
+}
+#walletTransferSheet .wallet-bank-chip.active {
+  background: var(--w-ink) !important;
+  border-color: var(--w-ink) !important;
+  color: var(--w-card) !important;
+  font-weight: 600 !important;
+}
+#walletTransferSheet.wap-dark .wallet-bank-chip.active { color: #0d0d0f !important; }
+#walletTransferSheet #walletAddBank {
+  border-top: 1px solid var(--w-sep) !important;
+  padding-top: 10px !important;
+  font-size: 14.5px !important;
+  color: var(--w-ink2) !important;
+}
+
+/* 卡类型 segmented */
+#walletTransferSheet .wap-segmented {
+  display: flex !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  border-radius: 11px !important;
+  background: var(--w-tint) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#walletTransferSheet .wap-seg-btn {
+  flex: 1 !important;
+  padding: 8px 4px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--w-ink2) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background .16s, color .16s !important;
+}
+#walletTransferSheet .wap-seg-btn.active {
+  background: var(--w-card) !important;
+  color: var(--w-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08) !important;
+}
+#walletTransferSheet.wap-dark .wap-seg-btn.active { box-shadow: none !important; }
+
+/* 卡号后四位 4 格 */
+#walletTransferSheet .wallet-add-tail-row { gap: 8px !important; }
+#walletTransferSheet .wallet-add-tail-row input {
+  height: 48px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--w-sep) !important;
+  background: var(--w-tint) !important;
+  color: var(--w-ink) !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#walletTransferSheet .wallet-add-tail-row input:focus {
+  border-color: var(--w-ink) !important;
+  background: var(--w-card) !important;
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-tail-row input.filled {
+  border-color: var(--w-sep) !important;
+  background: var(--w-tint) !important;
+}
+
+/* 金额输入 + ¥ 前缀 + 快捷值 */
+#walletTransferSheet .wap-amount-wrap { position: relative !important; }
+#walletTransferSheet .wap-amount-wrap::before {
+  content: '¥' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  color: var(--w-ink3) !important;
+  pointer-events: none !important;
+}
+#walletTransferSheet #walletAddBalance {
+  padding-left: 18px !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 600 !important;
+  -moz-appearance: textfield !important;
+}
+#walletTransferSheet #walletAddBalance::-webkit-outer-spin-button,
+#walletTransferSheet #walletAddBalance::-webkit-inner-spin-button { -webkit-appearance: none !important; margin: 0 !important; }
+#walletTransferSheet .wap-amount-quick { display: flex !important; gap: 7px !important; margin-top: 10px !important; }
+#walletTransferSheet .wap-amount-quick button {
+  flex: 1 !important;
+  padding: 6px 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--w-sep) !important;
+  background: var(--w-card) !important;
+  color: var(--w-ink2) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  font-family: inherit !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+#walletTransferSheet .wap-amount-quick button:active { background: var(--w-tint) !important; }
+
+/* 卡面样式 */
+#walletTransferSheet .wallet-style-row { gap: 8px !important; padding: 2px 0 4px !important; }
+#walletTransferSheet .wallet-style-card {
+  border-radius: 10px !important;
+  border: 1px solid var(--w-line) !important;
+  box-shadow: none !important;
+  transition: transform .16s, box-shadow .16s !important;
+}
+#walletTransferSheet .wallet-style-card.selected {
+  border-color: transparent !important;
+  box-shadow: 0 0 0 2px var(--w-ink) !important;
+}
+#walletTransferSheet .wallet-style-card.selected::after {
+  background: var(--w-ink) !important;
+  color: var(--w-card) !important;
+  width: 15px !important;
+  height: 15px !important;
+  top: 3px !important;
+  right: 3px !important;
+  font-size: 9px !important;
+}
+#walletTransferSheet.wap-dark .wallet-style-card.selected::after { color: #0d0d0f !important; }
+#walletTransferSheet .wallet-style-card[data-style="obsidian"]{ background: linear-gradient(145deg,#2c2c2e,#141416) !important; }
+#walletTransferSheet .wallet-style-card[data-style="graphite"]{ background: linear-gradient(145deg,#57575c,#343437) !important; }
+#walletTransferSheet .wallet-style-card[data-style="silver"]{ background: linear-gradient(145deg,#9a9aa0,#6b6b70) !important; }
+#walletTransferSheet .wallet-style-card[data-style="red"]{ background: linear-gradient(145deg,#c8434e,#8c1f2b) !important; }
+#walletTransferSheet .wallet-style-card[data-style="blue"]{ background: linear-gradient(145deg,#264a72,#102b4a) !important; }
+#walletTransferSheet .wap-style-name {
+  margin-top: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--w-ink2) !important;
+  text-align: center !important;
+  letter-spacing: .2px !important;
+}
+
+/* 状态提示 / 错误 */
+#walletTransferSheet .wap-status {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 0 4px 14px !important;
+  font-size: 12px !important;
+  color: var(--w-ink3) !important;
+  line-height: 1.4 !important;
+}
+#walletTransferSheet .wap-status::before {
+  content: '' !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--w-ink3) !important;
+  flex: 0 0 6px !important;
+}
+#walletTransferSheet .wap-status.ready { color: var(--w-ink2) !important; }
+#walletTransferSheet .wap-status.ready::before { background: var(--w-ink) !important; }
+#walletTransferSheet .wallet-add-error {
+  color: #FF3B30 !important;
+  font-size: 12.5px !important;
+  text-align: center !important;
+  min-height: 0 !important;
+  margin: 0 0 10px !important;
+  padding: 0 4px !important;
+}
+#walletTransferSheet .wallet-add-error:empty { display: none !important; }
+
+/* ---------- 6. 底部主按钮 ---------- */
+#walletTransferSheet .wallet-add-foot {
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 8px)) !important;
+  display: flex !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--w-sep) !important;
+  background: rgba(250,250,252,.94) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  flex: 0 0 auto !important;
+}
+#walletTransferSheet.wap-dark .wallet-add-foot { background: rgba(28,28,30,.92) !important; }
+#walletTransferSheet .wallet-add-cancel { display: none !important; }
+#walletTransferSheet .wallet-add-submit {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  padding: 14px !important;
+  border-radius: 14px !important;
+  border: none !important;
+  background: var(--w-ink) !important;
+  background-image: none !important;
+  color: var(--w-card) !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.1px !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+}
+#walletTransferSheet.wap-dark .wallet-add-submit { color: #0d0d0f !important; }
+#walletTransferSheet .wallet-add-submit[disabled],
+#walletTransferSheet .wallet-add-submit.is-disabled {
+  background: var(--w-tint2) !important;
+  color: var(--w-ink3) !important;
+  cursor: default !important;
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-foot button:active { transform: none !important; }
+
+
+/* ---- #uiServiceProFix ---- */
+
+/* ============================================================
+   服务页 · iOS 高级化 v1
+   · 绿卡改为沉稳深绿 / 更克制的排版 / 无投影无光效
+   · 分组改为 inset grouped，标题小灰字，九宫格末行自动居中
+   ============================================================ */

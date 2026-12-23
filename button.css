@@ -1,0 +1,3187 @@
+/* button.css · 按钮样式（全局样式基座 7/9）+ R98 通知中心收起按钮精修 */
+#phoneContainer #serviceView .app-content {
+  background: var(--ui-bg) !important;
+  padding-top: 8px !important;
+  padding-bottom: 32px !important;
+}
+
+/* ---------- 顶部绿卡 ---------- */
+#phoneContainer #serviceView .service-green-card {
+  margin: 8px 16px 0 !important;
+  border-radius: 22px !important;
+  padding: 22px 6px !important;
+  /* 底色由「特殊卡片全彩」运行时以 inline !important 写入，样式表压不住；
+     这里改用中性 inset 阴影把亮绿压成沉稳的深绿，零冲突、不闪烁。 */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10),
+              inset 0 0 0 999px rgba(0,0,0,.17) !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+  display: flex !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-item {
+  gap: 9px !important;
+  padding: 2px 0 !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-item svg {
+  width: 26px !important;
+  height: 26px !important;
+  stroke: #fff !important;
+  stroke-width: 1.6 !important;
+  fill: none !important;
+  color: #fff !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-item svg * {
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-item span {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  letter-spacing: -.2px !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-balance {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(255,255,255,.84) !important;
+  opacity: 1 !important;
+  margin-top: 2px !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: .1px !important;
+}
+#phoneContainer #serviceView .service-green-card .sg-divider {
+  width: 1px !important;
+  height: 46px !important;
+  align-self: center !important;
+  background: rgba(255,255,255,.20) !important;
+  margin: 0 4px !important;
+  flex: 0 0 1px !important;
+}
+
+/* ---------- 分组卡片 ---------- */
+#phoneContainer #serviceView .service-section {
+  background: var(--ui-card) !important;
+  margin: 14px 16px 0 !important;
+  border-radius: 20px !important;
+  padding: 16px 10px 18px !important;
+  border: 1px solid var(--ui-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+  overflow: visible !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .service-section,
+[data-theme="dark"] #phoneContainer #serviceView .service-section { box-shadow: none !important; }
+#phoneContainer #serviceView .service-section-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ui-ink-3) !important;
+  letter-spacing: .5px !important;
+  padding: 0 8px 14px !important;
+  line-height: 1.3 !important;
+}
+/* 九宫格：4 列等宽，末行由运行时指定列实现居中 */
+#phoneContainer #serviceView .service-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px 0 !important;
+  justify-items: center !important;
+  align-items: start !important;
+}
+#phoneContainer #serviceView .service-grid-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  gap: 0 !important;
+  padding: 2px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  overflow: visible !important;
+}
+#phoneContainer #serviceView .sgi-icon {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 auto 9px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .sgi-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .sgi-icon svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .service-grid-item > span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink-2) !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.1px !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+#phoneContainer #serviceView .service-grid-item:active { opacity: .55 !important; }
+
+/* ---------- 头部：不透明毛玻璃，避免滚动态下内容被压出割裂感 ---------- */
+#phoneContainer #serviceView .app-header {
+  background: rgba(250,250,252,.96) !important;
+  border-bottom: 1px solid var(--ui-sep) !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .app-header,
+[data-theme="dark"] #phoneContainer #serviceView .app-header { background: rgba(28,28,30,.94) !important; }
+
+
+/* ---- #uiServiceRefineFix ---- */
+
+/* ============================================================
+   服务页 · iOS grouped 精修 v2
+   1) Large Title 导航（去分割线 / 标题左对齐 30px）
+   2) 分组标题移到白卡外（iOS inset grouped 的标准做法）
+   3) 绿卡改成「扫码入口 + 余额主信息」非对称 Wallet 布局
+   4) 网格字色加深 / 行距放大 / 底部补 footer 说明
+   零光效、零渐变新增、零动画
+   ============================================================ */
+
+/* ---------- 1. Large Title 导航 ---------- */
+#phoneContainer #serviceView .app-header {
+  display: grid !important;
+  grid-template-columns: 34px 1fr 34px !important;
+  grid-template-rows: 44px 48px !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: calc(4px + var(--safe-top, 0px)) 16px 0 !important;
+  height: calc(96px + var(--safe-top, 0px)) !important;
+  min-height: calc(96px + var(--safe-top, 0px)) !important;
+  box-sizing: border-box !important;
+  border-bottom: none !important;
+  background: var(--ui-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#phoneContainer #serviceView .app-header .back-btn {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .app-header .back-btn svg {
+  width: 23px !important;
+  height: 23px !important;
+  color: var(--ui-ink) !important;
+  stroke: var(--ui-ink) !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .app-header .back-btn svg * {
+  stroke: var(--ui-ink) !important;
+  fill: none !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+/* 原居中小标题隐藏，改由 .sv-large-title 承担 */
+#phoneContainer #serviceView .app-header > .title,
+#phoneContainer #serviceView .app-header > .title-box { display: none !important; }
+#phoneContainer #serviceView .app-header .close-btn {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .app-header .close-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke: var(--ui-ink-2) !important;
+  fill: var(--ui-ink-2) !important;
+}
+#phoneContainer #serviceView .app-header .close-btn svg * {
+  fill: var(--ui-ink-2) !important;
+  stroke: none !important;
+}
+#phoneContainer #serviceView .sv-large-title {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.9px !important;
+  line-height: 1.15 !important;
+  color: var(--ui-ink) !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+/* ---------- 2. 内容区 ---------- */
+#phoneContainer #serviceView .app-content {
+  background: var(--ui-bg) !important;
+  padding: 0 0 32px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* ---------- 3. 绿卡：Wallet 式非对称布局 ---------- */
+#phoneContainer #serviceView .service-green-card {
+  margin: 6px 16px 0 !important;
+  height: 118px !important;
+  min-height: 118px !important;
+  padding: 0 14px !important;
+  border-radius: 20px !important;
+  align-items: center !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10),
+              inset 0 0 0 999px rgba(0,0,0,.22) !important;
+  overflow: hidden !important;
+}
+/* 左：扫码入口 */
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child {
+  flex: 0 0 38% !important;
+  gap: 9px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child svg {
+  width: 26px !important;
+  height: 26px !important;
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child svg * {
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child span {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  letter-spacing: -.1px !important;
+}
+/* 中：短分隔 */
+#phoneContainer #serviceView .service-green-card > .sg-divider {
+  width: 1px !important;
+  height: 42px !important;
+  flex: 0 0 1px !important;
+  margin: 0 2px !important;
+  background: rgba(255,255,255,.20) !important;
+  align-self: center !important;
+}
+/* 右：余额主信息 + 右上图标 */
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 26px !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  align-content: center !important;
+  column-gap: 8px !important;
+  row-gap: 4px !important;
+  gap: 0 !important;
+  padding: 0 0 0 16px !important;
+  text-align: left !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child svg {
+  grid-column: 2 !important;
+  grid-row: 1 / 3 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  stroke: rgba(255,255,255,.9) !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child svg * {
+  stroke: rgba(255,255,255,.9) !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > span:not(.sg-balance) {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .6px !important;
+  color: rgba(255,255,255,.78) !important;
+  opacity: 1 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > span.sg-balance {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  justify-self: start !important;
+  margin: 0 !important;
+  font-size: 22px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.5px !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ---------- 4. 分组标题：移到卡片外 ---------- */
+#phoneContainer #serviceView .service-section-title.sv-out {
+  margin: 22px 20px 8px !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .6px !important;
+  line-height: 1.3 !important;
+  color: var(--ui-ink-3) !important;
+  background: transparent !important;
+}
+#phoneContainer #serviceView .service-section {
+  margin: 0 16px !important;
+  padding: 18px 8px 20px !important;
+  border-radius: 20px !important;
+  background: var(--ui-card) !important;
+  border: 1px solid var(--ui-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+  overflow: visible !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .service-section,
+[data-theme="dark"] #phoneContainer #serviceView .service-section { box-shadow: none !important; }
+
+/* ---------- 5. 网格 ---------- */
+#phoneContainer #serviceView .service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px 0 !important;
+  justify-items: center !important;
+  align-items: start !important;
+}
+#phoneContainer #serviceView .service-grid-item {
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  padding: 2px 0 !important;
+  overflow: visible !important;
+}
+#phoneContainer #serviceView .sgi-icon {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 auto 10px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#phoneContainer #serviceView .sgi-icon svg {
+  width: 26px !important;
+  height: 26px !important;
+  display: block !important;
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+/* 绝不给 svg * 设 width/height：内部 rect / circle 会被拉成畸形方块 */
+#phoneContainer #serviceView .sgi-icon svg * {
+  color: var(--ui-ink) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .service-grid-item > span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--ui-ink) !important;
+  letter-spacing: -.15px !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+#phoneContainer #serviceView .service-grid-item:active { opacity: .55 !important; }
+
+/* ---------- 6. grouped footer ---------- */
+#phoneContainer #serviceView .sv-footer {
+  margin: 18px 24px 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+  color: var(--ui-ink-3) !important;
+  letter-spacing: .1px !important;
+}
+
+
+/* ---- #uiHeaderSemanticFix ---- */
+
+/* ============================================================
+   微信主顶栏 · 图标语义去重修复 v1
+   问题：多个运行时按「第几个 svg」批量换图标，把关闭按钮的 ✕
+         也换成了三点，与「聊天设置」撞脸 → 出现两个 •••。
+   方案：按按钮语义固定唯一图标；关闭永远是 ✕，设置永远是竖三点，
+         通话注入按钮恢复摄像机 / 听筒；并做可见态去重兜底。
+   ============================================================ */
+
+/* ---------- 1. 顶栏右侧统一节奏 ---------- */
+#phoneContainer #wechatOverlay .app-header #wechatHeaderActions,
+#phoneContainer #wechatHeaderActions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-shrink: 0 !important;
+}
+/* 不在这里写 display ！旧补丁有一条 display:flex!important 会把
+   列表页本该隐藏的「聊天设置」强行显示出来，显隐统一交给运行时管。 */
+#phoneContainer #wechatHeaderActions > button {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 24px !important;
+  cursor: pointer !important;
+  color: var(--ui-ink-2) !important;
+}
+/* 通话注入容器：隐藏时不占间距 */
+#phoneContainer #wechatHeaderActions > [data-injected="call-header"] {
+  gap: 14px !important;
+  margin: 0 !important;
+}
+#phoneContainer #wechatHeaderActions > [data-injected="call-header"][style*="display: none"],
+#phoneContainer #wechatHeaderActions > [data-injected="call-header"][style*="display:none"] {
+  display: none !important;
+}
+#phoneContainer #wechatHeaderActions > [data-injected="call-header"] > button {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--ui-ink-2) !important;
+  flex: 0 0 24px !important;
+}
+
+/* ---------- 2. 所有顶栏图标：统一细线，绝不给 svg * 设宽高 ---------- */
+#phoneContainer #wechatHeaderActions button > svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  pointer-events: none !important;
+}
+#phoneContainer #wechatHeaderActions button > svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+/* 两枚顶栏按钮同色同重，不再一个深一个淡 */
+#phoneContainer #wechatHeaderActions > .close-btn { color: #3a3a3c !important; }
+#phoneContainer #wechatHeaderActions > #wechatAddContactBtn { color: #3a3a3c !important; }
+#phoneContainer #wechatHeaderActions > #wechatChatSettingsBtn { color: var(--ui-ink-2) !important; }
+
+/* ---------- 3. 深色 ---------- */
+#phoneContainer[data-theme="dark"] #wechatHeaderActions > button,
+[data-theme="dark"] #phoneContainer #wechatHeaderActions > button {
+  color: var(--ui-ink-2) !important;
+}
+#phoneContainer[data-theme="dark"] #wechatHeaderActions > #wechatAddContactBtn,
+[data-theme="dark"] #phoneContainer #wechatHeaderActions > #wechatAddContactBtn {
+  color: #e8e8ed !important;
+}
+
+
+/* ---- #uiServiceV3Fix ---- */
+
+/* ============================================================
+   服务页 V3 · 「轻、密、沉」重构
+   1) 亮绿 → 深墨绿 Wallet 卡（inset 不透明覆盖，绕开 inline !important）
+   2) 去掉中竖线；收付款做半透明胶囊；金额降级字重；右上图标并入标签行
+   3) 全页密度收紧：标题 28 / 图标 21 / 标签 11.5 / 行距 18 / 卡片 18px
+   4) 顶栏按钮统一 32px 极淡圆底；图标全部 1.35 线宽中性深灰
+   零光效、零新增渐变、零动画
+   ============================================================ */
+
+#phoneContainer #serviceView {
+  --sv-card:   #ffffff;
+  --sv-bg:     #f2f2f7;
+  --sv-ink:    #18181b;
+  --sv-ink2:   #48484d;
+  --sv-ink3:   #9a9aa0;
+  --sv-line:   rgba(0,0,0,.05);
+  --sv-sep:    rgba(60,60,67,.10);
+  --sv-plate:  rgba(0,0,0,.042);
+}
+#phoneContainer[data-theme="dark"] #serviceView,
+[data-theme="dark"] #phoneContainer #serviceView {
+  --sv-card:   #1c1c1e;
+  --sv-bg:     #0d0d0f;
+  --sv-ink:    #fafafa;
+  --sv-ink2:   #c9c9ce;
+  --sv-ink3:   #71717a;
+  --sv-line:   rgba(255,255,255,.07);
+  --sv-sep:    rgba(255,255,255,.10);
+  --sv-plate:  rgba(255,255,255,.075);
+}
+
+/* ---------- 1. Large Title 导航（收紧高度 + 圆形淡底按钮） ---------- */
+#phoneContainer #serviceView .app-header {
+  grid-template-columns: 32px 1fr 32px !important;
+  grid-template-rows: 42px 44px !important;
+  height: calc(86px + var(--safe-top, 0px)) !important;
+  min-height: calc(86px + var(--safe-top, 0px)) !important;
+  padding: calc(2px + var(--safe-top, 0px)) 18px 0 !important;
+  background: var(--sv-bg) !important;
+  border-bottom: none !important;
+}
+#phoneContainer #serviceView .app-header .back-btn,
+#phoneContainer #serviceView .app-header .close-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: var(--sv-plate) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .app-header .back-btn svg,
+#phoneContainer #serviceView .app-header .close-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  display: block !important;
+  stroke: var(--sv-ink) !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .app-header .back-btn svg * { stroke: var(--sv-ink) !important; fill: none !important; }
+#phoneContainer #serviceView .app-header .close-btn svg { stroke-width: 1.4 !important; }
+#phoneContainer #serviceView .app-header .close-btn svg * { fill: var(--sv-ink2) !important; stroke: none !important; }
+#phoneContainer #serviceView .sv-large-title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.85px !important;
+  line-height: 1.1 !important;
+  color: var(--sv-ink) !important;
+}
+
+/* ---------- 2. 内容区 ---------- */
+#phoneContainer #serviceView .app-content {
+  background: var(--sv-bg) !important;
+  padding: 0 0 28px !important;
+}
+
+/* ---------- 3. 深墨绿 Wallet 卡 ----------
+   全彩补丁会把 background 写进 inline !important，去光补丁又把
+   box-shadow 写成 inline none —— 两者 CSS 都压不过。
+   故改用 ::before 覆盖层：伪元素不受任何 inline style 影响，
+   铺满卡片即为整卡换色，零冲突、零闪烁、零新增渐变。 */
+#phoneContainer #serviceView .service-green-card {
+  position: relative !important;
+  isolation: isolate !important;
+  margin: 10px 16px 0 !important;
+  height: 108px !important;
+  min-height: 108px !important;
+  padding: 0 12px !important;
+  border-radius: 18px !important;
+  align-items: center !important;
+  gap: 14px !important;
+  overflow: hidden !important;
+}
+#phoneContainer #serviceView .service-green-card::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: #0b4f34 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .service-green-card::before,
+[data-theme="dark"] #phoneContainer #serviceView .service-green-card::before {
+  background: #0a3f2b !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14) !important;
+}
+/* 内容必须浮在覆盖层之上 */
+#phoneContainer #serviceView .service-green-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* 左：半透明胶囊「收付款」 */
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child {
+  flex: 0 0 34% !important;
+  gap: 7px !important;
+  padding: 11px 0 !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.12) !important;
+  justify-content: center !important;
+  align-self: center !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child svg {
+  width: 23px !important;
+  height: 23px !important;
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child svg * {
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:first-child span {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .1px !important;
+  color: #fff !important;
+}
+
+/* 竖线：删掉，改用留白分区 */
+#phoneContainer #serviceView .service-green-card > .sg-divider {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+
+/* 右：小图标 + 标签同行，金额独占下一行 */
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 18px 1fr !important;
+  grid-template-rows: auto auto !important;
+  column-gap: 7px !important;
+  row-gap: 5px !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-content: center !important;
+  align-items: center !important;
+  text-align: left !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > svg {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  width: 17px !important;
+  height: 17px !important;
+  opacity: .82 !important;
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > svg * {
+  stroke: #fff !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > span:not(.sg-balance) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .5px !important;
+  color: rgba(255,255,255,.76) !important;
+  opacity: 1 !important;
+}
+#phoneContainer #serviceView .service-green-card > .sg-item:last-child > span.sg-balance {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  justify-self: start !important;
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.45px !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ---------- 4. 分组标题 / 白卡 ---------- */
+#phoneContainer #serviceView .service-section-title.sv-out {
+  margin: 17px 20px 7px !important;
+  padding: 0 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .45px !important;
+  line-height: 1.3 !important;
+  color: var(--sv-ink3) !important;
+  background: transparent !important;
+}
+#phoneContainer #serviceView .service-section {
+  margin: 0 16px !important;
+  padding: 14px 8px 16px !important;
+  border-radius: 18px !important;
+  background: var(--sv-card) !important;
+  border: 1px solid var(--sv-line) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.02) !important;
+  overflow: visible !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .service-section,
+[data-theme="dark"] #phoneContainer #serviceView .service-section { box-shadow: none !important; }
+
+/* ---------- 5. 网格：更轻、更密、更齐 ---------- */
+#phoneContainer #serviceView .service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px 0 !important;
+  justify-items: center !important;
+  align-items: start !important;
+}
+#phoneContainer #serviceView .service-grid-item {
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#phoneContainer #serviceView .sgi-icon {
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 auto 7px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .sgi-icon > svg {
+  width: 21px !important;
+  height: 21px !important;
+  display: block !important;
+  color: var(--sv-ink2) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.35 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+/* 绝不给 svg * 设 width/height：内部 rect / circle 会被拉成畸形 */
+#phoneContainer #serviceView .sgi-icon > svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.35 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer #serviceView .service-grid-item > span {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: var(--sv-ink2) !important;
+  letter-spacing: -.2px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+#phoneContainer #serviceView .service-grid-item:active { opacity: .55 !important; }
+
+/* ---------- 6. footer ---------- */
+#phoneContainer #serviceView .sv-footer {
+  margin: 14px 24px 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+  color: var(--sv-ink3) !important;
+  letter-spacing: .05px !important;
+}
+
+
+/* ---- #uiServiceIconFix ---- */
+
+/* ============================================================
+   服务页 SVG 精修 v2 · 统一视觉框
+   · 14 枚图标几何边界全部收进 ≈16~18.5 的近方形，重心落在 24 网格中心
+   · 统一线宽 1.5 / 圆角 rx2.6 / round 端点，图标 22px
+   · 语义去重：银行卡充值「+」vs 信用卡还款「回流箭头」
+   · 不再有准星 / 裸闪电 / 裸十字这类与整体密度不符的极简符号
+   零光效、零渐变、零动画
+   ============================================================ */
+#phoneContainer #serviceView .sgi-icon {
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 auto 8px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#phoneContainer #serviceView .sgi-icon > svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  color: var(--sv-ink2) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  shape-rendering: geometricPrecision !important;
+  flex: 0 0 22px !important;
+}
+/* 绝不给 svg * 设 width/height：内部 rect / circle 会被拉成畸形 */
+/* 只统一描边属性，stroke-dasharray 等自带属性保留 */
+#phoneContainer #serviceView .sgi-icon > svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 1.5 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#phoneContainer[data-theme="dark"] #serviceView .sgi-icon > svg,
+[data-theme="dark"] #phoneContainer #serviceView .sgi-icon > svg {
+  color: var(--sv-ink2) !important;
+}
+
+
+/* ---- #uiWalletFinalFix ---- */
+
+/* ============================================================
+   钱包 · 零闪烁 + 添加银行卡 Sheet 高级化 v2
+   A. 闪黑根因：#walletView 挂在 body 下、不在 #phoneContainer 内，
+      彩色 CSS 规则（#phoneContainer .wallet-balance-card）匹配不到；
+      renderWalletView() 用 innerHTML 重建节点，新节点只能命中
+      monoAllFix 的 .wallet-balance-card{background:var(--g-900)} 纯黑，
+      再靠运行时脚本延迟写 inline 绿色 → 中间 2~4 帧黑。
+      修法双保险：① 高特异性 CSS 直接给绿（新节点即时生效）
+                   ② ::before 覆盖层（不受任何 inline style 影响）
+   B. Sheet：银行 3×2 网格 / 独立分组 / 卡片精修 / 底部按钮收紧
+   零动画、零渐变新增（余额卡原有渐变保留）、零光效
+   ============================================================ */
+
+/* ---------------- A. 零闪烁 ---------------- */
+#walletView .wallet-balance-card,
+.wallet-view-overlay .wallet-balance-card {
+  position: relative !important;
+  isolation: isolate !important;
+  background-color: #049C4E !important;
+  background-image: linear-gradient(135deg, #07C160, #049C4E) !important;
+  color: #fff !important;
+  transition: none !important;
+  -webkit-transition: none !important;
+  animation: none !important;
+}
+/* 覆盖层：任何运行时写 inline 黑 / none 都盖不住这一层 */
+#walletView .wallet-balance-card::before,
+.wallet-view-overlay .wallet-balance-card::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: linear-gradient(135deg, #07C160, #049C4E) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.10) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+#walletView .wallet-balance-card > *,
+.wallet-view-overlay .wallet-balance-card > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+/* 原白色 radial 光斑保持关闭（不新增 ::before 冲突） */
+#walletView .wallet-balance-card::after,
+.wallet-view-overlay .wallet-balance-card::after {
+  display: none !important;
+  content: none !important;
+}
+/* 银行卡同样禁用任何过渡，防止重渲染时色变 */
+#walletView .wallet-card,
+.wallet-view-overlay .wallet-card {
+  transition: none !important;
+  -webkit-transition: none !important;
+  animation: none !important;
+}
+/* 余额卡内部排版顺手收紧（不抢原运行时） */
+#walletView .wallet-balance-value,
+.wallet-view-overlay .wallet-balance-value {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -.6px !important;
+}
+/* 顺手修：底部「删除卡」被压成「浅底 + 白字」，几乎看不见。
+   改成浅底深字 + 细线，与前两个实心深色主按钮拉开层级。 */
+#walletView .wallet-action-btn.red,
+.wallet-view-overlay .wallet-action-btn.red {
+  background: #f4f4f5 !important;
+  background-image: none !important;
+  color: #18181b !important;
+  -webkit-text-fill-color: #18181b !important;
+  border: 1px solid rgba(60,60,67,.12) !important;
+  box-shadow: none !important;
+}
+#walletView .wallet-action-btn.red svg,
+#walletView .wallet-action-btn.red svg *,
+.wallet-view-overlay .wallet-action-btn.red svg,
+.wallet-view-overlay .wallet-action-btn.red svg * {
+  color: #18181b !important;
+  stroke: currentColor !important;
+  fill: none !important;
+}
+#walletView.wap-dark .wallet-action-btn.red {
+  background: #27272a !important;
+  color: #fafafa !important;
+  -webkit-text-fill-color: #fafafa !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+#walletView.wap-dark .wallet-action-btn.red svg,
+#walletView.wap-dark .wallet-action-btn.red svg * {
+  color: #fafafa !important;
+  stroke: currentColor !important;
+}
+
+/* ---------------- B. Sheet 高级化 v2 ---------------- */
+/* 原来 92vh 会让钱包页绿色余额卡顶边从 sheet 圆角上方露出一条，
+   上移到 94vh 正好盖住，同时加深遮罩让背景退到焦点之后。 */
+#walletTransferSheet.has-add-sheet,
+#walletTransferSheet:has(> .wallet-add-sheet) {
+  max-height: 94vh !important;
+  border-radius: 26px 26px 0 0 !important;
+  box-shadow: 0 -18px 54px rgba(0,0,0,.18) !important;
+}
+#walletTransferSheet .wallet-add-sheet {
+  max-height: 94vh !important;
+  border-radius: 26px 26px 0 0 !important;
+}
+#walletTransferBackdrop.active { background: rgba(0,0,0,.56) !important; }
+
+/* 导航：纯白不透明，不再透出后面的钱包页 */
+#walletTransferSheet .wap-nav {
+  background: var(--w-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--w-line) !important;
+  padding: 0 18px 11px !important;
+}
+#walletTransferSheet.wap-dark .wap-nav { background: var(--w-card) !important; }
+#walletTransferSheet .wap-grabber {
+  width: 34px !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+  margin: 9px auto 12px !important;
+  background: var(--w-tint2) !important;
+}
+#walletTransferSheet .wap-nav-row { min-height: 32px !important; }
+#walletTransferSheet .wap-nav-row button {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: -.2px !important;
+  min-width: 52px !important;
+}
+#walletTransferSheet .wap-nav-title {
+  font-size: 16.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.45px !important;
+}
+
+/* 卡片展示台：留白 + 一行说明 */
+#walletTransferSheet .wallet-add-head {
+  padding: 12px 20px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+#walletTransferSheet .wallet-add-head > h3 { display: none !important; }
+#walletTransferSheet .wallet-add-head::after {
+  content: '卡片信息仅保存在本机 · 演示环境' !important;
+  display: block !important;
+  margin: 8px 0 0 !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .25px !important;
+  color: var(--w-ink3) !important;
+  text-align: center !important;
+}
+#walletTransferSheet .wallet-add-preview {
+  width: 100% !important;
+  max-width: 310px !important;
+  aspect-ratio: 1.76 / 1 !important;
+  border-radius: 18px !important;
+  padding: 17px 18px !important;
+  box-sizing: border-box !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16),
+              0 8px 22px rgba(0,0,0,.11) !important;
+  overflow: hidden !important;
+}
+#walletTransferSheet .wallet-add-preview::after {
+  display: none !important;
+  content: none !important;
+}
+#walletTransferSheet .wallet-add-preview .wap-top {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+}
+#walletTransferSheet .wap-bank {
+  font-size: 16px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.35px !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+#walletTransferSheet .wap-type {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .2px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.12) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) !important;
+  color: rgba(255,255,255,.92) !important;
+}
+#walletTransferSheet .wap-num {
+  font-size: 12.5px !important;
+  letter-spacing: 2.1px !important;
+  font-weight: 500 !important;
+  color: rgba(255,255,255,.84) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#walletTransferSheet .wap-balance-label {
+  font-size: 9px !important;
+  letter-spacing: 1.6px !important;
+  color: rgba(255,255,255,.6) !important;
+  opacity: 1 !important;
+}
+#walletTransferSheet .wap-balance {
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.55px !important;
+  color: #fff !important;
+  font-variant-numeric: tabular-nums !important;
+  opacity: 1 !important;
+}
+#walletTransferSheet .wap-brand {
+  font-size: 9.5px !important;
+  letter-spacing: 2px !important;
+  font-weight: 700 !important;
+  color: rgba(255,255,255,.72) !important;
+  opacity: 1 !important;
+}
+#walletTransferSheet .wap-chip,
+#walletTransferSheet .wap-contactless {
+  stroke: rgba(255,255,255,.78) !important;
+  fill: none !important;
+}
+#walletTransferSheet .wap-chip *,
+#walletTransferSheet .wap-contactless * {
+  stroke: rgba(255,255,255,.78) !important;
+  fill: none !important;
+}
+
+/* 表单区：独立分组白卡 */
+#walletTransferSheet .wallet-add-body {
+  padding: 2px 16px 10px !important;
+  background: transparent !important;
+}
+#walletTransferSheet .wap-group {
+  margin: 0 0 10px !important;
+  padding: 2px 0 !important;
+  background: var(--w-card) !important;
+  border: 1px solid var(--w-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.02) !important;
+  overflow: hidden !important;
+}
+#walletTransferSheet.wap-dark .wap-group { box-shadow: none !important; }
+#walletTransferSheet .wallet-add-field {
+  padding: 10px 16px 12px !important;
+  box-shadow: inset 0 -0.5px 0 var(--w-sep) !important;
+}
+#walletTransferSheet .wap-group > .wallet-add-field:last-child {
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-field label {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .65px !important;
+  color: var(--w-ink3) !important;
+  display: block !important;
+  margin-bottom: 9px !important;
+}
+
+/* 银行 chips：3×2 整齐网格，不再横向截断 */
+#walletTransferSheet .wallet-bank-quick {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 0 8px !important;
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+}
+#walletTransferSheet .wallet-bank-chip {
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+  padding: 8px 2px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--w-sep) !important;
+  background: var(--w-card) !important;
+  color: var(--w-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -.15px !important;
+  text-align: center !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+#walletTransferSheet .wallet-bank-chip.active,
+#walletTransferSheet .wallet-bank-chip.selected {
+  background: var(--w-ink) !important;
+  border-color: var(--w-ink) !important;
+  color: var(--w-card) !important;
+  font-weight: 600 !important;
+}
+#walletTransferSheet #walletAddBank {
+  border-top: 1px solid var(--w-sep) !important;
+  padding-top: 11px !important;
+  font-size: 14px !important;
+  color: var(--w-ink) !important;
+  background: transparent !important;
+}
+#walletTransferSheet #walletAddBank::placeholder { color: var(--w-ink3) !important; }
+
+/* 卡类型 segmented */
+#walletTransferSheet .wap-segmented {
+  gap: 3px !important;
+  padding: 3px !important;
+  border-radius: 11px !important;
+  background: var(--w-tint) !important;
+}
+#walletTransferSheet .wap-seg-btn {
+  padding: 8px 4px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--w-ink2) !important;
+}
+#walletTransferSheet .wap-seg-btn.active {
+  background: var(--w-card) !important;
+  color: var(--w-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.07) !important;
+}
+
+/* 卡号后四位：细描边方格 */
+#walletTransferSheet .wallet-add-tail-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+}
+#walletTransferSheet .wallet-add-tail-row input {
+  width: 100% !important;
+  height: 46px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--w-sep) !important;
+  border-radius: 10px !important;
+  background: var(--w-tint) !important;
+  color: var(--w-ink) !important;
+  text-align: center !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-tail-row input:focus {
+  border-color: var(--w-ink) !important;
+  background: var(--w-card) !important;
+}
+
+/* 金额 + 快捷值 */
+#walletTransferSheet .wap-amount-wrap::before {
+  color: var(--w-ink3) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+#walletTransferSheet #walletAddBalance {
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.4px !important;
+  color: var(--w-ink) !important;
+  background: transparent !important;
+}
+#walletTransferSheet .wap-amount-quick {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-top: 11px !important;
+}
+#walletTransferSheet .wap-amount-quick button {
+  width: 100% !important;
+  padding: 7px 0 !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--w-sep) !important;
+  background: var(--w-card) !important;
+  color: var(--w-ink2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* 卡面样式 */
+#walletTransferSheet .wallet-style-row {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+#walletTransferSheet .wallet-style-card {
+  width: 100% !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--w-line) !important;
+}
+#walletTransferSheet .wap-style-name {
+  margin-top: 9px !important;
+  font-size: 11.5px !important;
+  color: var(--w-ink2) !important;
+}
+
+/* 状态 / 错误 */
+#walletTransferSheet .wap-status {
+  padding: 2px 4px 12px !important;
+  font-size: 11px !important;
+  letter-spacing: .1px !important;
+  color: var(--w-ink3) !important;
+  justify-content: center !important;
+}
+#walletTransferSheet .wallet-add-error { font-size: 11.5px !important; }
+
+/* 底部主按钮：收紧、启用态明确 */
+#walletTransferSheet .wallet-add-foot {
+  flex: 0 0 auto !important;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 8px)) !important;
+  background: var(--w-bg) !important;
+  border-top: 1px solid var(--w-line) !important;
+}
+#walletTransferSheet .wallet-add-cancel { display: none !important; }
+#walletTransferSheet .wallet-add-submit {
+  height: 50px !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.2px !important;
+  background: var(--w-ink) !important;
+  color: var(--w-card) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#walletTransferSheet .wallet-add-submit[disabled],
+#walletTransferSheet .wallet-add-submit.is-disabled {
+  background: var(--w-tint2) !important;
+  color: var(--w-ink3) !important;
+  opacity: .9 !important;
+}
+
+/* 深色微调 */
+#walletTransferSheet.wap-dark .wallet-add-preview {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14),
+              0 8px 22px rgba(0,0,0,.4) !important;
+}
+#walletTransferSheet.wap-dark .wap-seg-btn.active { box-shadow: 0 1px 3px rgba(0,0,0,.35) !important; }
+
+
+/* ---- #uiChatHeaderFinalFix ---- */
+
+/* ============================================================
+   聊天列表空状态 · emoji 回归 + 聊天详情顶栏精简
+   A. 空状态中间的 💬：之前被「移除 App 界面 emoji」的 TreeWalker 清扫器
+      从文本节点里删掉了，且清扫器带 MutationObserver 会反复删。
+      → 改用 CSS ::before 生成字符：伪元素不是 DOM 文本节点，清扫器扫不到，
+        稳定显示；同时锁掉 .em 自身字号，避免任何残留文本造成双份。
+   B. 聊天详情页顶栏：
+      · 视频 / 语音是重复快捷入口 —— 展开功能面板(#chatToolbar)里本来就有
+        「视频」「语音」两项且可点击，顶栏这组直接隐藏，功能零丢失
+      · ✕ 退出按钮只在「聊天详情页」移除；列表页仍保留（返回 ← 也在）
+   零动画、零新增光效
+   ============================================================ */
+
+/* ---------------- A. 空状态 💬 ----------------
+   主路径：运行时把真实 💬 文本节点写回 .em（系统彩色 emoji 字体渲染）；
+           给 .em 加 contenteditable="false" 命中清扫器 KEEP 白名单里的
+           [contenteditable]，TreeWalker 就不会再删它。
+   兜底路径：万一文本被别的脚本清掉，.em:empty 时由 ::before 顶上，
+           而伪元素不是文本节点，清扫器永远扫不到。
+   两条路径互斥（:empty），不会出现两个 emoji。 */
+.chat-empty .em {
+  /* 显式走系统彩色 emoji 字体，避免被单色符号字体渲染成灰剪影 */
+  font-family: 'Apple Color Emoji', 'Android Emoji', 'Noto Color Emoji',
+               'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif !important;
+  font-size: 52px !important;      /* ID 级，压过 ins 主题的 font-size:0 */
+  line-height: 1.1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: .5 !important;
+  text-align: center !important;
+  margin-bottom: 16px !important;
+}
+#phoneContainer .chat-empty .em { font-size: 52px !important; }
+.chat-empty .em:empty::before {
+  content: '\1F4AC' !important;          /* 💬 */
+  display: block !important;
+  font-family: 'Apple Color Emoji', 'Android Emoji', 'Noto Color Emoji',
+               'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif !important;
+  font-size: 52px !important;
+  line-height: 1.1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+.chat-empty .em::after{
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+/* 深色下 emoji 保持原色，不加滤镜 */
+[data-theme="dark"] .chat-empty .em,
+[data-theme="dark"] .chat-empty .em:empty::before {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: .68 !important;
+}
+
+/* ---------------- B. 顶栏精简 ---------------- */
+/* B1. 顶栏注入的「视频 + 语音」整组隐藏（inline display:flex 也被 important 压住） */
+#wechatOverlay #wechatHeaderActions > [data-injected="call-header"],
+#phoneContainer #wechatHeaderActions > [data-injected="call-header"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#wechatOverlay #wechatHeaderActions > [data-injected="call-header"] > button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* B2. ✕ 退出按钮：仅在聊天详情页移除
+   data-in-chat="1" 由本补丁运行时按 #chatDetailView 可见态同步 */
+#wechatOverlay[data-in-chat="1"] #wechatHeaderActions > .close-btn,
+#wechatOverlay[data-in-chat="1"] #wechatHeaderActions .close-btn {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* 详情页顶栏右侧只留「设置」一枚，收掉多余留白 */
+#wechatOverlay[data-in-chat="1"] #wechatHeaderActions { gap: 0 !important; }
+
+
+/* ---- #uiEmojiRestoreFix ---- */
+
+/* ============================================================
+   全 App 原有 emoji 恢复（头像除外）
+   1) 桌面自定义 emoji 图标 / 封面 / 自定义图标预览：恢复系统原色
+   2) 旧「中性灰圆占位」彻底关掉
+   3) 头像 / 头像预览：不在此覆盖 —— 继续走 monoEmojiFix 的灰阶，
+      文本由 paintAvatars() 清空，用户明确不要头像 emoji
+   4) 商城商品 emoji 的 grayscale 是原设计（用户之前确认商城保持黑白），不动
+   ============================================================ */
+
+/* ---------- 1. 解除非头像 emoji 的灰度滤镜 ---------- */
+.custom-emoji,
+.app-icon .custom-emoji,
+.folder-mini-icon .custom-emoji,
+.bg-cover .custom-emoji,
+.emoji-preview-box,
+#iconEmojiPreview {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+/* 让系统彩色 emoji 字体接管，避免被单色符号字体渲染成灰剪影 */
+.custom-emoji,
+.app-icon .custom-emoji,
+.folder-mini-icon .custom-emoji,
+.bg-cover .custom-emoji,
+.emoji-preview-box,
+#iconEmojiPreview,
+.album-empty .ic {
+  font-family: 'Apple Color Emoji', 'Android Emoji', 'Noto Color Emoji',
+               'Segoe UI Emoji', 'Twemoji Mozilla', sans-serif !important;
+}
+
+/* ---------- 2. 灰圆占位关掉（清扫器停用后不再打标记，此处兜底） ---------- */
+.custom-emoji[data-mono-empty="1"]::after,
+.app-icon .custom-emoji[data-mono-empty="1"]::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+.custom-emoji[data-mono-empty="1"],
+.app-icon .custom-emoji[data-mono-empty="1"] {
+  display: inline-block !important;
+}
+
+/* ---------- 3. 相册空状态 emoji 排版 ---------- */
+.album-empty .ic {
+  font-size: 48px !important;
+  line-height: 1.15 !important;
+  opacity: .62 !important;
+  margin-bottom: 14px !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+[data-theme="dark"] .album-empty .ic { opacity: .75 !important; }
+
+
+/* ---- #uiHeaderNoFlashFix ---- */
+
+/* ============================================================
+   微信顶栏 · 零闪烁
+   根因：源码 switchWechatTab 只写普通 inline display，而旧补丁有
+   #wechatHeaderActions button{display:flex!important} 把「聊天设置」顶出来；
+   三个运行时又各自用 50/120/220ms 的 setTimeout / 防抖 observer 分批写
+   data-in-chat、add、settings、close —— 切换时中间态连续跳变 3~4 帧
+   （实测 100~150ms），肉眼就是「顶栏闪一下」。
+   方案：A 纯 CSS 给出首帧稳态；B 一个同步 MutationObserver 原子写完全部状态。
+   ============================================================ */
+
+/* ---------- A1. 首帧稳态：设置按钮默认隐藏 ----------
+   用 3 个 ID 的高特异性压过 #wechatHeaderActions button{display:flex!important}，
+   这样列表页第一帧就不会冒出第三个按钮。 */
+#phoneContainer #wechatOverlay #wechatHeaderActions > #wechatChatSettingsBtn {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ---------- A2. 详情页稳态（:has 支持时零延迟，不支持时由 B 兜底） ----------
+   chatDetailView 初始内联为 display:none，进聊天后源码改成 display:flex。 */
+#phoneContainer #wechatOverlay:has(#chatDetailView:not([style*="display:none"]):not([style*="display: none"])) #wechatHeaderActions > #wechatChatSettingsBtn {
+  display: flex !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#phoneContainer #wechatOverlay:has(#chatDetailView:not([style*="display:none"]):not([style*="display: none"])) #wechatHeaderActions > #wechatAddContactBtn,
+#phoneContainer #wechatOverlay:has(#chatDetailView:not([style*="display:none"]):not([style*="display: none"])) #wechatHeaderActions > .close-btn {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#phoneContainer #wechatOverlay:has(#chatDetailView:not([style*="display:none"]):not([style*="display: none"])) #wechatHeaderActions {
+  gap: 0 !important;
+}
+
+/* ---------- A3. 毛玻璃合成层：避免打开 App 首帧 backdrop-filter 重算透底 ----------
+   不改背景色，只是把顶栏提升为独立合成层，消除半透明层重绘时的灰闪。 */
+#phoneContainer #wechatMainHeader {
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+  transform: translateZ(0) !important;
+  will-change: backdrop-filter !important;
+  isolation: isolate !important;
+}
+
+
+/* ---- #uiAppearanceProFix ---- */
+
+/* ============================================================
+   微信设置 · 外观：只保留「自定义」，重做成 iOS grouped 高级面板
+   · 删掉「微信主题」标题 + 5 张预设卡（经典 / Pop 浅色 / 深色 / 午后 / 午夜）
+   · 自定义入口升级为单张精致卡片
+   · 整个设置弹窗统一 iOS sheet 语言：抓握条、大标题、分组底、白色圆角卡
+   ============================================================ */
+
+/* ---------- 1. 弹窗容器：不透明分组底，去掉毛玻璃白反光 ---------- */
+#wechatSettingsModal .modal-card {
+  background: #f2f2f7 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 26px !important;
+  padding: 0 0 26px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,.20) !important;
+  border: none !important;
+}
+#phoneContainer[data-theme="dark"] ~ #wechatSettingsModal .modal-card,
+#wechatSettingsModal[data-ui-dark="1"] .modal-card { background: #1c1c1e !important; }
+
+/* 注入的 iOS 导航：抓握条 + 大标题 + 完成 */
+#wechatSettingsModal .wx-pro-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  background: #f2f2f7 !important;
+  padding: 0 20px 2px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-pro-nav { background: #1c1c1e !important; }
+#wechatSettingsModal .wx-pro-grab {
+  display: block !important; width: 36px !important; height: 5px !important;
+  border-radius: 3px !important; background: #c9c9ce !important;
+  margin: 9px auto 10px !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-pro-grab { background: #48484a !important; }
+#wechatSettingsModal .wx-pro-navrow {
+  display: flex !important; align-items: baseline !important;
+  justify-content: space-between !important; gap: 10px !important;
+}
+#wechatSettingsModal .wx-pro-navrow h3 {
+  font-size: 28px !important; font-weight: 700 !important;
+  letter-spacing: -.7px !important; color: #18181b !important;
+  margin: 0 !important; padding: 2px 0 10px !important; text-align: left !important;
+}
+#wechatSettingsModal .wx-pro-done {
+  border: none !important; background: transparent !important;
+  font-family: inherit !important; font-size: 15px !important;
+  font-weight: 600 !important; color: #18181b !important;
+  padding: 0 !important; cursor: pointer !important; letter-spacing: -.2px !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-pro-navrow h3,
+#wechatSettingsModal[data-ui-dark="1"] .wx-pro-done { color: #fafafa !important; }
+/* 有 nav 时隐藏原始小标题 */
+#wechatSettingsModal .modal-card:has(.wx-pro-nav) > h3 { display: none !important; }
+
+/* ---------- 2. 分组：标题移到卡片外，白卡 18px 圆角 ---------- */
+#wechatSettingsModal .wx-set-title {
+  font-size: 12.5px !important; font-weight: 600 !important;
+  letter-spacing: .15px !important; text-transform: none !important;
+  color: #8e8e93 !important; padding: 18px 20px 8px !important;
+  margin: 0 !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-set-title { color: #98989f !important; }
+#wechatSettingsModal .wx-set-group {
+  background: #fff !important;
+  border-radius: 18px !important;
+  margin: 0 12px 12px !important;
+  padding: 0 16px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-set-group { background: #2c2c2e !important; }
+#wechatSettingsModal .wx-set-group > .wx-set-row {
+  min-height: 54px !important; padding: 14px 0 !important;
+  font-size: 15.5px !important; font-weight: 500 !important;
+  color: #18181b !important; border-bottom-color: rgba(60,60,67,.14) !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-set-group > .wx-set-row {
+  color: #f2f2f7 !important; border-bottom-color: rgba(84,84,88,.55) !important;
+}
+#wechatSettingsModal .wx-set-value { color: #8e8e93 !important; font-size: 13.5px !important; }
+#wechatSettingsModal[data-ui-dark="1"] .wx-set-value { color: #98989f !important; }
+/* 分组内说明文字 */
+#wechatSettingsModal .wx-set-group > div[style*="font-size:11.5px"],
+#wechatSettingsModal .wx-set-group > div[style*="font-size: 11.5px"] {
+  font-size: 12px !important; color: #8e8e93 !important;
+  padding: 4px 0 14px !important; line-height: 1.55 !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-set-group > div[style*="font-size:11.5px"] {
+  color: #98989f !important;
+}
+
+/* ---------- 3. 「微信主题」区块：标题 + 5 张预设卡全部清掉 ---------- */
+#wechatSettingsModal .wx-set-group:has(#wechatThemeGrid) {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 12px 12px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+/* 网格里那个内联「微信主题」小标题（group 的第一个 div） */
+#wechatSettingsModal .wx-set-group:has(#wechatThemeGrid) > div:first-child:not(#wechatThemeGrid) {
+  display: none !important;
+}
+#wechatSettingsModal .wechat-theme-grid {
+  display: block !important;
+  grid-template-columns: none !important;
+  padding: 0 !important; margin: 0 !important; gap: 0 !important;
+}
+#wechatSettingsModal .wechat-theme-card[data-wtheme] {
+  display: none !important;
+  width: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important;
+}
+/* 旧「自定义」重复分组继续隐藏 */
+#wechatSettingsModal .wx-set-title.custom-theme-title-hide,
+#wechatSettingsModal .wx-set-group.custom-theme-group-hide { display: none !important; }
+
+/* ---------- 4. 自定义主题：单张高级卡 ---------- */
+#wechatSettingsModal #wechatThemeDiyCard.wx-diy-pro {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 16px 16px 14px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(60,60,67,.10) !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.025) !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background .18s ease, transform .18s ease !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+#wechatSettingsModal #wechatThemeDiyCard.wx-diy-pro:active {
+  background: #f7f7f9 !important; transform: scale(.992) !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] #wechatThemeDiyCard.wx-diy-pro {
+  background: #2c2c2e !important; border-color: rgba(84,84,88,.55) !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] #wechatThemeDiyCard.wx-diy-pro:active {
+  background: #343436 !important;
+}
+#wechatSettingsModal .wx-diy-top {
+  display: flex !important; align-items: center !important; gap: 14px !important;
+}
+#wechatSettingsModal .wx-diy-ico {
+  flex: 0 0 42px !important; width: 42px !important; height: 42px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  border: 1px solid rgba(60,60,67,.13) !important;
+  border-radius: 13px !important; background: transparent !important;
+  color: #18181b !important;
+}
+#wechatSettingsModal .wx-diy-ico svg { width: 24px !important; height: 24px !important; display: block !important; }
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-ico {
+  border-color: rgba(235,235,245,.16) !important; color: #f2f2f7 !important;
+}
+#wechatSettingsModal .wx-diy-txt { min-width: 0 !important; flex: 1 1 auto !important; }
+#wechatSettingsModal .wx-diy-title {
+  display: block !important; font-size: 16px !important; font-weight: 650 !important;
+  letter-spacing: -.3px !important; color: #18181b !important; line-height: 1.25 !important;
+}
+#wechatSettingsModal .wx-diy-sub {
+  display: block !important; font-size: 12px !important; font-weight: 400 !important;
+  color: #8e8e93 !important; margin-top: 3px !important; line-height: 1.35 !important;
+  white-space: nowrap !important; overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-title { color: #fafafa !important; }
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-sub { color: #98989f !important; }
+#wechatSettingsModal .wx-diy-end {
+  margin-left: auto !important; flex: 0 0 auto !important;
+  display: flex !important; align-items: center !important; gap: 8px !important;
+}
+#wechatSettingsModal .wx-diy-badge {
+  font-size: 11px !important; font-weight: 600 !important; letter-spacing: .1px !important;
+  color: #8e8e93 !important; background: #f2f2f7 !important;
+  padding: 5px 10px !important; border-radius: 999px !important; white-space: nowrap !important;
+}
+#wechatSettingsModal.has-custom-theme .wx-diy-badge {
+  color: #fff !important; background: #18181b !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-badge {
+  color: #98989f !important; background: #3a3a3c !important;
+}
+#wechatSettingsModal[data-ui-dark="1"].has-custom-theme .wx-diy-badge {
+  color: #18181b !important; background: #fafafa !important;
+}
+#wechatSettingsModal .wx-diy-chev {
+  width: 16px !important; height: 16px !important;
+  color: #c7c7cc !important; display: block !important;
+}
+#wechatSettingsModal .wx-diy-hr {
+  height: 1px !important; background: rgba(60,60,67,.10) !important;
+  margin: 15px 0 11px !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-hr { background: rgba(84,84,88,.5) !important; }
+#wechatSettingsModal .wx-diy-note {
+  font-size: 11.5px !important; color: #8e8e93 !important;
+  line-height: 1.55 !important; letter-spacing: .1px !important;
+}
+#wechatSettingsModal[data-ui-dark="1"] .wx-diy-note { color: #98989f !important; }
+/* 旧绿点不再出现（避免彩色光效回归） */
+#wechatSettingsModal #wechatThemeDiyCard .diy-dot { display: none !important; }
+
+
+/* ---- #uiSettingsSplashFix ---- */
+
+/* ============================================================
+   A. 微信设置面板：滚动重叠修复 + 尺寸收紧
+   根因：.modal-card 是滚动容器，nav 用 position:sticky 时其内容仍会
+   被下方分组内容穿透（移动端 WebView 的 sticky 合成层不遮挡），
+   截图里「方形/圆角/圆形」「绿色/黑白」跑到了大标题那一行。
+   改法：card 改成 flex 列，nav 完全独立于滚动流，其余内容进
+   .wx-pro-body 单独滚动 —— 物理隔离，不可能再重叠。
+   ============================================================ */
+#wechatSettingsModal .modal-card {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+#wechatSettingsModal .wx-pro-nav {
+  position: relative !important;
+  top: auto !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  z-index: 3 !important;
+}
+/* 内容搬进 body 后，原来的「微信设置」小标题不再是 card 直接子，
+   旧隐藏规则失效会露出第二行标题 —— 这里两条都收掉 */
+#wechatSettingsModal .modal-card > h3,
+#wechatSettingsModal .wx-pro-body > h3 {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#wechatSettingsModal .wx-pro-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 0 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* 用户要求「设置小一点」：大标题 28 → 20，完成 15 → 14，导航整体收紧 */
+#wechatSettingsModal .wx-pro-grab {
+  width: 32px !important; height: 4px !important;
+  margin: 8px auto 7px !important;
+}
+#wechatSettingsModal .wx-pro-nav { padding: 0 20px 0 !important; }
+#wechatSettingsModal .wx-pro-navrow { min-height: 34px !important; }
+#wechatSettingsModal .wx-pro-navrow h3 {
+  font-size: 20px !important; font-weight: 700 !important;
+  letter-spacing: -.45px !important; padding: 2px 0 8px !important;
+}
+#wechatSettingsModal .wx-pro-done { font-size: 14px !important; }
+#wechatSettingsModal .wx-set-title { padding: 14px 20px 7px !important; font-size: 12px !important; }
+#wechatSettingsModal .wx-set-group > .wx-set-row { min-height: 50px !important; padding: 12px 0 !important; font-size: 15px !important; }
+#wechatSettingsModal .wx-diy-title { font-size: 15px !important; }
+#wechatSettingsModal .wx-diy-ico { flex-basis: 38px !important; width: 38px !important; height: 38px !important; border-radius: 11px !important; }
+#wechatSettingsModal .wx-diy-ico svg { width: 21px !important; height: 21px !important; }
+#wechatSettingsModal #wechatThemeDiyCard.wx-diy-pro { padding: 13px 14px 12px !important; }
+#wechatSettingsModal .wx-diy-hr { margin: 12px 0 9px !important; }
+
+/* B. 兜底：任何时刻自定义开屏都不显示默认整套 / 进度线 / 加载圈 */
+#bootSplash[data-mono-custom="1"] > .splash-img,
+#bootSplash[data-mono-custom="1"] > .splash-title,
+#bootSplash[data-mono-custom="1"] > .splash-dev,
+#bootSplash[data-mono-custom="1"] > .mono-splash-rule,
+#bootSplash[data-mono-custom="1"] > .mono-splash-frame,
+#bootSplash[data-mono-custom="1"] > .mono-splash-progress,
+#bootSplash[data-mono-custom="1"] .mono-splash-loading {
+  display: none !important; visibility: hidden !important;
+  animation: none !important; opacity: 0 !important;
+}
+#bootSplash[data-mono-custom="1"] > .mono-splash-html {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  z-index: 10 !important; overflow: hidden !important;
+}
+#bootSplash[data-mono-custom="1"] > .mono-splash-html img,
+#bootSplash[data-mono-custom="1"] > .mono-splash-html video {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; display: block !important;
+}
+
+
+/* ---- #uiFontDarkFix ---- */
+
+/* ============================================================
+   1) 自定义字体：全字重 + 全元素强制继承 + ≤10MB 持久化
+   2) 字号缩放引擎：全局 / 各 App 独立
+   3) 深色模式：白底白字自愈 + 容器统一
+   ============================================================ */
+
+/* ---------- 1. 自定义字体全局应用 ---------- */
+html[data-custom-font="1"] body,
+html[data-custom-font="1"] body *:not(svg):not(svg *):not(.no-custom-font) {
+  font-family: var(--global-font, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Helvetica Neue', sans-serif) !important;
+}
+/* 用户自定义 CSS 里明确写了 !important 的字体仍可覆盖（保留用户资产） */
+
+/* ---------- 2. 美化中心：文字大小卡片 ----------
+   零自定义字号。卡片挂进原生 .beautify-list（同 16px 边距 / gap / 圆角），
+   内部元素全部复用原生 class：
+     .beautify-title 13px · .beautify-row 15px · .beautify-val 13.5px
+     .beautify-code-tip 11px · .beautify-mini-btn 12px
+   与「系统外观」卡片命中完全相同的 CSS 规则，缩放引擎也按同一条
+   calc(Npx * var(--font-scale)) 改写，所以任何字号/字体下都一模一样。
+   本段只写布局、间距、控件外观，绝不出现 font-size / font-weight /
+   letter-spacing / line-height。 */
+.fs-card {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  box-sizing: border-box !important;
+}
+/* 说明文字：命中 .beautify-code-tip(11px)，只补左右内边距对齐标题 */
+.fs-hint.beautify-code-tip { margin-top: 0 !important; padding: 0 16px 10px !important; }
+/* 预览：不再套额外白框，直接是原生 15px 行 + 11px 说明，风格与上面一致 */
+.fs-preview-row.beautify-row { border-bottom: 1px solid #f5f5f7 !important; }
+.fs-preview-tip.beautify-code-tip { margin-top: 0 !important; padding: 10px 16px 14px !important; }
+/* 滑块行：只覆盖布局，字号完全来自 .beautify-row(15px) */
+.fs-row.beautify-row {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.fs-row .fs-name {
+  flex: 0 1 auto !important; min-width: 0 !important; max-width: 38% !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+.fs-row input[type="range"] {
+  flex: 1 1 30px !important; width: auto !important; min-width: 24px !important; height: 4px !important;
+  -webkit-appearance: none !important; appearance: none !important;
+  background: #e4e4e7 !important; border-radius: 4px !important; outline: none !important;
+  margin: 0 !important; padding: 0 !important;
+}
+.fs-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important; appearance: none !important;
+  width: 18px !important; height: 18px !important; border-radius: 50% !important;
+  background: #fff !important; border: .5px solid rgba(0,0,0,.12) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.18) !important; cursor: pointer !important;
+}
+.fs-row .fs-val {
+  flex: 0 0 auto !important; min-width: 0 !important; text-align: right !important;
+  white-space: nowrap !important; font-variant-numeric: tabular-nums !important;
+}
+.fs-row .fs-follow.beautify-mini-btn {
+  flex: 0 0 auto !important; min-width: 0 !important; padding: 5px 8px !important;
+  white-space: nowrap !important;
+}
+.fs-row.is-custom .fs-follow { background: #1c1c1e !important; color: #fff !important; }
+/* 预设行：原生 .beautify-mini-btn(12px) */
+.fs-presets.beautify-row {
+  justify-content: flex-start !important; flex-wrap: wrap !important;
+  gap: 8px !important; padding-top: 12px !important; padding-bottom: 12px !important;
+}
+.fs-presets .beautify-mini-btn {
+  flex: 1 1 26% !important; min-width: 0 !important; padding: 7px 4px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+}
+.fs-presets .beautify-mini-btn.active { background: #1c1c1e !important; color: #fff !important; }
+/* 底部行 */
+.fs-foot.beautify-row {
+  padding-top: 10px !important; padding-bottom: 14px !important;
+  border-bottom: none !important; gap: 10px !important;
+}
+.fs-foot .fs-foot-label {
+  min-width: 0 !important; overflow: hidden !important;
+  text-overflow: ellipsis !important; white-space: nowrap !important;
+}
+.fs-foot .beautify-mini-btn { flex: 0 0 auto !important; }
+.fs-app-list { max-width: 100% !important; }
+.fs-app-list .fs-row:last-child { border-bottom: none !important; }
+/* 深色：文字色 / 卡片底色全部交给 #beautifyOverlay.beautify-dark 原生规则，
+   这里只处理独有的滑块轨道与选中态 */
+#beautifyOverlay.beautify-dark .fs-row input[type="range"] { background: #3a3a3c !important; }
+#beautifyOverlay.beautify-dark .fs-preview-row.beautify-row { border-bottom-color: #2c2c2e !important; }
+#beautifyOverlay.beautify-dark .fs-presets .beautify-mini-btn.active { background: #fafafa !important; color: #18181b !important; }
+#beautifyOverlay.beautify-dark .fs-row.is-custom .fs-follow { background: #fafafa !important; color: #18181b !important; }
+#beautifyOverlay.beautify-dark .beautify-val { color: #aeaeb2 !important; }
+
+/* ---------- 3. 深色模式：定向修复（白底白字） ---------- */
+html[data-theme="dark"] #settingsMainPage,
+html[data-theme="dark"] #albumOverlay > .app-content,
+html[data-theme="dark"] #apiOverlay > .app-content,
+html[data-theme="dark"] #settingsOverlay .app-content,
+html[data-theme="dark"] .app-content[style*="background:#fff"],
+html[data-theme="dark"] .app-content[style*="background:#f2f2f7"] {
+  background: #000 !important;
+}
+html[data-theme="dark"] #settingsMainPage > div,
+html[data-theme="dark"] #settingsOverlay .settings-group,
+html[data-theme="dark"] #settingsOverlay .wx-set-group {
+  background: #1c1c1e !important;
+  border-color: rgba(84,84,88,.45) !important;
+}
+html[data-theme="dark"] #albumTabs,
+html[data-theme="dark"] #albumOverlay .album-tabs,
+html[data-theme="dark"] #apiOverlay .ai-tabs {
+  background: #1c1c1e !important;
+  border-color: rgba(84,84,88,.45) !important;
+}
+html[data-theme="dark"] .album-tab,
+html[data-theme="dark"] #apiOverlay .ai-tab {
+  background: #2c2c2e !important;
+  color: #f2f2f7 !important;
+}
+html[data-theme="dark"] .beautify-mini-btn,
+html[data-theme="dark"] .beautify-card,
+html[data-theme="dark"] .beautify-dock-wp {
+  background: #1c1c1e !important;
+  color: #f2f2f7 !important;
+  border-color: rgba(84,84,88,.45) !important;
+}
+html[data-theme="dark"] .beautify-title,
+html[data-theme="dark"] .beautify-row,
+html[data-theme="dark"] .beautify-val,
+html[data-theme="dark"] .beautify-code-tip,
+html[data-theme="dark"] .beautify-code-label {
+  color: #f2f2f7 !important;
+}
+html[data-theme="dark"] .grid-widget > div,
+html[data-theme="dark"] .grid-widget .widget-inner {
+  background: #1c1c1e !important;
+  color: #f2f2f7 !important;
+}
+/* 运行时自愈标记：白底 + 白字 → 深底（保留彩色卡片与用户资产） */
+html[data-theme="dark"] [data-dark-autofix="1"] {
+  background-color: #1c1c1e !important;
+}
+/* 豁免：极简白图标、特殊彩色卡片、用户图片 */
+html[data-theme="dark"] .app-icon.minimal[data-dark-autofix],
+html[data-theme="dark"] .transfer-card[data-dark-autofix],
+html[data-theme="dark"] .redpacket-card[data-dark-autofix],
+html[data-theme="dark"] .redpacket-vcard[data-dark-autofix] {
+  /* 这些由各自规则接管，不参与自动改底 */
+}
+html[data-theme="dark"] .app-icon.minimal { background: #fff !important; }
+
+
+/* ---- #monoSplashEnterFix ---- */
+
+/* ==================== 开屏「点击进入」按钮 ==================== */
+/* 中性灰阶、无光效、iOS 胶囊；默认白底用浅底深字，自定义开屏用深底浅字（任何图片上都看得清） */
+#bootSplash > .mono-enter-btn {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: calc(46px + var(--safe-bottom, 0px)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 30 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 11px 22px !important;
+  border-radius: 999px !important;
+  background: rgba(250,250,250,.94) !important;
+  color: #18181b !important;
+  border: 1px solid rgba(60,60,67,.16) !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: .2px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition: opacity .18s ease, transform .18s ease !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#bootSplash > .mono-enter-btn:active { opacity: .72 !important; transform: translateX(-50%) scale(.96) !important; }
+#bootSplash > .mono-enter-btn svg { width: 15px !important; height: 15px !important; flex: 0 0 auto !important; }
+#bootSplash > .mono-enter-btn .mono-enter-sec {
+  font-size: 12px !important; font-weight: 500 !important; opacity: .62 !important;
+  padding-left: 2px !important; font-variant-numeric: tabular-nums !important;
+}
+/* 自定义开屏（图片 / 视频 / 代码）：深底浅字 */
+#bootSplash[data-mono-custom="1"] > .mono-enter-btn {
+  background: rgba(24,24,27,.74) !important;
+  color: #fafafa !important;
+  border-color: rgba(255,255,255,.28) !important;
+}
+/* 让自定义开屏也显示灰阶进度线（原兜底把它藏了） */
+#bootSplash[data-mono-custom="1"] > .mono-splash-progress {
+  display: block !important; visibility: visible !important; opacity: .8 !important;
+  animation: monoSplashProgress var(--mono-splash-dur, 5s) linear forwards !important;
+}
+/* 美化中心：停留时间行的禁用态（默认开屏时） */
+#spDurationRow.is-off, #spDurationSliderRow.is-off { opacity: .48 !important; }
+#spDurationSliderRow input[type="range"] { width: 100% !important; margin: 0 !important; accent-color: #1c1c1e !important; cursor: pointer !important; }
+#spDurationSliderRow input[type="range"]:disabled { cursor: not-allowed !important; }
+#beautifyOverlay.beautify-dark #spDurationSliderRow input[type="range"] { accent-color: #fafafa !important; }
+#beautifyOverlay.beautify-dark #bootSplash > .mono-enter-btn { background: rgba(39,39,42,.92) !important; color: #fafafa !important; border-color: rgba(255,255,255,.18) !important; }
+
+
+/* ---- #monoSplashEnterV2Fix ---- */
+
+/* ==================== 开屏 v2：纯点击 + 按钮自定义 ==================== */
+/* 不自动进入 → 倒计时进度线不再有意义 */
+#bootSplash > .mono-splash-progress { display: none !important; visibility: hidden !important; animation: none !important; }
+/* 秒数元素（旧运行时可能还留着）一律不显示 */
+#bootSplash .mono-enter-sec { display: none !important; }
+
+/* 形状行：一行 4 个、末行居中，标签不折行 */
+#enterShapeRow { justify-content: center !important; }
+#enterShapeRow .enter-shape-btn {
+  flex: 0 0 calc(25% - 6px) !important;
+  white-space: nowrap !important;
+}
+/* 形状选中态：沿用原生 beautify-mini-btn，不自带字号 */
+#enterBtnCard .enter-shape-btn.is-on { background: #1c1c1e !important; color: #fff !important; border-color: #1c1c1e !important; }
+[data-theme="dark"] #enterBtnCard .enter-shape-btn.is-on,
+#beautifyOverlay.beautify-dark #enterBtnCard .enter-shape-btn.is-on { background: #fafafa !important; color: #18181b !important; border-color: #fafafa !important; }
+
+/* 编辑器：只继承字体，不写 font-size */
+#enterBtnCard .mono-enter-field {
+  font: inherit !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  width: 100% !important; box-sizing: border-box !important;
+  min-height: 72px !important; resize: vertical !important;
+  margin-top: 8px !important; padding: 10px 12px !important;
+  border: 1px solid #e5e5ea !important; border-radius: 10px !important;
+  background: #fafafa !important; color: #1c1c1e !important;
+  line-height: 1.5 !important; -webkit-text-size-adjust: 100% !important;
+  outline: none !important;
+}
+[data-theme="dark"] #enterBtnCard .mono-enter-field,
+#beautifyOverlay.beautify-dark #enterBtnCard .mono-enter-field {
+  background: #2c2c2e !important; color: #fafafa !important; border-color: #3a3a3c !important;
+}
+/* 滑块触摸兜底：允许 pointer 拖拽，不被外层滚动手势抢走 */
+#spDuration { touch-action: pan-y !important; }
+
+
+/* ---- #uiBeautifyTextFitFix ---- */
+
+/* ============ 美化中心 · 文字收敛 + 自适应（所有卡片同一套规则） ============
+   之前说明文字贴着卡片左边（无内边距）、卡片 overflow:hidden，
+   全局字号 1.8 倍时线性涨到 20px 以上，被裁掉半行。
+   这里给「辅助文字 / 标题 / 行 / 按钮」统一一个缩放上限，
+   并让所有容器自动换行、弹性高度、绝不横向溢出。 */
+#beautifyOverlay {
+  /* 同一套收敛系数：标准字号完全不变，极大字号不再无限放大 */
+  --bz-scale: min(var(--font-scale, 1), 1.25);
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+/* ID 前缀保证压过字号引擎注入的 .beautify-xxx{calc(Npx * var(--font-scale))!important} */
+#beautifyOverlay .beautify-title {
+  font-size: calc(13px * var(--bz-scale)) !important;
+  line-height: 1.45 !important;
+  height: auto !important; min-height: 0 !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  max-width: 100% !important; box-sizing: border-box !important;
+  white-space: normal !important;
+}
+#beautifyOverlay .beautify-row,
+#beautifyOverlay .beautify-row-line {
+  font-size: calc(15px * var(--bz-scale)) !important;
+  height: auto !important; min-height: 0 !important;
+  flex-wrap: wrap !important;
+  max-width: 100% !important; min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+}
+#beautifyOverlay .beautify-row > span,
+#beautifyOverlay .beautify-row-line > span {
+  min-width: 0 !important; max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+}
+#beautifyOverlay .beautify-val {
+  font-size: calc(13.5px * var(--bz-scale)) !important;
+  white-space: normal !important; overflow-wrap: anywhere !important;
+  min-width: 0 !important;
+}
+#beautifyOverlay .beautify-code-tip {
+  font-size: calc(11px * var(--bz-scale)) !important;
+  line-height: 1.55 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  max-width: 100% !important; box-sizing: border-box !important;
+  height: auto !important; min-height: 0 !important;
+  overflow: visible !important;
+}
+#beautifyOverlay .beautify-code-tip code {
+  font-size: calc(10.5px * var(--bz-scale)) !important;
+  overflow-wrap: anywhere !important;
+}
+/* 卡片直接子级的说明：补左右内边距，首字符不再被圆角裁掉 */
+#beautifyOverlay .beautify-card > .beautify-code-tip {
+  padding-left: 16px !important; padding-right: 16px !important;
+  padding-bottom: 10px !important;
+}
+#beautifyOverlay .beautify-mini-btn {
+  font-size: calc(12px * var(--bz-scale)) !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  text-overflow: clip !important; overflow: visible !important;
+  min-width: 0 !important; max-width: 100% !important;
+  height: auto !important; min-height: 28px !important;
+  box-sizing: border-box !important;
+}
+#beautifyOverlay .beautify-foot { font-size: calc(11.5px * var(--bz-scale)) !important; }
+#beautifyOverlay .app-header .title {
+  font-size: calc(17px * min(var(--font-scale, 1), 1.15)) !important;
+  overflow-wrap: anywhere !important;
+}
+#beautifyOverlay textarea,
+#beautifyOverlay .beautify-code-input {
+  font-size: calc(12px * var(--bz-scale)) !important;
+  box-sizing: border-box !important; max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+}
+#beautifyOverlay input[type="range"] { max-width: 100% !important; box-sizing: border-box !important; }
+/* 卡片仍保留圆角裁切，但内容已保证不横向溢出；行高弹性，纵向不会切字 */
+#beautifyOverlay .beautify-card { max-width: 100% !important; box-sizing: border-box !important; }
+/* Toast 也别放大到挡住半张卡片 */
+.toast, .toast-top {
+  font-size: calc(14px * min(var(--font-scale, 1), 1.2)) !important;
+  max-width: 86% !important;
+  white-space: normal !important; overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+
+/* ============ 状态栏自定义 · 运行时所需基础样式 ============ */
+.mono-sb-hidden { display: none !important; }
+.mono-sb-custom {
+  display: none; align-items: center; justify-content: center;
+  flex-shrink: 0; max-width: 100%; line-height: 1;
+}
+.mono-sb-custom.is-on { display: inline-flex; }
+.mono-sb-custom > svg, .mono-sb-custom img { display: block; max-height: 20px; }
+/* 编辑器：只继承字体，不写死 font-size */
+#sbCustomCard .mono-sb-field {
+  font: inherit !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  width: 100% !important; box-sizing: border-box !important;
+  min-height: 68px !important; resize: vertical !important;
+  margin-top: 8px !important; padding: 10px 12px !important;
+  border: 1px solid #e5e5ea !important; border-radius: 10px !important;
+  background: #fafafa !important; color: #1c1c1e !important;
+  line-height: 1.5 !important; -webkit-text-size-adjust: 100% !important;
+  outline: none !important; overflow-wrap: anywhere !important;
+}
+[data-theme="dark"] #sbCustomCard .mono-sb-field,
+#beautifyOverlay.beautify-dark #sbCustomCard .mono-sb-field {
+  background: #2c2c2e !important; color: #fafafa !important; border-color: #3a3a3c !important;
+}
+#sbCustomCard .sb-part-btn.is-on { background: #1c1c1e !important; color: #fff !important; border-color: #1c1c1e !important; }
+[data-theme="dark"] #sbCustomCard .sb-part-btn.is-on,
+#beautifyOverlay.beautify-dark #sbCustomCard .sb-part-btn.is-on { background: #fafafa !important; color: #18181b !important; border-color: #fafafa !important; }
+#sbPartRow { justify-content: center !important; }
+#sbPartRow .sb-part-btn {
+  flex: 0 0 calc(20% - 7px) !important;
+  white-space: nowrap !important; min-width: 0 !important;
+}
+#sbCustomCard .beautify-row > .beautify-val {
+  white-space: normal !important; overflow-wrap: anywhere !important;
+}
+
+
+/* ---- #monoRemoveGiftDeliveryFix ---- */
+
+/* ============ A. 礼物 / 外卖系统：整套清除 ============
+   保留节点外壳是为了不让 GiftApp / DeliveryApp 启动代码报空指针，
+   但界面、入口、消息卡片一律不可见、不可点。 */
+#giftOverlay, #giftOpenOverlay, #deliveryOverlay,
+#giftEditSheet, #giftSendSheet, #amzLegacyBox,
+#shoppingPaneGift, #shoppingPaneDelivery,
+#iconVariantGiftRow,
+.shopping-tab[data-tab="gift"], .shopping-tab[data-tab="delivery"],
+[data-app-id="gift"], [data-app-id="delivery"],
+[data-id="gift"], [data-id="delivery"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+/* 任何残留入口（服务页九宫格、+ 面板、AI 送礼） */
+[onclick*="openApp('gift')"], [onclick*="openApp('delivery')"],
+[onclick*='openApp("gift")'], [onclick*='openApp("delivery")'],
+[onclick*="GiftApp."], [onclick*="DeliveryApp."],
+[onclick*="setIconVariant('gift'"] { display: none !important; pointer-events: none !important; }
+/* 聊天里的礼物 / 外卖卡片 */
+.msg-bubble.gift-bubble, .msg-bubble.delivery-bubble,
+.msg-row:has(.gift-bubble), .msg-row:has(.delivery-bubble) { display: none !important; }
+
+/* ============ C. 红包卡片：红金质感，已领 / 未领都不灰 ============ */
+/* 根因：.done 是 #D9B68C→#C09A6B 驼棕 + opacity .92；
+   .rp-vicon 被全灰补丁压成浅灰底白字 → 截图里白方块看不见「開」。 */
+.redpacket-vcard, .redpacket-card {
+  border-radius: 16px !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  filter: none !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.10) !important;
+  overflow: hidden !important;
+}
+/* 未领：明亮橙红 */
+.redpacket-vcard, .redpacket-card {
+  background-image: linear-gradient(158deg, #FF7A45 0%, #F0462E 48%, #D92A22 100%) !important;
+  background-color: #F0462E !important;
+}
+/* 已领 / 已领完：酒红，仍是暖色，不发灰 */
+.redpacket-vcard.done, .redpacket-card.done {
+  background-image: linear-gradient(158deg, #E65F4B 0%, #C3332C 52%, #9E211F 100%) !important;
+  background-color: #C3332C !important;
+  opacity: 1 !important;
+}
+/* 白色 radial 光斑不要（之前就清过，这里再兜一次） */
+.redpacket-vcard::before, .redpacket-card::before { display: none !important; }
+
+/* 金色「開」/「¥」圆钮 —— inline important 由运行时写入对抗 *{color:#fff!important} */
+.redpacket-vcard .rp-vicon, .redpacket-card .rp-vicon {
+  width: 56px !important; height: 56px !important;
+  border-radius: 50% !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(160deg, #FFE9A8 0%, #F7CE63 55%, #EFB236 100%) !important;
+  color: #9E2119 !important;
+  font-size: 24px !important; font-weight: 700 !important;
+  border: 1px solid rgba(255,255,255,.6) !important;
+  box-shadow: none !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  flex-shrink: 0 !important;
+  position: relative !important; z-index: 2 !important;
+  margin-bottom: 14px !important;
+}
+.redpacket-vcard .rp-vicon::before, .redpacket-card .rp-vicon::before { display: none !important; }
+
+/* 祝福语 / 状态 */
+.redpacket-vcard .rp-vnote, .redpacket-card .rp-vnote {
+  color: #fff !important; font-size: 13.5px !important; font-weight: 600 !important;
+  line-height: 1.4 !important; text-align: center !important;
+  text-shadow: none !important; opacity: 1 !important;
+  z-index: 2 !important;
+}
+.redpacket-vcard .rp-vstatus, .redpacket-card .rp-vstatus {
+  color: #fff !important; font-size: 11px !important; font-weight: 500 !important;
+  background: rgba(255,255,255,.18) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important; margin-top: auto !important;
+  line-height: 1.4 !important; text-align: center !important;
+  opacity: 1 !important; z-index: 2 !important;
+}
+/* 横版红包里的图标同样金色 */
+.redpacket-card .rp-icon, .redpacket-card .rp-ico {
+  background-image: linear-gradient(160deg,#FFE9A8,#EFB236) !important;
+  color: #9E2119 !important; border-radius: 50% !important;
+}
+/* 深色下保持同一套红金，不被压成灰 */
+[data-theme="dark"] .redpacket-vcard,
+[data-theme="dark"] .redpacket-card,
+[data-theme="dark"] .redpacket-vcard.done,
+[data-theme="dark"] .redpacket-card.done { filter: none !important; opacity: 1 !important; }
+
+
+/* ---- #monoGroupGovFix ---- */
+
+/* ============ 群聊治理 · iOS 分组设置 / 公告 / 权限 / 头衔 ============ */
+
+/* ---- 面板：导航固定、内容独立滚动（避免 sticky 穿帮） ---- */
+#groupSettingsModal .modal-card {
+  background: #f2f2f7 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border-radius: 22px !important; padding: 0 !important;
+  width: 92% !important; max-width: 430px !important;
+  max-height: 88vh !important; overflow: hidden !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.20) !important;
+  display: flex !important; flex-direction: column !important;
+  font-size: clamp(12px, calc(15px * var(--bz-scale, 1)), 17px);
+  -webkit-text-size-adjust: 100% !important;
+}
+#groupSettingsModal .modal-card h3 { display: none !important; }
+#groupSettingsModal .gg-grab {
+  width: 36px; height: 4px; border-radius: 999px; background: #d1d1d6;
+  margin: 8px auto 2px; flex-shrink: 0;
+}
+#groupSettingsModal .gg-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 16px 12px; flex-shrink: 0; gap: 10px;
+  border-bottom: .5px solid rgba(60,60,67,.18); background: #f2f2f7;
+}
+#groupSettingsModal .gg-nav .gg-t { font-size: 1.07em; font-weight: 650; color: #18181b; letter-spacing: -.2px; }
+#groupSettingsModal .gg-nav button {
+  border: none; background: transparent; color: #18181b; font-size: .93em;
+  font-family: inherit; font-weight: 500; padding: 6px 2px; cursor: pointer;
+}
+#groupSettingsModal .gg-nav button.gg-primary { font-weight: 650; }
+#groupSettingsModal .gg-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px 14px 20px; }
+#groupSettingsModal .gg-sec {
+  font-size: .80em; color: #6e6e73; font-weight: 600; letter-spacing: .2px;
+  padding: 14px 4px 6px; line-height: 1.4;
+}
+#groupSettingsModal .gg-card {
+  background: #fff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 .5px rgba(60,60,67,.10);
+}
+#groupSettingsModal .gg-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; min-height: 50px; box-sizing: border-box;
+  box-shadow: inset 0 -.5px 0 rgba(60,60,67,.16);
+  min-width: 0;
+}
+#groupSettingsModal .gg-row:last-child { box-shadow: none; }
+#groupSettingsModal .gg-row .gg-lab { font-size: .95em; color: #18181b; font-weight: 500; flex-shrink: 0; }
+#groupSettingsModal .gg-row .gg-val {
+  font-size: .87em; color: #8e8e93; font-weight: 450; text-align: right;
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#groupSettingsModal .gg-row input.gg-input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  font-family: inherit; font-size: .95em; color: #18181b; text-align: right; font-weight: 500;
+  padding: 4px 0;
+}
+#groupSettingsModal .gg-row .gg-chev { color: #c7c7cc; font-size: 1.15em; flex-shrink: 0; line-height: 1; }
+#groupSettingsModal .gg-row.clickable { cursor: pointer; }
+#groupSettingsModal .gg-row.clickable:active { background: #f4f4f7; }
+#groupSettingsModal .gg-sub { font-size: .76em; color: #8e8e93; line-height: 1.45; padding: 8px 4px 0; }
+
+/* ---- 头部 ---- */
+#groupSettingsModal .gg-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 16px; }
+#groupSettingsModal #groupSettingsAvatar .group-avatar-icon {
+  width: 74px; height: 74px; border-radius: 18px; box-shadow: 0 0 0 .5px rgba(0,0,0,.08);
+}
+#groupSettingsModal #groupSettingsAvatar .group-avatar-icon.lg .cell { font-size: 1.5em; border-radius: 5px; }
+#groupSettingsModal .group-title { font-size: 1.12em; font-weight: 680; color: #18181b; letter-spacing: -.3px; text-align: center; }
+#groupSettingsModal .group-count { font-size: .80em; color: #8e8e93; font-weight: 500; text-align: center; }
+#groupSettingsModal .gg-owner-line { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 4px 0 0; }
+#groupSettingsModal .gg-owner-line svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* ---- 徽章（全部灰阶，无彩色） ---- */
+.gg-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: .66em; font-weight: 650; line-height: 1.5;
+  padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  border: .5px solid transparent; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.gg-badge.owner   { background: #18181b; color: #fff; border-color: #18181b; }
+.gg-badge.admin   { background: #e4e4e7; color: #3f3f46; border-color: #d4d4d8; }
+.gg-badge.member  { background: #f4f4f5; color: #8e8e93; border-color: #e4e4e7; }
+.gg-badge.custom  { background: #fff; color: #52525b; border-color: #d4d4d8; }
+
+/* ---- 成员网格：弹性列，头衔不会被裁 ---- */
+#groupSettingsModal .group-setting-members {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)) !important;
+  gap: 14px 6px !important; padding: 14px 10px 16px !important;
+}
+#groupSettingsModal .group-setting-member {
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  gap: 5px !important; position: relative !important; min-width: 0 !important; cursor: pointer;
+}
+#groupSettingsModal .group-setting-member .avatar {
+  width: 48px !important; height: 48px !important; border-radius: 14px !important;
+  box-shadow: none !important; border: .5px solid rgba(0,0,0,.07) !important;
+  flex-shrink: 0; overflow: hidden;
+}
+#groupSettingsModal .group-setting-member .name {
+  font-size: .74em !important; color: #18181b !important; text-align: center;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35;
+}
+#groupSettingsModal .group-setting-member .gg-badge { font-size: .62em; }
+#groupSettingsModal .group-setting-member .remove {
+  position: absolute; top: -5px; right: 2px; width: 19px; height: 19px;
+  border-radius: 50%; background: #18181b; color: #fff; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+  border: 2px solid #fff; box-sizing: border-box; font-weight: 500;
+}
+#groupSettingsModal .group-add-btn .avatar {
+  width: 48px; height: 48px; border-radius: 14px;
+  border: 1px dashed #c7c7cc; background: transparent; color: #8e8e93;
+  font-size: 22px; font-weight: 300; display: flex; align-items: center; justify-content: center;
+}
+#groupSettingsModal .group-add-btn .name { font-size: .74em; color: #8e8e93; text-align: center; }
+#groupSettingsModal .gg-admin-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; min-height: 46px; box-sizing: border-box; box-shadow: inset 0 -.5px 0 rgba(60,60,67,.16); }
+#groupSettingsModal .gg-admin-row:last-child { box-shadow: none; }
+#groupSettingsModal .gg-admin-row .av { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; overflow: hidden; }
+#groupSettingsModal .gg-admin-row .nm { font-size: .9em; color: #18181b; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#groupSettingsModal .gg-admin-row .ac { font-size: .8em; color: #8e8e93; border: none; background: #f4f4f5; border-radius: 8px; padding: 5px 9px; font-family: inherit; cursor: pointer; }
+#groupSettingsModal .gg-empty { font-size: .82em; color: #8e8e93; padding: 14px; text-align: center; }
+
+/* ---- 分段控件（遵守强度） ---- */
+#groupSettingsModal .gg-seg { display: flex; gap: 3px; background: #e9e9ed; border-radius: 9px; padding: 2px; flex-wrap: wrap; }
+#groupSettingsModal .gg-seg button {
+  flex: 1; min-width: 54px; border: none; background: transparent; border-radius: 7px;
+  font-family: inherit; font-size: .78em; font-weight: 550; color: #6e6e73;
+  padding: 6px 4px; cursor: pointer; white-space: nowrap;
+}
+#groupSettingsModal .gg-seg button.on { background: #fff; color: #18181b; font-weight: 650; box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
+
+/* ---- 底部按钮 ---- */
+#groupSettingsModal .gg-foot { display: flex; gap: 10px; padding: 16px 0 4px; }
+#groupSettingsModal .gg-foot button {
+  flex: 1; min-width: 0; padding: 12px 8px; border-radius: 13px; border: none;
+  font-family: inherit; font-size: .93em; font-weight: 620; cursor: pointer;
+  white-space: normal; word-break: break-word;
+}
+#groupSettingsModal .gg-foot .g1 { background: #fff; color: #18181b; box-shadow: 0 0 0 .5px rgba(60,60,67,.12); }
+#groupSettingsModal .gg-foot .g2 { background: #18181b; color: #fff; }
+
+/* ---- 三个 sheet（公告 / 成员操作 / 头衔） ---- */
+.gg-sheet { position: fixed; inset: 0; z-index: 10050; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.42); }
+.gg-sheet.on { display: flex; }
+.gg-sheet .gg-sh-card {
+  width: 100%; max-width: 430px; background: #f2f2f7; border-radius: 22px 22px 0 0;
+  max-height: 82vh; display: flex; flex-direction: column; overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+  font-size: clamp(12px, calc(15px * var(--bz-scale, 1)), 17px);
+  -webkit-text-size-adjust: 100%;
+}
+.gg-sheet .gg-sh-grab { width: 36px; height: 4px; border-radius: 999px; background: #d1d1d6; margin: 8px auto 2px; flex-shrink: 0; }
+.gg-sheet .gg-sh-nav { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px 13px; border-bottom: .5px solid rgba(60,60,67,.18); flex-shrink: 0; gap: 10px; }
+.gg-sheet .gg-sh-nav .t { font-size: 1.05em; font-weight: 650; color: #18181b; }
+.gg-sheet .gg-sh-nav button { border: none; background: transparent; font-family: inherit; font-size: .92em; color: #18181b; font-weight: 550; padding: 5px 2px; cursor: pointer; }
+.gg-sheet .gg-sh-nav button.b { font-weight: 680; }
+.gg-sheet .gg-sh-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 14px 22px; }
+.gg-sheet textarea.gg-ta {
+  width: 100%; min-height: 130px; box-sizing: border-box; resize: vertical;
+  border: none; outline: none; border-radius: 14px; background: #fff;
+  padding: 13px 14px; font-family: inherit; font-size: .95em; color: #18181b; line-height: 1.55;
+  box-shadow: 0 0 0 .5px rgba(60,60,67,.10);
+}
+.gg-sheet input.gg-in {
+  width: 100%; box-sizing: border-box; border: none; outline: none; border-radius: 13px;
+  background: #fff; padding: 12px 14px; font-family: inherit; font-size: .95em; color: #18181b;
+  box-shadow: 0 0 0 .5px rgba(60,60,67,.10);
+}
+.gg-sheet .gg-act {
+  display: flex; align-items: center; gap: 12px; padding: 14px; background: #fff;
+  border-radius: 14px; box-shadow: 0 0 0 .5px rgba(60,60,67,.10); margin-bottom: 10px;
+  font-size: .95em; color: #18181b; font-weight: 550; cursor: pointer; min-height: 46px; box-sizing: border-box;
+}
+.gg-sheet .gg-act:active { background: #f4f4f7; }
+.gg-sheet .gg-act.danger { color: #b3261e; }
+.gg-sheet .gg-act svg { width: 19px; height: 19px; flex-shrink: 0; }
+.gg-sheet .gg-act .rt { margin-left: auto; font-size: .82em; color: #8e8e93; font-weight: 500; }
+.gg-sheet .gg-tip { font-size: .8em; color: #8e8e93; line-height: 1.5; padding: 4px 4px 12px; }
+
+/* ---- 聊天里的群公告条 ---- */
+.gg-notice {
+  flex-shrink: 0; display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 13px 10px; background: #f7f7f9;
+  border-bottom: .5px solid rgba(60,60,67,.16);
+  font-size: clamp(11px, calc(12.5px * var(--bz-scale, 1)), 15px);
+  -webkit-text-size-adjust: 100%; line-height: 1.45; cursor: pointer;
+}
+.gg-notice .ic { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: #52525b; }
+.gg-notice .bd { flex: 1; min-width: 0; }
+.gg-notice .tt { font-weight: 650; color: #3f3f46; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gg-notice .tt .gg-badge { font-size: .9em; }
+.gg-notice .tx { color: #52525b; margin-top: 2px; word-break: break-word; }
+.gg-notice .tx.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gg-notice .meta { color: #8e8e93; font-size: .88em; margin-top: 3px; }
+.gg-notice .arw { color: #a1a1a6; flex-shrink: 0; margin-top: 2px; }
+
+/* ---- 消息里的头衔 ---- */
+.gg-msg-title { font-size: .88em; font-weight: 600; color: #6e6e73; margin-left: 5px; }
+
+/* ---- 深色 ---- */
+[data-theme="dark"] #groupSettingsModal .modal-card,
+[data-theme="dark"] .gg-sheet .gg-sh-card { background: #1c1c1e !important; }
+[data-theme="dark"] #groupSettingsModal .gg-nav,
+[data-theme="dark"] .gg-sheet .gg-sh-nav { background: #1c1c1e !important; border-bottom-color: #38383a !important; }
+[data-theme="dark"] #groupSettingsModal .gg-nav .gg-t,
+[data-theme="dark"] #groupSettingsModal .gg-nav button,
+[data-theme="dark"] #groupSettingsModal .group-title,
+[data-theme="dark"] #groupSettingsModal .gg-row .gg-lab,
+[data-theme="dark"] #groupSettingsModal .gg-row input.gg-input,
+[data-theme="dark"] #groupSettingsModal .group-setting-member .name,
+[data-theme="dark"] .gg-sheet .gg-sh-nav .t,
+[data-theme="dark"] .gg-sheet .gg-sh-nav button,
+[data-theme="dark"] .gg-sheet textarea.gg-ta,
+[data-theme="dark"] .gg-sheet input.gg-in,
+[data-theme="dark"] .gg-sheet .gg-act { color: #fafafa !important; }
+[data-theme="dark"] #groupSettingsModal .gg-card,
+[data-theme="dark"] .gg-sheet textarea.gg-ta,
+[data-theme="dark"] .gg-sheet input.gg-in,
+[data-theme="dark"] .gg-sheet .gg-act { background: #2c2c2e !important; box-shadow: 0 0 0 .5px rgba(255,255,255,.08) !important; }
+[data-theme="dark"] #groupSettingsModal .gg-row,
+[data-theme="dark"] #groupSettingsModal .gg-admin-row { box-shadow: inset 0 -.5px 0 rgba(255,255,255,.10) !important; }
+[data-theme="dark"] #groupSettingsModal .gg-sec,
+[data-theme="dark"] #groupSettingsModal .gg-sub,
+[data-theme="dark"] .gg-sheet .gg-tip { color: #a1a1a6 !important; }
+[data-theme="dark"] #groupSettingsModal .group-setting-member .avatar,
+[data-theme="dark"] #groupSettingsModal .group-add-btn .avatar { border-color: rgba(255,255,255,.12) !important; }
+[data-theme="dark"] .gg-badge.owner { background: #fafafa !important; color: #18181b !important; border-color: #fafafa !important; }
+[data-theme="dark"] .gg-badge.admin { background: #3f3f46 !important; color: #f4f4f5 !important; border-color: #52525b !important; }
+[data-theme="dark"] .gg-badge.member { background: #27272a !important; color: #a1a1a6 !important; border-color: #3f3f46 !important; }
+[data-theme="dark"] .gg-badge.custom { background: #27272a !important; color: #d4d4d8 !important; border-color: #52525b !important; }
+[data-theme="dark"] #groupSettingsModal .gg-seg { background: #2c2c2e !important; }
+[data-theme="dark"] #groupSettingsModal .gg-seg button { color: #a1a1a6 !important; }
+[data-theme="dark"] #groupSettingsModal .gg-seg button.on { background: #3f3f46 !important; color: #fafafa !important; }
+[data-theme="dark"] #groupSettingsModal .gg-foot .g1 { background: #2c2c2e !important; color: #fafafa !important; }
+[data-theme="dark"] #groupSettingsModal .gg-foot .g2 { background: #fafafa !important; color: #18181b !important; }
+[data-theme="dark"] .gg-notice { background: #1c1c1e !important; border-bottom-color: #38383a !important; }
+[data-theme="dark"] .gg-notice .tt { color: #e4e4e7 !important; }
+[data-theme="dark"] .gg-notice .tx { color: #a1a1a6 !important; }
+[data-theme="dark"] .gg-notice .ic { color: #a1a1a6 !important; }
+
+
+/* ---- #monoDockRollbackFix ---- */
+
+/* ============ 底栏退回 V2 Dock 之前：清理残留插入节点 ============ */
+#wechatOverlay .chat-input-bar .mono-plus-btn,
+#wechatOverlay .chat-input-bar .mono-voice-btn,
+#wechatOverlay .mono-plus-panel,
+#wechatOverlay .mono-dock-panel,
+#wechatOverlay .chat-input-bar .mono-face-btn { display: none !important; }
+/* 之前 V2 把笑脸换成带外圆的实心版本，退回成线性笑脸 */
+#wechatOverlay .chat-input-bar .new-emoji-btn {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  border-radius: 0 !important; width: 36px !important; height: 40px !important;
+}
+#wechatOverlay .chat-input-bar .new-emoji-btn svg { width: 26px !important; height: 26px !important; }
+#wechatOverlay .chat-input-bar .collapse-btn { display: flex !important; }
+
+/* ============ 头像框 · 叠加层 ============ */
+.mono-av-host { position: relative !important; }
+.mono-av-frame {
+  position: absolute !important; inset: 0 !important;
+  pointer-events: none !important; z-index: 4 !important;
+  overflow: hidden !important; border-radius: inherit !important;
+  -webkit-user-select: none; user-select: none;
+}
+.mono-av-frame img, .mono-av-frame video {
+  display: block !important; width: 100% !important; height: 100% !important;
+  object-fit: fill !important; border: none !important; margin: 0 !important;
+  pointer-events: none !important;
+}
+/* 群自定义头像覆盖层 */
+.mono-gav-cover {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; border-radius: inherit !important;
+  z-index: 2 !important; pointer-events: none !important;
+  -webkit-user-select: none; user-select: none;
+}
+
+/* ============ 微信设置 · 头像框入口行 ============ */
+#wechatSettingsModal .mono-af-title {
+  font-size: 12px; color: #8e8e93; font-weight: 600;
+  padding: 14px 18px 6px; letter-spacing: .2px;
+}
+#wechatSettingsModal .mono-af-group { background: #fff; border-radius: 14px; overflow: hidden; }
+#wechatSettingsModal #monoAfRow {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; min-height: 48px; cursor: pointer;
+  box-shadow: inset 0 -.5px 0 rgba(60,60,67,.16);
+  font-size: 14px; color: #18181b; font-weight: 500;
+}
+#wechatSettingsModal #monoAfRow .v {
+  margin-left: auto; font-size: 12.5px; color: #8e8e93; font-weight: 450;
+  max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#wechatSettingsModal #monoAfRow .c { color: #c7c7cc; font-size: 17px; line-height: 1; }
+#wechatSettingsModal #monoAfRow:active { background: #f4f4f7; }
+#wechatSettingsModal .mono-af-tip {
+  font-size: 11.5px; color: #8e8e93; line-height: 1.5; padding: 8px 16px 12px;
+}
+[data-theme="dark"] #wechatSettingsModal .mono-af-group { background: #2c2c2e !important; }
+[data-theme="dark"] #wechatSettingsModal #monoAfRow { color: #fafafa !important; }
+
+/* ============ 头像框管理 Sheet ============ */
+.af-sheet { position: fixed; inset: 0; z-index: 10070; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.42); }
+.af-sheet.on { display: flex; }
+.af-card {
+  width: 100%; max-width: 430px; background: #f2f2f7; border-radius: 22px 22px 0 0;
+  max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+  font-size: clamp(12px, calc(15px * var(--bz-scale, 1)), 17px);
+  -webkit-text-size-adjust: 100%;
+}
+.af-grab { width: 36px; height: 4px; border-radius: 999px; background: #d1d1d6; margin: 8px auto 2px; flex-shrink: 0; }
+.af-nav { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px 13px; border-bottom: .5px solid rgba(60,60,67,.18); flex-shrink: 0; gap: 10px; }
+.af-nav .t { font-size: 1.05em; font-weight: 650; color: #18181b; }
+.af-nav button { border: none; background: transparent; font-family: inherit; font-size: .92em; color: #18181b; font-weight: 550; padding: 5px 2px; cursor: pointer; }
+.af-nav button.b { font-weight: 680; }
+.af-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px 14px 22px; }
+.af-sec { font-size: .80em; color: #6e6e73; font-weight: 600; padding: 14px 4px 6px; letter-spacing: .2px; line-height: 1.4; }
+.af-card2 { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 0 0 .5px rgba(60,60,67,.10); }
+.af-row { display: flex; align-items: center; gap: 10px; padding: 11px 13px; min-height: 48px; box-sizing: border-box; box-shadow: inset 0 -.5px 0 rgba(60,60,67,.16); min-width: 0; }
+.af-row:last-child { box-shadow: none; }
+.af-row .lab { font-size: .92em; color: #18181b; font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.af-row .sub { font-size: .78em; color: #8e8e93; font-weight: 450; }
+.af-row select {
+  max-width: 48%; min-width: 96px; flex-shrink: 0;
+  border: 1px solid rgba(60,60,67,.14); border-radius: 9px; background: #fff;
+  font-family: inherit; font-size: .84em; color: #18181b; padding: 6px 8px; outline: none;
+}
+.af-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 10px; padding: 12px; }
+.af-item { position: relative; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 .5px rgba(60,60,67,.12); }
+.af-item .prev { width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: cover; background: #e9e9ed; }
+.af-item .nm { font-size: .70em; color: #52525b; padding: 5px 6px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.af-item .tag { position: absolute; top: 4px; left: 4px; font-size: .62em; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: #18181b; color: #fff; }
+.af-item .del { position: absolute; top: 4px; right: 4px; width: 19px; height: 19px; border-radius: 50%; background: rgba(24,24,27,.82); color: #fff; border: none; font-size: 12px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.af-up { display: flex; align-items: center; gap: 9px; padding: 13px; background: #fff; border-radius: 15px; box-shadow: 0 0 0 .5px rgba(60,60,67,.10); font-size: .93em; font-weight: 600; color: #18181b; cursor: pointer; min-height: 48px; box-sizing: border-box; }
+.af-up:active { background: #f4f4f7; }
+.af-up svg { width: 19px; height: 19px; flex-shrink: 0; }
+.af-up .rt { margin-left: auto; font-size: .78em; color: #8e8e93; font-weight: 500; }
+.af-tip { font-size: .78em; color: #8e8e93; line-height: 1.5; padding: 8px 4px 0; }
+.af-foot { display: flex; gap: 10px; padding: 16px 0 4px; }
+.af-foot button { flex: 1; min-width: 0; padding: 12px 8px; border-radius: 13px; border: none; font-family: inherit; font-size: .92em; font-weight: 620; cursor: pointer; white-space: normal; }
+.af-foot .a1 { background: #fff; color: #18181b; box-shadow: 0 0 0 .5px rgba(60,60,67,.12); }
+.af-foot .a2 { background: #18181b; color: #fff; }
+.af-empty { font-size: .82em; color: #8e8e93; padding: 18px; text-align: center; }
+.af-hidden { display: none; }
+
+/* 群设置里的「群头像」行 */
+#groupSettingsModal #ggGroupAvatarRow .gg-thumb {
+  width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
+  background: #e4e4e7; border: .5px solid rgba(0,0,0,.08);
+}
+#groupSettingsModal #ggGroupAvatarRow .gg-thumb.ph { display: flex; align-items: center; justify-content: center; color: #a1a1a6; font-size: 14px; }
+
+[data-theme="dark"] .af-card { background: #1c1c1e !important; }
+[data-theme="dark"] .af-nav { border-bottom-color: #38383a !important; }
+[data-theme="dark"] .af-nav .t, [data-theme="dark"] .af-nav button,
+[data-theme="dark"] .af-row .lab, [data-theme="dark"] .af-up,
+[data-theme="dark"] .af-item .nm { color: #fafafa !important; }
+[data-theme="dark"] .af-card2, [data-theme="dark"] .af-up,
+[data-theme="dark"] .af-item, [data-theme="dark"] .af-row select { background: #2c2c2e !important; color: #fafafa !important; box-shadow: 0 0 0 .5px rgba(255,255,255,.08) !important; }
+[data-theme="dark"] .af-row { box-shadow: inset 0 -.5px 0 rgba(255,255,255,.10) !important; }
+[data-theme="dark"] .af-sec, [data-theme="dark"] .af-tip, [data-theme="dark"] .af-row .sub { color: #a1a1a6 !important; }
+[data-theme="dark"] .af-foot .a1 { background: #2c2c2e !important; color: #fafafa !important; }
+[data-theme="dark"] .af-foot .a2 { background: #fafafa !important; color: #18181b !important; }
+
+
+/* ---- #uiGroupFitFix ---- */
+
+/* ==================== A. 群聊头像：不叠名字 ====================
+   根因：monoColorRestoreFix 把头像里首字强行染成白色 !important，
+   叠加用户上传的照片就成了「照片 + 白字」。名字在下方 .name / 气泡上方
+   .msg-sender-name 已有，头像内的字是重复信息。 */
+#groupSettingsModal .group-setting-member .avatar,
+#groupSettingsModal .group-add-btn .avatar {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+/* 头像里的 <img>（用户照片）不受 font-size:0 影响，单独兜稳 */
+#groupSettingsModal .group-setting-member .avatar img,
+#groupSettingsModal .group-add-btn .avatar img {
+  font-size: initial !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; display: block !important;
+}
+/* 群聊消息里：头像变纯色块，名字由 .msg-sender-name 承担 */
+#wechatOverlay[data-is-group="1"] #chatMessages .msg-avatar {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+#wechatOverlay[data-is-group="1"] #chatMessages .msg-avatar img {
+  font-size: initial !important;
+}
+
+/* ==================== B. 遵守程度 · iOS Segmented ====================
+   根因：按钮样式只写在 #groupSettingsModal .gg-seg button 里，
+   而公告 Sheet 挂在 body 下、不在 #groupSettingsModal 内 → 按钮完全没样式，
+   退化成浏览器默认小方框（灰底黑边框、按内容宽度挤成一小坨）。 */
+.gg-seg {
+  display: flex !important; flex-wrap: nowrap !important;
+  width: 100% !important; box-sizing: border-box !important;
+  gap: 2px !important; padding: 3px !important;
+  background: #e9e9ed !important; border-radius: 11px !important;
+  min-width: 0 !important;
+}
+.gg-seg button,
+#groupSettingsModal .gg-seg button,
+.gg-sheet .gg-seg button {
+  -webkit-appearance: none !important; appearance: none !important;
+  flex: 1 1 0 !important; min-width: 0 !important;
+  border: none !important; outline: none !important;
+  background: transparent !important; border-radius: 8px !important;
+  font-family: inherit !important; font-size: .86em !important;
+  font-weight: 550 !important; color: #52525b !important;
+  padding: 8px 4px !important; line-height: 1.25 !important;
+  white-space: nowrap !important; box-shadow: none !important;
+  cursor: pointer; text-align: center;
+}
+.gg-seg button.on {
+  background: #fff !important; color: #18181b !important; font-weight: 680 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.10), 0 0 0 .5px rgba(0,0,0,.04) !important;
+}
+.gg-seg button:active { opacity: .7; }
+[data-theme="dark"] .gg-seg { background: #2c2c2e !important; }
+[data-theme="dark"] .gg-seg button { color: #a1a1a6 !important; }
+[data-theme="dark"] .gg-seg button.on { background: #3f3f46 !important; color: #fafafa !important; }
+
+/* 公告 Sheet：标题在卡片外、segmented 装进白卡，不再和标题挤一行 */
+.gg-sheet .gg-sec {
+  display: block !important; float: none !important; clear: both !important;
+  width: auto !important; max-width: 100% !important;
+  padding: 16px 4px 7px !important; margin: 0 !important;
+  font-size: .80em !important; color: #6e6e73 !important; font-weight: 600 !important;
+  line-height: 1.4 !important; overflow-wrap: anywhere;
+}
+.gg-sheet .gg-lv-card {
+  background: #fff !important; border-radius: 14px !important;
+  padding: 7px !important; box-sizing: border-box !important;
+  box-shadow: 0 0 0 .5px rgba(60,60,67,.10) !important;
+  margin-bottom: 10px !important; overflow: hidden !important;
+}
+.gg-sheet .gg-lv-card .gg-seg { margin: 0 !important; }
+[data-theme="dark"] .gg-sheet .gg-lv-card { background: #2c2c2e !important; }
+[data-theme="dark"] .gg-sheet .gg-sec { color: #a1a1a6 !important; }
+
+/* Sheet 横向溢出：粗宽字体 + 大字号下长句子把整张卡片撑出屏幕 */
+.gg-sheet .gg-sh-card {
+  width: 100% !important; max-width: min(430px, 100%) !important;
+  box-sizing: border-box !important; overflow-x: hidden !important;
+}
+.gg-sheet .gg-sh-body { overflow-x: hidden !important; padding: 16px 14px 22px !important; }
+.gg-sheet .gg-sh-nav { min-width: 0 !important; }
+.gg-sheet .gg-sh-nav .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gg-sheet .gg-tip, .gg-sheet .gg-ta, .gg-sheet .gg-act > span {
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  white-space: normal !important; max-width: 100% !important;
+}
+.gg-sheet .gg-ta { max-width: 100% !important; }
+
+/* 主面板「遵守程度」行：粗字体下别让 seg 把标签挤没 */
+#groupSettingsModal .gg-row .gg-lab { flex: 0 0 auto !important; min-width: 0; }
+#groupSettingsModal .gg-row .gg-seg { flex: 1 1 auto !important; max-width: 62% !important; min-width: 0 !important; }
+
+/* ==================== C. 头像框卡片：跟「外观」完全同源 ====================
+   根因：卡片是 JS 后插的，自带一套 px 字号 + 没有左右 margin，
+   所以 100% 贴边撑满，粗宽字体下左右文字被裁。改用原生 class。 */
+#wechatSettingsModal .mono-af-title {
+  margin: 0 12px 6px !important; padding: 14px 4px 0 !important;
+  font-weight: inherit !important; line-height: 1.4 !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+#wechatSettingsModal .mono-af-group {
+  background: #fff !important; border-radius: 18px !important;
+  margin: 0 12px 12px !important; padding: 0 16px !important;
+  width: auto !important; max-width: 100% !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+  border: none !important; box-shadow: none !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+#wechatSettingsModal .mono-af-group > .wx-set-row {
+  display: flex !important; align-items: center !important;
+  gap: 10px !important; min-width: 0 !important; max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#wechatSettingsModal .mono-af-group > .wx-set-row > span {
+  min-width: 0 !important; max-width: 100% !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  white-space: normal !important; line-height: 1.35 !important;
+}
+#wechatSettingsModal .mono-af-group > .wx-set-row > span:first-child {
+  flex: 0 1 auto !important; white-space: nowrap !important;
+  overflow: hidden !important; text-overflow: ellipsis !important;
+}
+#wechatSettingsModal #monoAfRow .v {
+  margin-left: auto !important; flex: 1 1 auto !important;
+  text-align: right !important;
+  white-space: normal !important; overflow-wrap: anywhere !important;
+}
+#wechatSettingsModal #monoAfRow .c { flex: 0 0 auto !important; font-size: 1.05em !important; color: #c7c7cc !important; }
+#wechatSettingsModal .mono-af-tip {
+  color: #8e8e93 !important;
+  padding: 4px 0 14px !important; line-height: 1.55 !important;
+  overflow-wrap: anywhere !important; word-break: break-word !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+[data-theme="dark"] #wechatSettingsModal .mono-af-group { background: #2c2c2e !important; }
+[data-theme="dark"] #wechatSettingsModal .mono-af-group > .wx-set-row { color: #f2f2f7 !important; }
+
+
+/* ---- #monoKillInsUI ---- */
+
+/* Ins 美化已整体删除：兜底隐藏任何漏网或运行时重建的 ins 专属控件 */
+.ins-nav-pill,.ins-nav-circle,.ins-nav-wrap,.ins-close-btn,.ins-pinned-bar,
+.ins-pinned-toggle,.ins-input-bar,.ins-force-send,.ins-p-tab,
+#chatThemeSettingGroup,#chatThemeSeg,.ins-mode-only {
+  display: none !important;
+}
+
+
+/* ---- #monoNoticeCardFix ---- */
+
+/* ==================== 版本更新公告 · 小卡片 ==================== */
+#monoNoticeOverlay {   position: fixed !important; inset: 0 !important; z-index: 2147480000 !important;
+   pointer-events:auto !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: rgba(0,0,0,.48) !important;
+  padding: 16px !important; box-sizing: border-box !important;
+  opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility .12s ease;
+  -webkit-text-size-adjust: 100% !important;
+  font-family: inherit;
+}
+#monoNoticeOverlay.on { opacity: 1 !important; visibility: visible !important; }
+#monoNoticeOverlay * { box-sizing: border-box !important; min-width: 0; }
+
+#monoNoticeCard {
+  width: min(360px, calc(100vw - 32px)) !important;
+  max-height: min(62vh, 560px) !important;
+  display: flex !important; flex-direction: column !important;
+  background: #fff !important; border-radius: 22px !important;
+  overflow: hidden !important; position: relative !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.18) !important;
+  transform: translateY(10px) scale(.985); transition: transform .12s ease;
+}
+#monoNoticeOverlay.on #monoNoticeCard { transform: translateY(0) scale(1) !important; }
+
+/* 顶部：抓握条 + 叉号 + 标题 */
+#monoNoticeCard .mn-grab {
+  width: 36px; height: 4px; border-radius: 999px; background: #d1d1d6;
+  margin: 9px auto 0; flex-shrink: 0;
+}
+#monoNoticeCard .mn-x {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border-radius: 50%; border: none;
+  background: #f2f2f7; color: #52525b;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0; flex-shrink: 0; z-index: 2;
+  -webkit-appearance: none; appearance: none;
+}
+#monoNoticeCard .mn-x:active { background: #e4e4e7; }
+#monoNoticeCard .mn-x svg { width: 15px; height: 15px; }
+#monoNoticeCard .mn-head {
+  padding: 14px 52px 12px 20px; flex-shrink: 0;
+  border-bottom: .5px solid rgba(60,60,67,.14);
+}
+#monoNoticeCard .mn-title {
+  font-size: 1.06em; font-weight: 680; color: #18181b; line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#monoNoticeCard .mn-sub {
+  font-size: .78em; font-weight: 450; color: #8e8e93; line-height: 1.45;
+  margin-top: 3px; overflow-wrap: anywhere;
+}
+
+/* 可上下滑动的内容区 */
+#monoNoticeCard .mn-body {
+  flex: 1 1 auto !important; min-height: 0 !important;
+  overflow-y: auto !important; overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important; overscroll-behavior: contain !important;
+  padding: 4px 20px 16px !important;
+  background: #f7f7f9;
+}
+#monoNoticeCard .mn-hero {
+  text-align: center; padding: 18px 0 16px;
+}
+#monoNoticeCard .mn-hero-ico {
+  width: 52px; height: 52px; margin: 0 auto 10px;
+  border-radius: 16px; background: #e4e4e7; color: #18181b;
+  display: flex; align-items: center; justify-content: center;
+}
+#monoNoticeCard .mn-hero-ico svg { width: 26px; height: 26px; }
+#monoNoticeCard .mn-ver {
+  font-size: 1.28em; font-weight: 720; color: #18181b; letter-spacing: -.3px;
+  line-height: 1.25; overflow-wrap: anywhere;
+}
+#monoNoticeCard .mn-tag {
+  font-size: .78em; color: #8e8e93; margin-top: 4px; line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#monoNoticeCard .mn-sec {
+  background: #fff; border-radius: 16px; padding: 14px 15px;
+  margin-bottom: 12px; box-shadow: 0 0 0 .5px rgba(60,60,67,.08);
+}
+#monoNoticeCard .mn-sec:last-of-type { margin-bottom: 0; }
+#monoNoticeCard .mn-sec-t {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .92em; font-weight: 680; color: #18181b;
+  margin-bottom: 9px; line-height: 1.35; overflow-wrap: anywhere;
+}
+#monoNoticeCard .mn-sec-t i {
+  width: 7px; height: 7px; border-radius: 50%; background: #3f3f46;
+  flex-shrink: 0; display: inline-block;
+}
+#monoNoticeCard .mn-ul { margin: 0; padding: 0; list-style: none; }
+#monoNoticeCard .mn-li {
+  position: relative; padding-left: 15px; margin: 0 0 7px;
+  font-size: .84em; line-height: 1.62; color: #3f3f46;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+#monoNoticeCard .mn-li:last-child { margin-bottom: 0; }
+#monoNoticeCard .mn-li::before {
+  content: ''; position: absolute; left: 2px; top: .62em;
+  width: 4px; height: 4px; border-radius: 50%; background: #a1a1a6;
+}
+#monoNoticeCard .mn-li b { font-weight: 680; color: #18181b; }
+#monoNoticeCard .mn-foot {
+  font-size: .72em; color: #a1a1a6; line-height: 1.5;
+  text-align: center; padding: 14px 4px 2px; overflow-wrap: anywhere;
+}
+
+/* 底部主按钮 */
+#monoNoticeCard .mn-act {
+  flex-shrink: 0; padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #fff; border-top: .5px solid rgba(60,60,67,.14);
+}
+#monoNoticeCard .mn-btn {
+  display: block; width: 100%; min-height: 44px; border: none; border-radius: 13px;
+  background: #18181b; color: #fafafa;
+  font-family: inherit; font-size: .92em; font-weight: 650;
+  cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+#monoNoticeCard .mn-btn:active { opacity: .78; }
+
+/* 深色 */
+[data-theme="dark"] #monoNoticeCard,
+#beautifyOverlay.beautify-dark ~ #monoNoticeOverlay #monoNoticeCard { background: #1c1c1e !important; }
+[data-theme="dark"] #monoNoticeCard .mn-x { background: #2c2c2e; color: #a1a1a6; }
+[data-theme="dark"] #monoNoticeCard .mn-head,
+[data-theme="dark"] #monoNoticeCard .mn-act { border-color: rgba(84,84,88,.6); background: #1c1c1e; }
+[data-theme="dark"] #monoNoticeCard .mn-title,
+[data-theme="dark"] #monoNoticeCard .mn-ver,
+[data-theme="dark"] #monoNoticeCard .mn-sec-t,
+[data-theme="dark"] #monoNoticeCard .mn-li b { color: #fafafa; }
+[data-theme="dark"] #monoNoticeCard .mn-body { background: #121214; }
+[data-theme="dark"] #monoNoticeCard .mn-sec { background: #27272a; box-shadow: 0 0 0 .5px rgba(255,255,255,.06); }
+[data-theme="dark"] #monoNoticeCard .mn-li { color: #d4d4d8; }
+[data-theme="dark"] #monoNoticeCard .mn-hero-ico { background: #3f3f46; color: #fafafa; }
+[data-theme="dark"] #monoNoticeCard .mn-btn { background: #fafafa; color: #18181b; }
+[data-theme="dark"] #monoNoticeCard .mn-grab { background: #48484a; }
+
+/* 大字号 + 粗宽字体：只收敛、不裁切 */
+#monoNoticeCard, #monoNoticeCard .mn-body, #monoNoticeCard .mn-head, #monoNoticeCard .mn-act {
+  -webkit-text-size-adjust: 100% !important; max-width: 100% !important;
+}
+#monoNoticeCard .mn-li, #monoNoticeCard .mn-sec-t, #monoNoticeCard .mn-title,
+#monoNoticeCard .mn-sub, #monoNoticeCard .mn-ver, #monoNoticeCard .mn-tag {
+  white-space: normal !important; text-overflow: clip !important;
+}
+
+
+/* ---- #monoChatCardFix ---- */
+
+/* ==================== 聊天卡片三修 ==================== */
+:root { --mono-img-max: min(220px, 56vw); }
+
+/* ---------- B. 引用消息：浅底 + 黑字，任何气泡色/主题下都清晰 ---------- */
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-quote,
+#phoneContainer #wechatOverlay .msg-quote,
+.phone-container .chat-messages .msg-row .msg-quote,
+.chat-messages .msg-row .msg-quote {
+  background: #f2f2f7 !important;
+  background-color: #f2f2f7 !important;
+  background-image: none !important;
+  border-left: 3px solid #a1a1a6 !important;
+  border-radius: 8px !important;
+  color: #18181b !important;
+  padding: 8px 10px !important;
+  margin: -2px -2px 8px !important;
+  opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-quote .mq-name,
+#phoneContainer #wechatOverlay .msg-quote .mq-name,
+.phone-container .chat-messages .msg-row .msg-quote .mq-name,
+.chat-messages .msg-row .msg-quote .mq-name {
+  color: #18181b !important;
+  font-weight: 650 !important;
+  opacity: 1 !important;
+  margin-right: 5px !important;
+}
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-quote .mq-text,
+#phoneContainer #wechatOverlay .msg-quote .mq-text,
+.phone-container .chat-messages .msg-row .msg-quote .mq-text,
+.chat-messages .msg-row .msg-quote .mq-text {
+  color: #3f3f46 !important;
+  opacity: 1 !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: unset !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-height: none !important;
+}
+/* pop 主题原本把名字染成主题色（带 !important），一并压回黑 */
+#wechatOverlay[data-wechat-theme^="pop"] .msg-row .msg-quote .mq-name {
+  color: #18181b !important;
+}
+
+/* ---------- C. 图片消息自适应：不撑破行、不挡头像 ---------- */
+#phoneContainer #wechatOverlay .chat-messages .msg-row,
+.phone-container .chat-messages .msg-row,
+.chat-messages .msg-row {
+  max-width: calc(100% - 12px) !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-col,
+.phone-container .chat-messages .msg-row .msg-col,
+.chat-messages .msg-row .msg-col {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+}
+/* 头像钉死：不被压缩、不被图片盖住 */
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-avatar,
+.phone-container .chat-messages .msg-row .msg-avatar,
+.chat-messages .msg-row .msg-avatar {
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  position: relative !important;
+  z-index: 3 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.chat-messages .msg-row.hide-avatar .msg-avatar { display: none !important; }
+
+/* 图片气泡本体（也覆盖自定义 HTML 气泡里的裸大图） */
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-bubble.image-bubble,
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-bubble.custom-html-bubble,
+.phone-container .chat-messages .msg-row .msg-bubble.image-bubble,
+.phone-container .chat-messages .msg-row .msg-bubble.custom-html-bubble,
+.chat-messages .msg-row .msg-bubble.image-bubble,
+.chat-messages .msg-row .msg-bubble.custom-html-bubble {
+  max-width: var(--mono-img-max) !important;
+  width: fit-content !important;
+  height: auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  flex-shrink: 1 !important;
+}
+/* 图片本体：等比自适应，绝不裁剪变形 */
+#phoneContainer #wechatOverlay .chat-messages .msg-row .msg-bubble.image-bubble img,
+.phone-container .chat-messages .msg-row .msg-bubble.image-bubble img,
+
+/* ================= R98 · 通知中心「收起」按钮精修 =================
+   白玻璃圆 + 极淡细边 + 细线 chevron + 按压缩放；零 emoji、零彩色。
+   选择器特异性高于历史 R93 的 html body .yw-nc-close，
+   因此放在 head 外链也能压过 body 尾部的旧副本。 */
+html body #notificationCenter.yw-nc .yw-nc-head > span > button.yw-nc-close{
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  padding:0!important;border-radius:50%!important;
+  background:rgba(255,255,255,.66)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%)!important;
+  backdrop-filter:blur(18px) saturate(160%)!important;
+  border:1px solid rgba(60,60,67,.09)!important;
+  box-shadow:0 3px 12px rgba(28,28,30,.06)!important;
+  color:#3a3a3c!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  cursor:pointer!important;transform:none!important;
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),background .16s ease!important;
+}
+html body #notificationCenter.yw-nc .yw-nc-head > span > button.yw-nc-close > svg{
+  width:16px!important;height:16px!important;display:block!important;
+  stroke:currentColor!important;stroke-width:1.7!important;
+  fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #notificationCenter.yw-nc .yw-nc-head > span > button.yw-nc-close:active{
+  transform:scale(.92)!important;background:rgba(240,240,243,.94)!important;
+}
+html[data-theme="dark"] body #notificationCenter.yw-nc .yw-nc-head > span > button.yw-nc-close{
+  background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.16)!important;color:#f2f2f7!important;
+}

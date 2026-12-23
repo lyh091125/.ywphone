@@ -1,0 +1,35 @@
+/* ==================================================================
+   v2.69 · 性能模式（全局关闭全部动画）
+   放在所有样式表最后：用同等 !important 覆盖历史全站动画规则。
+   设置页不再有专属样式，全部复用现有 .settings-row / .switch。
+   v2.69 修复：旧规则 html.yw-perf-mode * 的权重只有 (0,1,0)，
+   压不过历史里「html body #musicOverlay #musicVinyl.front」这类
+   带两个 ID 的 !important 动画（实测性能模式下黑胶仍在转 ywSheetUp 仍在跑）。
+   下面用 4 个 :not(#...) 把权重抬到 (4,1,1)，稳赢全站任何历史规则。
+   只关「动」的东西：animation / transition / will-change；
+   不碰 display、opacity、transform 等用于布局与状态的静态样式，
+   否则 App 进出、锁屏、气泡对齐会被误伤。
+   ================================================================== */
+
+/* v2.69 · 高权重版：4 个 :not(#...) 把 specificity 抬到 (4,1,1)，
+   压过全站任意「带 ID + !important」的历史动画规则，包括音乐黑胶与弹层上滑。 */
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3),
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3)::before,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3)::after {
+  animation: none !important;
+  -webkit-animation: none !important;
+  animation-play-state: paused !important;
+  transition: none !important;
+  -webkit-transition: none !important;
+  will-change: auto !important;
+  scroll-behavior: auto !important;
+}
+/* 只取消「按压/缩放」这类纯装饰变形，保留布局用 transform */
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).chat-list-item:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).send-btn:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).ai-tab:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).ai-test-btn:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).ai-send-btn:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).model-fetch-btn:active,
+html.yw-perf-mode *:not(#ywP0):not(#ywP1):not(#ywP2):not(#ywP3).key-eye:active { transform: none !important; }
+
